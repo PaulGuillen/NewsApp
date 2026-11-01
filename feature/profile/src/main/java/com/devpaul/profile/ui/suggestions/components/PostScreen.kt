@@ -1,6 +1,5 @@
 package com.devpaul.profile.ui.suggestions.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -34,7 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import coil.compose.rememberAsyncImagePainter
+import coil.compose.AsyncImage
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.profile.data.datasource.mock.PostMock
 import com.devpaul.profile.domain.entity.PostEntity
@@ -97,8 +96,8 @@ private fun PostContent(
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Box(modifier = Modifier.fillMaxWidth()) {
-                Image(
-                    painter = rememberAsyncImagePainter(post.image),
+                AsyncImage(
+                    model = post.image,
                     contentDescription = post.title,
                     modifier = Modifier
                         .fillMaxWidth()

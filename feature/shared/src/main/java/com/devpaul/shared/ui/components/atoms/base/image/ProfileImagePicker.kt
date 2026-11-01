@@ -3,10 +3,10 @@ package com.devpaul.shared.ui.components.atoms.base.image
 import android.Manifest
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.util.Base64
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -28,9 +28,12 @@ import androidx.core.content.FileProvider
 import coil.compose.AsyncImage
 import com.devpaul.core_platform.R
 import com.devpaul.core_platform.theme.BrickRed
-import com.devpaul.shared.domain.base64ToImageBitmap
-import com.devpaul.shared.domain.bitmapToBase64
-import com.devpaul.shared.domain.uriToBitmap
+import com.devpaul.shared.domain.uriToBase64
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 @Composable
@@ -66,6 +69,25 @@ fun ProfileImagePicker(
     val context = LocalContext.current
     val imageUri = remember { mutableStateOf<Uri?>(null) }
     val showDialog = remember { mutableStateOf(false) }
+    val coroutineScope = rememberCoroutineScope()
+    var imageProcessingJob by remember { mutableStateOf<Job?>(null) }
+    val currentOnImageSelected by rememberUpdatedState(onImageSelected)
+
+    fun selectImage(uri: Uri) {
+        imageProcessingJob?.cancel()
+        imageProcessingJob = coroutineScope.launch {
+            val base64 = try {
+                uriToBase64(context, uri)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                Toast.makeText(context, "No se pudo procesar la imagen", Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            imageUri.value = uri
+            currentOnImageSelected(base64, uri)
+        }
+    }
 
     val photoFile = remember {
         File(context.getExternalFilesDir("Pictures"), "profile_${System.currentTimeMillis()}.jpg")
@@ -79,20 +101,14 @@ fun ProfileImagePicker(
     val cameraLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
             if (success) {
-                imageUri.value = photoUri
-                val bitmap = uriToBitmap(context, photoUri)
-                val base64 = bitmapToBase64(bitmap)
-                onImageSelected(base64, photoUri)
+                selectImage(photoUri)
             }
         }
 
     val galleryLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             uri?.let {
-                imageUri.value = it
-                val bitmap = uriToBitmap(context, it)
-                val base64 = bitmapToBase64(bitmap)
-                onImageSelected(base64, it)
+                selectImage(it)
             }
         }
 
@@ -106,8 +122,14 @@ fun ProfileImagePicker(
             }
         }
 
-    val imageBitmap = remember(base64Image) {
-        base64Image?.let { base64ToImageBitmap(it) }
+    val imageBytes by produceState<ByteArray?>(initialValue = null, key1 = base64Image) {
+        value = withContext(Dispatchers.Default) {
+            try {
+                base64Image?.let { Base64.decode(it, Base64.DEFAULT) }
+            } catch (_: IllegalArgumentException) {
+                null
+            }
+        }
     }
 
     if (showDialog.value) {
@@ -163,34 +185,12 @@ fun ProfileImagePicker(
                 .fillMaxSize()
                 .clip(if (isCircular) CircleShape else RectangleShape)
 
-            when {
-                imageBitmap != null -> {
-                    Image(
-                        bitmap = imageBitmap,
-                        contentDescription = "Foto de perfil",
-                        contentScale = ContentScale.Crop,
-                        modifier = imageModifier
-                    )
-                }
-
-                imageUri.value != null -> {
-                    AsyncImage(
-                        model = imageUri.value,
-                        contentDescription = "Foto de perfil",
-                        contentScale = ContentScale.Crop,
-                        modifier = imageModifier
-                    )
-                }
-
-                else -> {
-                    AsyncImage(
-                        model = defaultImageUrl,
-                        contentDescription = "Foto de perfil",
-                        contentScale = ContentScale.Crop,
-                        modifier = imageModifier
-                    )
-                }
-            }
+            AsyncImage(
+                model = imageBytes ?: imageUri.value ?: defaultImageUrl,
+                contentDescription = "Foto de perfil",
+                contentScale = ContentScale.Crop,
+                modifier = imageModifier
+            )
         }
 
         if (showDialogOnClick) {

@@ -2,12 +2,20 @@ package com.devpaul.shared.domain
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
+import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
 import android.util.Base64
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
+import coil.imageLoader
+import coil.request.CachePolicy
+import coil.request.ErrorResult
+import coil.request.ImageRequest
+import coil.request.SuccessResult
+import coil.size.Precision
+import coil.size.Scale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
+import java.io.IOException
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -18,25 +26,26 @@ import java.time.format.DateTimeParseException
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-fun uriToBitmap(context: Context, uri: Uri): Bitmap {
-    val inputStream = context.contentResolver.openInputStream(uri)
-    return BitmapFactory.decodeStream(inputStream!!)
+suspend fun uriToBase64(context: Context, uri: Uri): String = withContext(Dispatchers.IO) {
+    val request = ImageRequest.Builder(context)
+        .data(uri)
+        .size(1024)
+        .scale(Scale.FIT)
+        .precision(Precision.EXACT)
+        .allowHardware(false)
+        .memoryCachePolicy(CachePolicy.DISABLED)
+        .diskCachePolicy(CachePolicy.DISABLED)
+        .build()
+    val result = context.imageLoader.execute(request)
+    val bitmap = ((result as? SuccessResult)?.drawable as? BitmapDrawable)?.bitmap
+        ?: throw IOException("No se pudo leer la imagen", (result as? ErrorResult)?.throwable)
+    bitmapToBase64(bitmap)
 }
 
-fun bitmapToBase64(bitmap: Bitmap, quality: Int = 40): String {
-    val outputStream = ByteArrayOutputStream()
-    bitmap.compress(Bitmap.CompressFormat.JPEG, quality, outputStream)
-    val byteArray = outputStream.toByteArray()
-    return Base64.encodeToString(byteArray, Base64.NO_WRAP)
-}
-
-fun base64ToImageBitmap(base64Str: String): ImageBitmap? {
-    return try {
-        val decodedBytes = Base64.decode(base64Str, Base64.DEFAULT)
-        val bitmap = BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.size)
-        bitmap.asImageBitmap()
-    } catch (e: Exception) {
-        null
+private fun bitmapToBase64(bitmap: Bitmap, quality: Int = 40): String {
+    return ByteArrayOutputStream().use { outputStream ->
+        check(bitmap.compress(Bitmap.CompressFormat.JPEG, quality, outputStream))
+        Base64.encodeToString(outputStream.toByteArray(), Base64.NO_WRAP)
     }
 }
 

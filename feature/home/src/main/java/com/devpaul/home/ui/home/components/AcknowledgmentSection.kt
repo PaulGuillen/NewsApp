@@ -3,7 +3,6 @@ package com.devpaul.home.ui.home.components
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -38,7 +37,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
-import coil.compose.rememberAsyncImagePainter
+import coil.compose.AsyncImage
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.theme.White
 import com.devpaul.home.data.datasource.mock.GratitudeMock
@@ -156,8 +155,8 @@ fun GratitudeCard(
                     .fillMaxWidth()
                     .height(140.dp)
             ) {
-                Image(
-                    painter = rememberAsyncImagePainter(gratitude.imageUrl),
+                AsyncImage(
+                    model = gratitude.imageUrl,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
