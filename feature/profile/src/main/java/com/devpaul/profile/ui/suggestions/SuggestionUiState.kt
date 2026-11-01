@@ -8,6 +8,7 @@ import com.devpaul.profile.domain.entity.PostEntity
 import com.devpaul.profile.domain.entity.ProfileUserEntity
 
 data class SuggestionUiState(
+    val dailyLimit: ResultState<Boolean> = ResultState.Loading,
     val createComment: ResultState<CommentEntity> = ResultState.Idle,
     val incrementLike: ResultState<GenericEntity> = ResultState.Loading,
     val posts: ResultState<PostEntity> = ResultState.Loading,

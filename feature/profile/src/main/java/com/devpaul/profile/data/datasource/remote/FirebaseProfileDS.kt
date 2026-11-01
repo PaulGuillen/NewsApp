@@ -11,22 +11,28 @@ import com.devpaul.profile.data.datasource.mapper.toPostEntity
 import com.devpaul.profile.data.datasource.mapper.toProfileEntity
 import com.devpaul.profile.data.datasource.mapper.valueOrDefault
 import com.devpaul.profile.domain.entity.CommentEntity
+import com.devpaul.profile.domain.entity.DailyCommentPolicy
+import com.devpaul.profile.domain.entity.DailyCommentLimitException
 import com.devpaul.profile.domain.entity.GenericEntity
 import com.devpaul.profile.domain.entity.GetCommentEntity
 import com.devpaul.profile.domain.entity.PostEntity
 import com.devpaul.profile.domain.entity.ProfileEntity
 import com.google.firebase.Timestamp
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.SetOptions
+import com.google.firebase.firestore.Source
+import java.time.Instant
 import kotlinx.coroutines.tasks.await
 import org.koin.core.annotation.Factory
 
 @Factory
 class FirebaseProfileDS(
-    private val firestore: FirebaseFirestore
+    private val firestore: FirebaseFirestore,
+    private val auth: FirebaseAuth,
 ) {
 
     suspend fun getProfileById(uid: String): ProfileEntity {
@@ -57,20 +63,31 @@ class FirebaseProfileDS(
     suspend fun createComment(
         commentRequest: CommentRequest
     ): CommentEntity {
-        val commentRef = firestore.collection(Constant.COMMENTS_COLLECTION).document()
+        val userId = requireNotNull(auth.currentUser?.uid) { "Inicia sesión para participar." }
+        require(userId == commentRequest.userId) { "La sesión cambió. Vuelve a abrir Sugerencias." }
+        val comment = commentRequest.comment.trim()
+        require(comment.isNotBlank() && comment.length <= DailyCommentPolicy.MAX_LENGTH) {
+            "Escribe entre 1 y ${DailyCommentPolicy.MAX_LENGTH} caracteres."
+        }
+        val commentRef = firestore.collection(Constant.COMMENTS_COLLECTION)
+            .document(DailyCommentPolicy.documentId(userId, Instant.now()))
 
-        commentRef.set(
-            hashMapOf(
-                COMMENT_ID_FIELD to commentRef.id,
-                USER_ID_FIELD to commentRequest.userId.valueOrDefault(),
-                NAME_FIELD to commentRequest.name.valueOrDefault(),
-                LASTNAME_FIELD to commentRequest.lastname.valueOrDefault(),
-                IMAGE_FIELD to commentRequest.image.orEmpty(),
-                COMMENT_FIELD to commentRequest.comment.valueOrDefault(),
-                CREATED_AT_FIELD to FieldValue.serverTimestamp(),
-                LIKES_FIELD to 0
+        firestore.runTransaction { transaction ->
+            if (transaction.get(commentRef).exists()) throw DailyCommentLimitException()
+            transaction.set(
+                commentRef,
+                hashMapOf(
+                    COMMENT_ID_FIELD to commentRef.id,
+                    USER_ID_FIELD to userId,
+                    NAME_FIELD to commentRequest.name.valueOrDefault(),
+                    LASTNAME_FIELD to commentRequest.lastname.valueOrDefault(),
+                    IMAGE_FIELD to commentRequest.image.orEmpty(),
+                    COMMENT_FIELD to comment,
+                    CREATED_AT_FIELD to FieldValue.serverTimestamp(),
+                    LIKES_FIELD to 0
+                )
             )
-        ).await()
+        }.await()
 
         val snapshot = commentRef.get().await()
 
@@ -107,6 +124,13 @@ class FirebaseProfileDS(
             comments = comments,
             nextPageCursor = nextCursor
         )
+    }
+
+    suspend fun hasCommentedToday(): Boolean {
+        val userId = requireNotNull(auth.currentUser?.uid) { "Inicia sesión para participar." }
+        return firestore.collection(Constant.COMMENTS_COLLECTION)
+            .document(DailyCommentPolicy.documentId(userId, Instant.now()))
+            .get(Source.SERVER).await().exists()
     }
 
     suspend fun getPost(): PostEntity {

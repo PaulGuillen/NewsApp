@@ -13,6 +13,7 @@ import org.koin.core.annotation.Factory
 class ProfileServiceDS(
     private val firebaseProfileDS: FirebaseProfileDS
 ) {
+    suspend fun hasCommentedToday(): Boolean = firebaseProfileDS.hasCommentedToday()
     suspend fun getProfileById(uid: String): ProfileEntity {
         return firebaseProfileDS.getProfileById(uid)
     }

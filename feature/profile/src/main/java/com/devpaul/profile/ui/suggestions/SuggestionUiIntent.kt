@@ -1,6 +1,7 @@
 package com.devpaul.profile.ui.suggestions
 
 sealed class SuggestionUiIntent {
+    data object CheckDailyLimit : SuggestionUiIntent()
     data class CreateComment(
         val userId: String,
         val name: String,

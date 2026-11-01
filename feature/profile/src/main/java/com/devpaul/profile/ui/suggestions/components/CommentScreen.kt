@@ -62,7 +62,7 @@ fun CommentScreen(
             val comments = comment.response.comments
             val hasNextPage = comment.response.nextPageCursor != null
             val listState = rememberLazyListState()
-            val shouldLoadMore = remember {
+            val shouldLoadMore = remember(listState, comments.size) {
                 derivedStateOf {
                     val lastVisibleIndex = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index
                     lastVisibleIndex == comments.lastIndex
@@ -79,7 +79,16 @@ fun CommentScreen(
                 modifier = Modifier.padding(8.dp),
                 state = listState
             ) {
-                items(comments) { commentData ->
+                if (comments.isEmpty()) {
+                    item {
+                        Text(
+                            "Todavía no hay comentarios. Comparte una idea para mejorar InfoPerú.",
+                            modifier = Modifier.padding(16.dp),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                items(comments, key = { it.id.ifBlank { it.commentId } }) { commentData ->
                     CommentCard(commentData = commentData)
                 }
 

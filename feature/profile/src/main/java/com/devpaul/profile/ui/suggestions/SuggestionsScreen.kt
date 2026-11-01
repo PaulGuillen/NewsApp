@@ -16,6 +16,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -24,8 +25,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.Lifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -35,6 +37,7 @@ import androidx.navigation.NavHostController
 import com.devpaul.core_data.util.Constant
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.profile.ui.components.rememberProfileUiColors
+import com.devpaul.profile.domain.entity.DailyCommentPolicy
 import com.devpaul.profile.ui.suggestions.components.CommentScreen
 import com.devpaul.profile.ui.suggestions.components.PostScreen
 import com.devpaul.shared.ui.components.atoms.base.ScreenLoading
@@ -42,12 +45,26 @@ import com.devpaul.shared.ui.components.atoms.base.image.ProfileImagePicker
 import com.devpaul.shared.ui.components.organisms.BaseContentLayout
 import com.devpaul.shared.ui.components.organisms.BaseScreenWithState
 import org.koin.androidx.compose.koinViewModel
+import kotlinx.coroutines.delay
+import java.time.Instant
 
 @Composable
 fun SuggestionsScreen(navController: NavHostController) {
     val viewModel: SuggestionViewModel = koinViewModel()
 
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(DailyCommentPolicy.millisUntilNextDay(Instant.now()) + 1000)
+            viewModel.executeUiIntent(SuggestionUiIntent.CheckDailyLimit)
+        }
+    }
+
     BaseScreenWithState(
+        lifecycle = { event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.executeUiIntent(SuggestionUiIntent.CheckDailyLimit)
+            }
+        },
         viewModel = viewModel,
         onInit = { _, _ -> viewModel.getProfileData() },
         onUiEvent = { event, _ ->
@@ -72,7 +89,7 @@ fun SuggestionContent(
     onIntent: (SuggestionUiIntent) -> Unit,
 ) {
     val colors = rememberProfileUiColors()
-    var commentText by remember { mutableStateOf("") }
+    var commentText by rememberSaveable { mutableStateOf("") }
     val createCommentState = uiState.createComment
 
     LaunchedEffect(createCommentState) {
@@ -84,7 +101,6 @@ fun SuggestionContent(
 
     when (createCommentState) {
         is ResultState.Loading -> ScreenLoading()
-        is ResultState.Error -> showSnackBar("Error al crear el comentario")
         else -> Unit
     }
 
@@ -103,6 +119,7 @@ fun SuggestionContent(
                 uiState = uiState,
                 commentText = commentText,
                 onCommentChange = { commentText = it },
+                onRetryDailyLimit = { onIntent(SuggestionUiIntent.CheckDailyLimit) },
                 onSendClick = {
                     if (commentText.isNotBlank()) {
                         onIntent(
@@ -167,11 +184,34 @@ fun CommentsFooter(
     uiState: SuggestionUiState,
     commentText: String,
     onCommentChange: (String) -> Unit,
-    onSendClick: () -> Unit
+    onSendClick: () -> Unit,
+    onRetryDailyLimit: () -> Unit = {},
 ) {
     val colors = rememberProfileUiColors()
+    val canParticipate = (uiState.dailyLimit as? ResultState.Success)?.response == false &&
+        uiState.createComment !is ResultState.Loading && uiState.profile != null
 
     Column(modifier = Modifier.padding(8.dp)) {
+        Text(
+            text = when (val dailyLimit = uiState.dailyLimit) {
+                is ResultState.Success -> if (dailyLimit.response) {
+                    "Gracias por participar. Podrás escribir de nuevo mañana (hora de Perú)."
+                } else "Una sugerencia o comentario al día por cuenta · Hora de Perú"
+                is ResultState.Error -> dailyLimit.message
+                else -> "Verificando tu participación de hoy…"
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.secondaryText,
+            modifier = Modifier.padding(bottom = 8.dp)
+        )
+        if (uiState.dailyLimit is ResultState.Error) {
+            androidx.compose.material3.TextButton(onClick = { onRetryDailyLimit() }) {
+                Text("Reintentar")
+            }
+        }
+        (uiState.createComment as? ResultState.Error)?.let { error ->
+            Text(error.message, color = MaterialTheme.colorScheme.error)
+        }
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = colors.surface),
@@ -196,9 +236,12 @@ fun CommentsFooter(
                 Spacer(modifier = Modifier.width(8.dp))
 
                 TextField(
+                    enabled = canParticipate,
+                    maxLines = 4,
                     value = commentText,
-                    onValueChange = onCommentChange,
-                    placeholder = { Text("Comentario") },
+                    onValueChange = { if (it.length <= DailyCommentPolicy.MAX_LENGTH) onCommentChange(it) },
+                    placeholder = { Text("Comparte tu sugerencia") },
+                    supportingText = { Text("${commentText.length}/${DailyCommentPolicy.MAX_LENGTH}") },
                     modifier = Modifier.weight(1f),
                     colors = TextFieldDefaults.colors(
                         focusedIndicatorColor = Color.Transparent,
@@ -213,7 +256,10 @@ fun CommentsFooter(
                     )
                 )
 
-                IconButton(onClick = onSendClick) {
+                IconButton(
+                    onClick = onSendClick,
+                    enabled = canParticipate && commentText.isNotBlank()
+                ) {
                     Icon(
                         Icons.AutoMirrored.Filled.Send,
                         contentDescription = "Enviar",

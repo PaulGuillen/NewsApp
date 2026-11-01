@@ -8,12 +8,15 @@ import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.lifecycle.StatefulViewModel
 import com.devpaul.profile.data.datasource.dto.req.CommentRequest
 import com.devpaul.profile.domain.entity.ProfileUserEntity
+import com.devpaul.profile.domain.entity.DailyCommentLimitException
+import com.devpaul.profile.domain.entity.DailyCommentPolicy
 import com.devpaul.profile.domain.usecase.CreateCommentUC
 import com.devpaul.profile.domain.usecase.GetCommentUC
 import com.devpaul.profile.domain.usecase.GetPostUC
 import com.devpaul.profile.domain.usecase.IncrementLikeUC
 import com.google.gson.Gson
 import org.koin.android.annotation.KoinViewModel
+import kotlinx.coroutines.sync.Mutex
 
 @KoinViewModel
 class SuggestionViewModel(
@@ -29,14 +32,18 @@ class SuggestionViewModel(
 ) {
 
     var profile: ProfileUserEntity? = null
+    private val commentMutex = Mutex()
+    private val paginationMutex = Mutex()
 
     init {
         SuggestionUiIntent.GetPost.execute()
         SuggestionUiIntent.GetComments(isNextPage = false).execute()
+        SuggestionUiIntent.CheckDailyLimit.execute()
     }
 
     override suspend fun onUiIntent(intent: SuggestionUiIntent) {
         when (intent) {
+            is SuggestionUiIntent.CheckDailyLimit -> launchIO { checkDailyLimit() }
             is SuggestionUiIntent.CreateComment -> launchIO {
                 createComment(
                     userId = intent.userId,
@@ -87,31 +94,63 @@ class SuggestionViewModel(
         image: String,
         comment: String
     ) {
-        updateUiStateOnMain { it.copy(createComment = ResultState.Loading) }
+        if (!commentMutex.tryLock()) return
+        try {
+            if (comment.isBlank() || comment.trim().length > DailyCommentPolicy.MAX_LENGTH) {
+                updateUiStateOnMain {
+                    it.copy(createComment = ResultState.Error("Escribe entre 1 y ${DailyCommentPolicy.MAX_LENGTH} caracteres."))
+                }
+                return
+            }
+            updateUiStateOnMain { it.copy(createComment = ResultState.Loading) }
 
-        val request = CommentRequest(
-            userId = userId.trim(),
-            name = name.trim(),
-            lastname = lastname.trim(),
-            image = image,
-            comment = comment.trim(),
-        )
+            val request = CommentRequest(
+                userId = userId.trim(),
+                name = name.trim(),
+                lastname = lastname.trim(),
+                image = image,
+                comment = comment.trim(),
+            )
 
-        when (val result = createCommentUC.createComment(request)) {
-            is Output.Success -> {
-                updateUiStateOnMain { uiState ->
-                    uiState.copy(createComment = ResultState.Success(result.data))
+            when (val result = createCommentUC.createComment(request)) {
+                is Output.Success -> {
+                    updateUiStateOnMain { uiState ->
+                        uiState.copy(
+                            createComment = ResultState.Success(result.data),
+                            dailyLimit = ResultState.Success(true)
+                        )
+                    }
+                }
+
+                is Output.Failure -> {
+                    val limitReached = generateSequence(result.error) { it.cause }
+                        .any { it is DailyCommentLimitException }
+                    updateUiStateOnMain { uiState ->
+                        uiState.copy(
+                            dailyLimit = if (limitReached) ResultState.Success(true) else uiState.dailyLimit,
+                            createComment = ResultState.Error(
+                                message = if (limitReached) DailyCommentLimitException().message.orEmpty()
+                                else ERROR_CREATE_COMMENT
+                            )
+                        )
+                    }
                 }
             }
+        } finally {
+            commentMutex.unlock()
+        }
+    }
 
-            is Output.Failure -> {
-                updateUiStateOnMain { uiState ->
-                    uiState.copy(
-                        createComment = ResultState.Error(
-                            message = result.error.message ?: ERROR_CREATE_COMMENT
-                        )
-                    )
-                }
+    private suspend fun checkDailyLimit() {
+        val creationState = uiState.createComment
+        when (val result = getCommentUC.hasCommentedToday()) {
+            is Output.Success -> updateUiStateOnMain {
+                if (it.createComment == creationState) {
+                    it.copy(dailyLimit = ResultState.Success(result.data))
+                } else it
+            }
+            is Output.Failure -> updateUiStateOnMain {
+                it.copy(dailyLimit = ResultState.Error("No pudimos verificar tu participación diaria. Reintenta con conexión."))
             }
         }
     }
@@ -173,47 +212,57 @@ class SuggestionViewModel(
     }
 
     private suspend fun fetchComments(isNextPage: Boolean = false) {
-        val cursor = uiState.nextPageCursor
-        updateUiStateOnMain { it.copy(isLoadingMore = true) }
+        if (isNextPage) {
+            if (!paginationMutex.tryLock()) return
+        } else {
+            paginationMutex.lock()
+        }
+        try {
+            val cursor = uiState.nextPageCursor
+            if (isNextPage && cursor == null) return
+            updateUiStateOnMain { it.copy(isLoadingMore = true) }
 
-        when (
-            val result = getCommentUC.getComments(
-                limit = 10,
-                lastTimestamp = if (isNextPage) cursor else null
-            )
-        ) {
-            is Output.Success -> {
-                val oldList = if (isNextPage) {
-                    (uiState.getComments as? ResultState.Success)?.response?.comments.orEmpty()
-                } else {
-                    emptyList()
+            when (
+                val result = getCommentUC.getComments(
+                    limit = 10,
+                    lastTimestamp = if (isNextPage) cursor else null
+                )
+            ) {
+                is Output.Success -> {
+                    val oldList = if (isNextPage) {
+                        (uiState.getComments as? ResultState.Success)?.response?.comments.orEmpty()
+                    } else {
+                        emptyList()
+                    }
+                    val newList = (oldList + result.data.comments).distinctBy { it.id.ifBlank { it.commentId } }
+                    val newCursor = result.data.nextPageCursor
+
+                    updateUiStateOnMain { state ->
+                        state.copy(
+                            getComments = ResultState.Success(
+                                result.data.copy(comments = newList)
+                            ),
+                            nextPageCursor = newCursor,
+                            isLoadingMore = false
+                        )
+                    }
                 }
-                val newList = oldList + result.data.comments
-                val newCursor = result.data.nextPageCursor
 
-                updateUiStateOnMain { state ->
-                    state.copy(
-                        getComments = ResultState.Success(
-                            result.data.copy(comments = newList)
-                        ),
-                        nextPageCursor = newCursor,
-                        isLoadingMore = false
-                    )
+                is Output.Failure -> {
+                    updateUiStateOnMain { state ->
+                        state.copy(
+                            isLoadingMore = false,
+                            getComments = if (!isNextPage) {
+                                ResultState.Error(result.error.message ?: ERROR_GET_COMMENTS)
+                            } else {
+                                state.getComments
+                            }
+                        )
+                    }
                 }
             }
-
-            is Output.Failure -> {
-                updateUiStateOnMain { state ->
-                    state.copy(
-                        isLoadingMore = false,
-                        getComments = if (!isNextPage) {
-                            ResultState.Error(result.error.message ?: ERROR_GET_COMMENTS)
-                        } else {
-                            state.getComments
-                        }
-                    )
-                }
-            }
+        } finally {
+            paginationMutex.unlock()
         }
     }
 
@@ -222,9 +271,9 @@ class SuggestionViewModel(
     }
 
     private companion object {
-        const val ERROR_CREATE_COMMENT = "An error occurred while creating comment."
-        const val ERROR_INCREMENT_LIKE = "An error occurred while incrementing like."
-        const val ERROR_GET_POSTS = "An error occurred while fetching all posts."
-        const val ERROR_GET_COMMENTS = "An error occurred while fetching comments."
+        const val ERROR_CREATE_COMMENT = "No pudimos enviar tu comentario. Revisa tu sesión, conexión y la fecha y hora del dispositivo."
+        const val ERROR_INCREMENT_LIKE = "No pudimos actualizar tu reacción."
+        const val ERROR_GET_POSTS = "No pudimos cargar las publicaciones."
+        const val ERROR_GET_COMMENTS = "No pudimos cargar los comentarios."
     }
 }

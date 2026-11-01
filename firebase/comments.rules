@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function peruDay() {
+      return int((request.time.toMillis() - 18000000) / 86400000);
+    }
+
+    match /comments/{commentId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && commentId == request.auth.uid + '_' + string(peruDay())
+        && request.resource.data.keys().hasOnly([
+          'commentId', 'userId', 'name', 'lastname', 'image', 'comment', 'createdAt', 'likes'
+        ])
+        && request.resource.data.commentId == commentId
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.lastname is string
+        && request.resource.data.image is string
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() >= 1
+        && request.resource.data.comment.size() <= 1000
+        && request.resource.data.comment.matches('(?s).*\\S.*')
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.likes == 0;
+      allow update, delete: if false;
+    }
+  }
+}

@@ -9,6 +9,7 @@ import com.devpaul.profile.domain.entity.PostEntity
 import com.devpaul.profile.domain.entity.ProfileEntity
 
 interface ProfileRepository {
+    suspend fun hasCommentedToday(): Boolean
     suspend fun profileById(uid: String): ProfileEntity
     suspend fun updateUserData(
         uid: String,
