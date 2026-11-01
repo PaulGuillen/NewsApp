@@ -10,6 +10,7 @@ import com.devpaul.profile.domain.entity.ProfileEntity
 import com.devpaul.profile.domain.entity.ProfileUserEntity
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.FieldValue
 
 fun DocumentSnapshot.toProfileEntity(uid: String): ProfileEntity {
     return ProfileEntity(
@@ -28,7 +29,7 @@ fun DocumentSnapshot.toProfileUserEntity(uid: String): ProfileUserEntity {
         phone = getString("phone").orEmpty(),
         birthdate = getString("birthdate").orEmpty(),
         email = getString("email").orEmpty(),
-        password = getString("password").orEmpty(),
+        password = "",
         image = getString("image")
     )
 }
@@ -41,7 +42,7 @@ fun UpdateRequest.toFirestoreMap(uid: String): Map<String, Any?> {
         "birthdate" to birthdate,
         "phone" to phone,
         "email" to email,
-        "password" to password,
+        "password" to FieldValue.delete(),
         "image" to image
     )
 }

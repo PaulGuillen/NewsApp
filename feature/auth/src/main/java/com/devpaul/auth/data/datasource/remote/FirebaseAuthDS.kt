@@ -53,7 +53,6 @@ class FirebaseAuthDS(
                         "name" to name,
                         "lastname" to lastname,
                         "email" to email,
-                        "password" to password,
                         "phone" to "",
                         "birthdate" to "",
                         "image" to ""
