@@ -61,6 +61,7 @@ fun ProfileScreen(navController: NavHostController) {
         onUiEvent = { event, _ ->
             when (event) {
                 is ProfileUiEvent.LaunchIntent -> context.startActivity(event.intent)
+                is ProfileUiEvent.OpenLegal -> navController.navigate(event.route) { launchSingleTop = true }
                 is ProfileUiEvent.UserLoggedOut -> {
                     navController.navigate(Screen.Login.route) {
                         popUpTo(0) { inclusive = true }

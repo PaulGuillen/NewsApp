@@ -30,4 +30,6 @@ sealed class Screen(val route: String) {
     data object ProfileUpdate : Screen(route = "profile/update")
     data object Suggestions : Screen(route = "profile/suggestions")
     data object About : Screen(route = "profile/about")
+    data object Terms : Screen(route = "legal/terms")
+    data object Privacy : Screen(route = "legal/privacy")
 }

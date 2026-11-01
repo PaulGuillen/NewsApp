@@ -1,6 +1,7 @@
 package com.devpaul.core_data.util
 
 object Constant {
+    const val LEGAL_DOCUMENT_VERSION = "1.0"
     // DataStore Keys
     const val LOG_IN_KEY = "logIn"
     const val NEWS_COACHMARK_SHOWN_KEY = "coachMarkNews"

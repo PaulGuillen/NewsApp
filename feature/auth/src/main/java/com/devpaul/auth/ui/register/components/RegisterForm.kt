@@ -256,13 +256,6 @@ fun RegisterBody(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            Text(
-                text = "Al registrarte, aceptas nuestros Términos y Condiciones y la Política de Privacidad.",
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.body,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
         }
     }
 }

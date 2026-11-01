@@ -1,7 +1,7 @@
 package com.devpaul.profile.ui.profile
 
 import android.content.Intent
-import androidx.core.net.toUri
+import com.devpaul.core_data.Screen
 import com.devpaul.core_data.serialization.Wrapper
 import com.devpaul.core_data.util.Constant.LOG_IN_KEY
 import com.devpaul.core_data.util.Constant.USER_UID_KEY
@@ -95,13 +95,11 @@ class ProfileViewModel(
     }
 
     private fun openTerms() {
-        val termsIntent = Intent(Intent.ACTION_VIEW, "https://paulguillen.github.io/Think-Terms-Conditions/".toUri())
-        ProfileUiEvent.LaunchIntent(intent = termsIntent).send()
+        ProfileUiEvent.OpenLegal(Screen.Terms.route).send()
     }
 
     private fun openPrivacy() {
-        val privacyIntent = Intent(Intent.ACTION_VIEW, "https://paulguillen.github.io/Think-Privacy/".toUri())
-        ProfileUiEvent.LaunchIntent(intent = privacyIntent).send()
+        ProfileUiEvent.OpenLegal(Screen.Privacy.route).send()
     }
 
     private fun logOut() {

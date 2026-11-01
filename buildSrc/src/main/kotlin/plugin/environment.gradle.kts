@@ -3,6 +3,8 @@ package plugin
 import com.android.build.gradle.BaseExtension
 
 val dimensionName = "environment"
+val legalResponsible = providers.gradleProperty("infoperu.legalResponsible").orElse("Equipo de InfoPerú").get()
+val legalContactEmail = providers.gradleProperty("infoperu.legalContactEmail").orElse("").get()
 
 project.extensions.findByType(BaseExtension::class.java)?.let { android ->
     android.apply {
@@ -16,6 +18,8 @@ project.extensions.findByType(BaseExtension::class.java)?.let { android ->
                 versionCode = 13
                 buildConfigField("String", "VERSION_NAME", "\"$versionName\"")
                 buildConfigField("String", "ENVIRONMENT", "\"prod\"")
+                buildConfigField("String", "LEGAL_RESPONSIBLE", "\"${legalResponsible.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
+                buildConfigField("String", "LEGAL_CONTACT_EMAIL", "\"${legalContactEmail.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
                 buildConfigField("int", "VERSION_CODE", "$versionCode")
                 buildConfigField("String", "BASE_URL", "\"https://infoperu-be.fly.dev\"")
                 buildConfigField("String", "BASE_URL_NEWS", "\"https://newsapi.org/\"")
@@ -34,6 +38,8 @@ project.extensions.findByType(BaseExtension::class.java)?.let { android ->
                 versionCode = 1
                 buildConfigField("String", "VERSION_NAME", "\"$versionName\"")
                 buildConfigField("String", "ENVIRONMENT", "\"dev\"")
+                buildConfigField("String", "LEGAL_RESPONSIBLE", "\"${legalResponsible.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
+                buildConfigField("String", "LEGAL_CONTACT_EMAIL", "\"${legalContactEmail.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
                 buildConfigField("int", "VERSION_CODE", "$versionCode")
                 buildConfigField("String", "BASE_URL", "\"http://192.168.100.6:3000/\"")
                 buildConfigField("String", "BASE_URL_NEWS", "\"https://newsapi.org/\"")

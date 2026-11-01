@@ -8,10 +8,18 @@ import com.devpaul.profile.ui.about.AboutScreen
 import com.devpaul.profile.ui.profile.ProfileScreen
 import com.devpaul.profile.ui.suggestions.SuggestionsScreen
 import com.devpaul.profile.ui.update.UpdateScreen
+import com.devpaul.shared.ui.legal.LegalDocument
+import com.devpaul.shared.ui.legal.LegalDocumentScreen
 
 fun NavGraphBuilder.profileGraph(
     navController: NavHostController,
 ) {
+    composable(Screen.Terms.route) {
+        LegalDocumentScreen(LegalDocument.Terms, onBack = { navController.popBackStack() })
+    }
+    composable(Screen.Privacy.route) {
+        LegalDocumentScreen(LegalDocument.Privacy, onBack = { navController.popBackStack() })
+    }
     composable(route = Screen.Profile.route) {
         ProfileScreen(navController = navController)
     }
