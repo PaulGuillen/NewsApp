@@ -38,9 +38,9 @@ fun TopBarPrincipal(
     Surface(
         modifier = modifier
             .fillMaxWidth()
+            .statusBarsPadding()
             .height(60.dp)
-            .background(MaterialTheme.colorScheme.surface)
-            .statusBarsPadding(),
+            .background(MaterialTheme.colorScheme.surface),
     ) {
         when (style) {
             1 -> {

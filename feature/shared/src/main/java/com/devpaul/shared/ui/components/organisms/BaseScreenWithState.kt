@@ -2,6 +2,8 @@ package com.devpaul.shared.ui.components.organisms
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
@@ -151,6 +153,7 @@ fun <UiState, UiIntent, UiEvent> BaseScreenWithState(
 
     // Scaffold para envolver el contenido de la pantalla.
     Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { CenteredSnackBarHost(hostState = snackBarHostState) },
         containerColor = MaterialTheme.colorScheme.background
     ) { padding ->
