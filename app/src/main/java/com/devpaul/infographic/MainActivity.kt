@@ -1,5 +1,6 @@
 package com.devpaul.infographic
 
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -9,15 +10,15 @@ import androidx.activity.result.contract.ActivityResultContracts.StartIntentSend
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.Color
 import androidx.core.content.pm.PackageInfoCompat
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
 import com.devpaul.core_platform.theme.InfoXPeruTheme
-import com.devpaul.core_platform.theme.SetStatusBarColor
 import com.devpaul.infographic.ui.ForceUpdateScreen
 import com.devpaul.infographic.ui.openPlayStore
 import com.google.android.play.core.appupdate.AppUpdateManager
@@ -70,7 +71,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         appUpdateManager = AppUpdateManagerFactory.create(this)
-        enableEdgeToEdge()
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            enableEdgeToEdge()
+        }
 
         if (isUpdateRequiredForInstalledVersion()) {
             updateState = UpdateState.Required
@@ -78,13 +81,14 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val isDarkTheme = isSystemInDarkTheme()
-            val statusBarColor = if (isDarkTheme) Color.Black else Color.White
             val navController = rememberNavController()
 
-            SetStatusBarColor(
-                color = statusBarColor,
-                darkIcons = !isDarkTheme
-            )
+            SideEffect {
+                WindowCompat.getInsetsController(window, window.decorView).apply {
+                    isAppearanceLightStatusBars = !isDarkTheme
+                    isAppearanceLightNavigationBars = !isDarkTheme
+                }
+            }
 
             InfoXPeruTheme(
                 darkTheme = isDarkTheme,
