@@ -23,7 +23,7 @@ Mientras no se confirme esa identidad, se muestra «Equipo de InfoPerú» y un
 acceso al contacto del desarrollador de la ficha de Google Play. Estos valores
 deben revisarse junto con los textos, los proveedores realmente habilitados,
 la conservación y el procedimiento de eliminación antes de publicar la política.
-La versión de la app se conserva en `1.0.10`, código `13`.
+La versión de producción es `1.0.11`, código `14`.
 
 Se eliminó la copia de contraseñas al crear perfiles. Al actualizar un perfil se
 elimina el campo heredado `password`, y los mappers nuevos ya no lo leen. Las
