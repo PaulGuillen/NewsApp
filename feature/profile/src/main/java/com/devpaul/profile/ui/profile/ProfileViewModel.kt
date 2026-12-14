@@ -3,7 +3,6 @@ package com.devpaul.profile.ui.profile
 import android.content.Intent
 import com.devpaul.core_data.Screen
 import com.devpaul.core_data.serialization.Wrapper
-import com.devpaul.core_data.util.Constant.LOG_IN_KEY
 import com.devpaul.core_data.util.Constant.USER_UID_KEY
 import com.devpaul.core_domain.entity.Output
 import com.devpaul.core_domain.use_case.DataStoreUseCase
@@ -33,7 +32,7 @@ class ProfileViewModel(
             is ProfileUiIntent.ShareApp -> sharedApp()
             is ProfileUiIntent.OpenTerms -> openTerms()
             is ProfileUiIntent.OpenPrivacy -> openPrivacy()
-            is ProfileUiIntent.Logout -> logOut()
+            is ProfileUiIntent.RequestLogout -> ProfileUiEvent.RequestLogout.send()
         }
     }
 
@@ -100,13 +99,6 @@ class ProfileViewModel(
 
     private fun openPrivacy() {
         ProfileUiEvent.OpenLegal(Screen.Privacy.route).send()
-    }
-
-    private suspend fun logOut() {
-        userProfileUC.signOut()
-        dataStoreUseCase.setValue(LOG_IN_KEY, false)
-        dataStoreUseCase.setValue(USER_UID_KEY, "")
-        ProfileUiEvent.UserLoggedOut.send()
     }
 
     private companion object {

@@ -13,6 +13,7 @@ import com.devpaul.shared.ui.legal.LegalDocumentScreen
 
 fun NavGraphBuilder.profileGraph(
     navController: NavHostController,
+    onRequestLogout: () -> Unit,
 ) {
     composable(Screen.Terms.route) {
         LegalDocumentScreen(LegalDocument.Terms, onBack = { navController.popBackStack() })
@@ -21,7 +22,7 @@ fun NavGraphBuilder.profileGraph(
         LegalDocumentScreen(LegalDocument.Privacy, onBack = { navController.popBackStack() })
     }
     composable(route = Screen.Profile.route) {
-        ProfileScreen(navController = navController)
+        ProfileScreen(navController = navController, onRequestLogout = onRequestLogout)
     }
 
     composable(route = Screen.ProfileUpdate.route) {

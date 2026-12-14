@@ -51,7 +51,7 @@ import com.devpaul.shared.ui.components.organisms.BaseScreenWithState
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun ProfileScreen(navController: NavHostController) {
+fun ProfileScreen(navController: NavHostController, onRequestLogout: () -> Unit) {
     val viewModel: ProfileViewModel = koinViewModel()
     val context = LocalContext.current
 
@@ -62,11 +62,7 @@ fun ProfileScreen(navController: NavHostController) {
             when (event) {
                 is ProfileUiEvent.LaunchIntent -> context.startActivity(event.intent)
                 is ProfileUiEvent.OpenLegal -> navController.navigate(event.route) { launchSingleTop = true }
-                is ProfileUiEvent.UserLoggedOut -> {
-                    navController.navigate(Screen.Login.route) {
-                        popUpTo(0) { inclusive = true }
-                    }
-                }
+                is ProfileUiEvent.RequestLogout -> onRequestLogout()
             }
         },
         observeBackKeys = listOf("shouldReload"),
@@ -193,7 +189,7 @@ fun ProfileContent(
                 ProfileActionButton(
                     text = "Cerrar sesión",
                     icon = Icons.AutoMirrored.Filled.Logout,
-                    onClick = { onIntent(ProfileUiIntent.Logout) }
+                    onClick = { onIntent(ProfileUiIntent.RequestLogout) }
                 )
             }
 
