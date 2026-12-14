@@ -410,4 +410,5 @@
 <string name="cache_hours">"%1$s hours"</string>
 <string name="cache_hours_and_minutes">"%1$s and %2$s"</string>
 <string name="cache_ready_to_refresh">"You can refresh now"</string>
+    <string name="news_show_guide">Show News guide</string>
 </resources>

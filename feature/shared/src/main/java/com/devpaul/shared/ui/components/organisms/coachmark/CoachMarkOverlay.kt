@@ -33,13 +33,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.localization.AppText
@@ -52,7 +55,8 @@ fun CoachMarkOverlay(
     title: String,
     description: String,
     onNext: () -> Unit,
-    onSkip: () -> Unit
+    onSkip: () -> Unit,
+    targetVerticalPadding: Dp = 0.dp,
 ) {
     val infiniteTransition = rememberInfiniteTransition(label = "coachmark_pulse")
     val pulseProgress by infiniteTransition.animateFloat(
@@ -73,8 +77,19 @@ fun CoachMarkOverlay(
             .fillMaxSize()
             .graphicsLayer { alpha = 0.99f }
     ) {
+        // Loading, tab changes or navigation can detach a retained guide target.
+        // Check during drawing too: it may detach after composition has finished.
+        if (!target.isAttached) return@Canvas
+        val targetBounds = target.boundsInRoot()
+        if (targetBounds.isEmpty) return@Canvas
+        val verticalPadding = targetVerticalPadding.toPx()
+        val rect = Rect(
+            left = targetBounds.left,
+            top = targetBounds.top - verticalPadding,
+            right = targetBounds.right,
+            bottom = targetBounds.bottom + verticalPadding,
+        )
         drawRect(Color.Black.copy(alpha = 0.7f))
-        val rect = target.boundsInRoot()
         val basePadding = 8.dp.toPx()
         val animatedPadding = basePadding + (pulseProgress * 16.dp.toPx())
         val pulseAlpha = 0.4f * (1f - pulseProgress)
@@ -107,7 +122,7 @@ fun CoachMarkOverlay(
     val isDark = isSystemInDarkTheme()
     // Neon style similar to EmergencyCard
     val containerBrush = if (isDark) {
-        androidx.compose.ui.graphics.Brush.horizontalGradient(
+        Brush.horizontalGradient(
             colors = listOf(
                 Color(0xFF052A2E),
                 Color(0xFF063C42)

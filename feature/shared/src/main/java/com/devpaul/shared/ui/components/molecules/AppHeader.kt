@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +39,7 @@ fun AppHeader(
     icon: ImageVector = Icons.Default.Public,
     onNotificationClick: (() -> Unit)? = null,
     onBackClick: (() -> Unit)? = null,
+    onHelpClick: (() -> Unit)? = null,
 
 ) {
     val resolvedSubtitle = subtitle ?: currentAppDate()
@@ -90,6 +92,13 @@ fun AppHeader(
             )
         }
 
+        onHelpClick?.let {
+            IconButton(onClick = it) {
+                Icon(Icons.Outlined.HelpOutline,
+                    contentDescription = AppText.get(UiTextR.string.news_show_guide),
+                    tint = MaterialTheme.colorScheme.primary)
+            }
+        }
         onNotificationClick?.let {
             IconButton(onClick = it) {
                 Icon(
