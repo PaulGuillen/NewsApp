@@ -14,8 +14,8 @@ project.extensions.findByType(BaseExtension::class.java)?.let { android ->
             create("prod") {
                 dimension = dimensionName
                 versionNameSuffix = "-prod"
-                versionName = "1.0.11"
-                versionCode = 14
+                versionName = "1.0.12"
+                versionCode = 15
                 buildConfigField("String", "VERSION_NAME", "\"$versionName\"")
                 buildConfigField("String", "ENVIRONMENT", "\"prod\"")
                 buildConfigField("String", "LEGAL_RESPONSIBLE", "\"${legalResponsible.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
