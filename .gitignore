@@ -253,3 +253,6 @@ fabric.properties
 .kotlin_sessions/
 *.salive
 kotlin-compiler-*
+
+# Local documentation and reference projects
+/docs/
