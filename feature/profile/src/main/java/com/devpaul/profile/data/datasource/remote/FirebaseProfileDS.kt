@@ -1,5 +1,11 @@
 package com.devpaul.profile.data.datasource.remote
 
+import android.content.Context
+import androidx.credentials.CredentialManager
+import androidx.credentials.ClearCredentialStateRequest
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import com.devpaul.core_data.util.Constant
 import com.devpaul.profile.data.datasource.dto.req.CommentRequest
 import com.devpaul.profile.data.datasource.dto.req.UpdateRequest
@@ -33,7 +39,19 @@ import org.koin.core.annotation.Factory
 class FirebaseProfileDS(
     private val firestore: FirebaseFirestore,
     private val auth: FirebaseAuth,
+    private val context: Context,
 ) {
+
+    suspend fun signOut() = withContext(NonCancellable) {
+        auth.signOut()
+        try {
+            withTimeout(3_000) {
+                CredentialManager.create(context).clearCredentialState(ClearCredentialStateRequest())
+            }
+        } catch (_: Exception) {
+            // Firebase logout still succeeds when the provider is unavailable.
+        }
+    }
 
     suspend fun getProfileById(uid: String): ProfileEntity {
         val snapshot = firestore.collection(Constant.USERS_COLLECTION).document(uid).get().await()

@@ -15,6 +15,8 @@ import org.koin.core.annotation.Factory
 class ProfileRepositoryImpl(
     private val profileServiceDS: ProfileServiceDS,
 ) : ProfileRepository {
+    override suspend fun signOut() = profileServiceDS.signOut()
+
     override suspend fun hasCommentedToday(): Boolean = profileServiceDS.hasCommentedToday()
 
     override suspend fun profileById(uid: String): ProfileEntity {

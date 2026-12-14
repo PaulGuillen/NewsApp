@@ -10,6 +10,8 @@ class UserProfileUC(
     private val profileRepository: ProfileRepository,
 ) {
 
+    suspend fun signOut() = profileRepository.signOut()
+
     suspend fun profileById(uid: String): Output<ProfileEntity, Throwable> {
         return try {
             Output.Success(profileRepository.profileById(uid))

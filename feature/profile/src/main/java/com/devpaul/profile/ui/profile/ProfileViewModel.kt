@@ -102,8 +102,10 @@ class ProfileViewModel(
         ProfileUiEvent.OpenLegal(Screen.Privacy.route).send()
     }
 
-    private fun logOut() {
+    private suspend fun logOut() {
+        userProfileUC.signOut()
         dataStoreUseCase.setValue(LOG_IN_KEY, false)
+        dataStoreUseCase.setValue(USER_UID_KEY, "")
         ProfileUiEvent.UserLoggedOut.send()
     }
 
