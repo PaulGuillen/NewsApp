@@ -30,7 +30,7 @@ fun CountryCards(
 ) {
     when (countryState) {
         is ResultState.Loading -> {
-            SkeletonRenderer(type = SkeletonType.COUNTRY_CARD)
+            SkeletonRenderer(type = SkeletonType.COUNTRY_CARD, modifier = modifier)
         }
 
         is ResultState.Success -> {

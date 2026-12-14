@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -33,8 +33,10 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
+import com.devpaul.core_platform.theme.BrickRed
 import com.devpaul.news.data.datasource.mock.NewsMock
 import com.devpaul.news.domain.entity.CountryItemEntity
+import com.devpaul.shared.ui.components.atoms.skeleton.news.NewsLayoutMetrics
 
 @Composable
 fun CountryCard(
@@ -46,13 +48,13 @@ fun CountryCard(
     val isDark = isSystemInDarkTheme()
 
     val background by animateColorAsState(
-        targetValue = if (isSelected) Color(0xFF052E2B) else Color.Transparent,
+        targetValue = if (isSelected) BrickRed else Color.Transparent,
         label = "bg"
     )
 
     val borderColor by animateColorAsState(
         targetValue = if (isSelected)
-            Color(0xFF10D7EE) // BrandAccent
+            BrickRed
         else
             if (isDark) Color(0xFF1E293B) else Color(0xFFE5E7EB),
         label = "border"
@@ -60,7 +62,7 @@ fun CountryCard(
 
     val textColor by animateColorAsState(
         targetValue = if (isSelected)
-            Color(0xFF10D7EE)
+            Color.White
         else if (isDark)
             Color.White
         else
@@ -70,15 +72,15 @@ fun CountryCard(
 
     Box(
         modifier = Modifier
+            .heightIn(min = NewsLayoutMetrics.CountryMinHeight)
             .clip(RoundedCornerShape(50))
             .background(background)
             .border(1.dp, borderColor, RoundedCornerShape(50))
             .clickable { onClick() }
-            .padding(10.dp)
+            .padding(horizontal = 10.dp, vertical = NewsLayoutMetrics.CountryVerticalPadding)
     ) {
 
         Row(
-            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
@@ -88,7 +90,7 @@ fun CountryCard(
                 model = country.imageUrl,
                 contentDescription = country.title,
                 modifier = Modifier
-                    .size(22.dp)
+                    .size(NewsLayoutMetrics.CountryIconSize)
                     .clip(CircleShape)
             ) {
                 when (painter.state) {
@@ -102,7 +104,7 @@ fun CountryCard(
                         Icon(
                             imageVector = Icons.Default.Public, // o Newspaper
                             contentDescription = null,
-                            tint = Color.Gray,
+                            tint = if (isSelected) Color.White else Color.Gray,
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -114,21 +116,13 @@ fun CountryCard(
             Text(
                 text = country.title.uppercase(),
                 color = textColor,
-                fontSize = 12.sp
+                fontSize = 12.sp,
+                lineHeight = NewsLayoutMetrics.CountryLabelLineHeight,
+                maxLines = 1
             )
         }
 
-        // 🔥 GLOW SOLO EN DARK + SELECTED
-        if (isDark && isSelected) {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .background(
-                        Color(0xFF10D7EE).copy(alpha = 0.12f),
-                        RoundedCornerShape(50)
-                    )
-            )
-        }
+
     }
 }
 

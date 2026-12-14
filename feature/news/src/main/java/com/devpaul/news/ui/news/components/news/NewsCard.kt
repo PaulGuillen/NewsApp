@@ -12,14 +12,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,14 +38,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import com.devpaul.core_platform.theme.BrandAccent
+import com.devpaul.core_platform.theme.BrickRed
 import com.devpaul.core_platform.theme.GreenDark
 import com.devpaul.shared.data.datasource.NewsSavedStore
 import com.devpaul.shared.data.datasource.SavedNews
+import com.devpaul.shared.ui.components.atoms.skeleton.news.NewsLayoutMetrics
+import com.devpaul.shared.ui.components.molecules.ArticleSurface
 import kotlinx.coroutines.launch
 
 @Composable
@@ -74,33 +79,36 @@ fun NewsCard(
     )
 
     val metaColor = if (isDark) Color(0xFF94A3B8) else Color(0xFF64748B)
-    val divider = if (isDark) Color(0xFF1E293B) else Color(0xFFE2E8F0)
 
+    ArticleSurface(modifier = modifier) {
     Column(
-        modifier = modifier
-            .then(Modifier.fillMaxWidth())
+        modifier = Modifier.fillMaxWidth()
             .clickable {
                 onSelect()
                 context.startActivity(
                     Intent(Intent.ACTION_VIEW, url.toUri())
                 )
             }
-            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .padding(horizontal = NewsLayoutMetrics.ItemHorizontalPadding, vertical = NewsLayoutMetrics.ItemVerticalPadding)
     ) {
 
         // 🔥 TITLE
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium.copy(
-                lineHeight = 22.sp
+                lineHeight = NewsLayoutMetrics.TitleLineHeight
             ),
-            color = titleColor
+            color = titleColor,
+            minLines = 2,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
         )
 
         Spacer(modifier = Modifier.height(10.dp))
 
         // 🔥 META ROW
         Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = NewsLayoutMetrics.MetadataMinHeight),
             verticalAlignment = Alignment.CenterVertically
         ) {
 
@@ -111,14 +119,19 @@ fun NewsCard(
             Text(
                 text = category.uppercase(),
                 color = metaColor,
-                fontSize = 11.sp
+                fontSize = 11.sp,
+                lineHeight = NewsLayoutMetrics.MetadataLineHeight,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
 
             Spacer(modifier = Modifier.width(6.dp))
 
             Text(
                 text = "•",
-                color = metaColor
+                color = metaColor,
+                lineHeight = NewsLayoutMetrics.MetadataLineHeight,
             )
 
             Spacer(modifier = Modifier.width(6.dp))
@@ -126,10 +139,14 @@ fun NewsCard(
             Text(
                 text = time,
                 color = metaColor,
-                fontSize = 11.sp
+                fontSize = 11.sp,
+                lineHeight = NewsLayoutMetrics.MetadataLineHeight,
+                modifier = Modifier.widthIn(max = 144.dp),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.width(8.dp))
 
             // 🔥 BOOKMARK ICON
             val inspection = LocalInspectionMode.current
@@ -146,7 +163,7 @@ fun NewsCard(
             val scope = rememberCoroutineScope()
 
             val icon = if (isSaved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder
-            val tintColor = if (isSaved) BrandAccent else metaColor
+            val tintColor = if (isSaved) BrickRed else metaColor
 
             Icon(
                 imageVector = icon,
@@ -175,7 +192,7 @@ fun NewsCard(
         }
     }
 
-    HorizontalDivider(Modifier, thickness = 0.6.dp, color = divider)
+    }
 }
 
 @Composable
@@ -197,7 +214,9 @@ fun SourceBadge(source: String) {
         Text(
             text = source,
             color = color,
-            fontSize = 10.sp
+            fontSize = 10.sp,
+            lineHeight = NewsLayoutMetrics.MetadataLineHeight,
+            maxLines = 1,
         )
     }
 }
