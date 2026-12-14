@@ -20,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.devpaul.profile.ui.components.rememberProfileUiColors
@@ -28,6 +29,8 @@ import com.devpaul.profile.ui.components.rememberProfileUiColors
 fun ProfileItem(
     title: String,
     subtitle: String? = null,
+    icon: ImageVector = Icons.Default.Person,
+    value: String? = null,
     onClick: (() -> Unit)? = null
 ) {
     val colors = rememberProfileUiColors()
@@ -50,7 +53,7 @@ fun ProfileItem(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Default.Person,
+                imageVector = icon,
                 contentDescription = null,
                 tint = colors.accent
             )
@@ -72,6 +75,10 @@ fun ProfileItem(
             }
         }
 
+        value?.let {
+            Text(it, color = colors.secondaryText, fontSize = 12.sp,
+                modifier = Modifier.padding(start = 8.dp, end = 8.dp))
+        }
         if (onClick != null) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowForwardIos,

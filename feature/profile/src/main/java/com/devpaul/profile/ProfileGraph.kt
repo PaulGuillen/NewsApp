@@ -6,7 +6,6 @@ import androidx.navigation.compose.composable
 import com.devpaul.core_data.Screen
 import com.devpaul.profile.ui.about.AboutScreen
 import com.devpaul.profile.ui.profile.ProfileScreen
-import com.devpaul.profile.ui.suggestions.SuggestionsScreen
 import com.devpaul.profile.ui.update.UpdateScreen
 import com.devpaul.shared.ui.legal.LegalDocument
 import com.devpaul.shared.ui.legal.LegalDocumentScreen
@@ -27,10 +26,6 @@ fun NavGraphBuilder.profileGraph(
 
     composable(route = Screen.ProfileUpdate.route) {
         UpdateScreen(navController = navController)
-    }
-
-    composable(route = Screen.Suggestions.route) {
-        SuggestionsScreen(navController = navController)
     }
 
     composable(route = Screen.About.route) {
