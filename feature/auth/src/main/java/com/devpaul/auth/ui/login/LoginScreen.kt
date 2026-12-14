@@ -61,12 +61,11 @@ fun LoginContent(
 ) {
     LoginForm(
         navHostController = navHostController,
-        onLogin = { email, password, rememberMe ->
+        onLogin = { email, password ->
             onIntent(
                 LoginUiIntent.Login(
                     email = email.trim(),
-                    password = password.trim(),
-                    rememberMe = rememberMe,
+                    password = password,
                 )
             )
         },

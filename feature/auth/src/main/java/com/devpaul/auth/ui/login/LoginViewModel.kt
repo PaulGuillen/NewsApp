@@ -31,16 +31,16 @@ class LoginViewModel(
             is LoginUiIntent.Login -> login(
                 email = intent.email,
                 password = intent.password,
-                rememberMe = intent.rememberMe,
             )
 
+            is LoginUiIntent.GoogleToken -> loginWithGoogle(intent.idToken)
             is LoginUiIntent.ResetPassword -> sendPasswordResetEmail(email = intent.email)
             is LoginUiIntent.CheckUserLoggedIn -> launchIO { checkUserLoggedIn() }
             is LoginUiIntent.DismissDialog -> onDialogDismissed()
         }
     }
 
-    private suspend fun login(email: String, password: String, rememberMe: Boolean) {
+    private suspend fun login(email: String, password: String) {
         updateUiStateOnMain {
             it.copy(loginStatus = ResultState.Loading)
         }
@@ -50,7 +50,7 @@ class LoginViewModel(
                 val auth: Auth = result.data
 
                 dataStoreUseCase.setValue(USER_UID_KEY, auth.uid)
-                dataStoreUseCase.setValue(LOG_IN_KEY, rememberMe)
+                dataStoreUseCase.setValue(LOG_IN_KEY, true)
 
                 updateUiStateOnMain {
                     it.copy(loginStatus = ResultState.Success(auth))
@@ -65,6 +65,26 @@ class LoginViewModel(
                 updateUiStateOnMain {
                     it.copy(loginStatus = ResultState.Error(message))
                 }
+            }
+        }
+    }
+
+    private suspend fun loginWithGoogle(idToken: String) {
+        if (uiState.loginStatus is ResultState.Loading) return
+        updateUiStateOnMain { it.copy(loginStatus = ResultState.Loading) }
+        when (val result = authUC.signInWithGoogle(idToken)) {
+            is Output.Success -> {
+                dataStoreUseCase.setValue(USER_UID_KEY, result.data.uid)
+                dataStoreUseCase.setValue(LOG_IN_KEY, true)
+                updateUiStateOnMain { it.copy(loginStatus = ResultState.Success(result.data)) }
+                LoginUiEvent.UserLogged.send()
+            }
+            is Output.Failure -> updateUiStateOnMain {
+                it.copy(loginStatus = ResultState.Error(
+                    if (result.error == AuthUC.Failure.Network)
+                        "No se pudo conectar. Revisa tu conexi\u00f3n e int\u00e9ntalo nuevamente."
+                    else "No se pudo completar el acceso con Google o preparar tu perfil. Int\u00e9ntalo nuevamente.",
+                ))
             }
         }
     }
@@ -141,7 +161,7 @@ class LoginViewModel(
 
     private suspend fun checkUserLoggedIn() {
         val isLoggedIn = dataStoreUseCase.getBoolean(LOG_IN_KEY) == true
-        if (isLoggedIn) {
+        if (isLoggedIn && authUC.hasActiveSession()) {
             updateUiStateOnMain { it.copy(loginStatus = ResultState.Loading) }
             delay(Constant.LOGIN_DELAY)
             LoginUiEvent.UserLogged.send()
