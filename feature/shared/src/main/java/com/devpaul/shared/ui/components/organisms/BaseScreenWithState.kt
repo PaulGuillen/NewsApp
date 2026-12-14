@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -53,6 +54,8 @@ fun <UiState, UiIntent, UiEvent> BaseScreenWithState(
 
     // Manejador personalizado para interceptar el botón de retroceso del sistema.
     onBackPressed: ((onBackWithResult: (String, Any) -> Unit) -> Unit)? = null,
+
+    containerColor: Color = MaterialTheme.colorScheme.background,
 
     // Composable de contenido que recibe el estado y funciones clave.
     content: @Composable (
@@ -155,7 +158,7 @@ fun <UiState, UiIntent, UiEvent> BaseScreenWithState(
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { CenteredSnackBarHost(hostState = snackBarHostState) },
-        containerColor = MaterialTheme.colorScheme.background
+        containerColor = containerColor
     ) { padding ->
         content(padding, uiState, executeIntent, showSnackBar, onBackWithResult)
     }

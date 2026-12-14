@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -31,7 +33,8 @@ fun BaseContentLayout(
     body: @Composable () -> Unit,
     footer: @Composable (() -> Unit)? = null,
     floatingActionButton: (@Composable () -> Unit)? = null,
-    applyBottomPaddingWhenNoFooter: Boolean = true
+    applyBottomPaddingWhenNoFooter: Boolean = true,
+    containerColor: Color = MaterialTheme.colorScheme.background,
 ) {
     val scrollState = rememberScrollState()
     val topSides = if (applyStatusBarsPaddingToHeader) {
@@ -51,6 +54,7 @@ fun BaseContentLayout(
     }
 
     Scaffold(
+        containerColor = containerColor,
         modifier = modifier
             .fillMaxSize()
             .then(if (applyImePadding) Modifier.imePadding() else Modifier),
