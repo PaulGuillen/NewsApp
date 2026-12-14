@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,8 +29,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.localization.AppText
-import com.devpaul.core_platform.theme.BrandAccent
-import com.devpaul.core_platform.theme.GreenDark
+import com.devpaul.core_platform.theme.BrickRed
+import com.devpaul.shared.ui.components.molecules.ArticleSurface
 
 @Composable
 fun NewsSavedCard(
@@ -42,6 +41,7 @@ fun NewsSavedCard(
     badgeSource: String = badgeLabel,
     time: String,
     isHighlighted: Boolean = false,
+    isUnread: Boolean = false,
     onClick: (() -> Unit)? = null,
     onDelete: (() -> Unit)? = null
 ) {
@@ -49,8 +49,8 @@ fun NewsSavedCard(
 
     val titleColor by animateColorAsState(
         targetValue = when {
-            isHighlighted && isDark -> BrandAccent
-            isHighlighted && !isDark -> GreenDark
+            isHighlighted && isDark -> Color(0xFFFC8A75)
+            isHighlighted && !isDark -> BrickRed
             isDark -> Color.White
             else -> Color(0xFF0F172A)
         },
@@ -58,11 +58,15 @@ fun NewsSavedCard(
     )
 
     val metaColor = if (isDark) Color(0xFF94A3B8) else Color(0xFF64748B)
-    val divider = if (isDark) Color(0xFF1E293B) else Color(0xFFE2E8F0)
 
+    ArticleSurface(
+        modifier = modifier.padding(vertical = 8.dp),
+        containerColor = if (isUnread) {
+            if (isDark) Color(0xFF301815) else Color(0xFFFFE9E4)
+        } else MaterialTheme.colorScheme.surface,
+    ) {
     Column(
-        modifier = modifier
-            .fillMaxWidth()
+        modifier = Modifier.fillMaxWidth()
             .clickable(enabled = onClick != null) { onClick?.invoke() }
             .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
@@ -115,11 +119,7 @@ fun NewsSavedCard(
         }
     }
 
-    HorizontalDivider(
-        modifier = Modifier.fillMaxWidth(),
-        thickness = 0.6.dp,
-        color = divider
-    )
+    }
 }
 
 @Composable

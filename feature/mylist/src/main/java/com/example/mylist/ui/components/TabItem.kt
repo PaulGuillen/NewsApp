@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.devpaul.core_platform.theme.BrickRed
 
 @Composable
 fun TabItem(
@@ -23,7 +24,7 @@ fun TabItem(
     val isDark = isSystemInDarkTheme()
 
     val bg = if (isSelected)
-        if (isDark) Color(0xFF1D4ED8) else Color(0xFF3B82F6)
+        BrickRed
     else
         Color.Transparent
 

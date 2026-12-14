@@ -16,10 +16,10 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.rememberSwipeToDismissBoxState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -150,6 +150,7 @@ fun MyListContent() {
                                 badgeSource = item.source ?: "",
                                 time = item.time ?: item.displayTime(),
                                 isHighlighted = selectedArticleId == item.id,
+                                isUnread = !item.isRead,
                                 modifier = Modifier.fillMaxWidth(),
                                 onClick = {
                                     selectedArticleId = item.id
