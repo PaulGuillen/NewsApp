@@ -10,6 +10,9 @@ android {
 }
 
 dependencies {
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
     implementation(project(":core-domain"))
     implementation(project(":session"))
     implementation(libs.kotlinx.serialization.json)
@@ -20,3 +23,4 @@ dependencies {
     firebaseImplementation()
     chuckerImplementation()
 }
+ksp { arg("room.schemaLocation", "$projectDir/schemas") }

@@ -1,6 +1,7 @@
 # Archivo libs.versions.toml
 
 [versions]
+room = "2.7.2"
 credentials = "1.3.0"
 googleid = "1.1.1"
 agp = "8.12.3"
@@ -54,6 +55,9 @@ material3 = "1.4.0"
 appUpdateKtx = "2.1.0"
 
 [libraries]
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 androidx-credentials = { module = "androidx.credentials:credentials", version.ref = "credentials" }
 androidx-credentials-play-services = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentials" }
 google-identity = { module = "com.google.android.libraries.identity.googleid:googleid", version.ref = "googleid" }

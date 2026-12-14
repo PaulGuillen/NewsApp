@@ -13,6 +13,7 @@ android {
 }
 
 dependencies {
+    androidTestImplementation(libs.room.runtime)
     implementation(project(":navigation"))
     implementation(project(":core-platform"))
     implementation(project(":core-data"))

@@ -1,4 +1,8 @@
 -keepattributes Signature,InnerClasses,EnclosingMethod
+
+# Room service snapshots use Gson; retain stable field names across app updates.
+-keep class com.devpaul.home.domain.entity.** { *; }
+-keep class com.devpaul.news.domain.entity.** { *; }
 -keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,AnnotationDefault
 
 -keep,allowobfuscation class com.google.gson.reflect.TypeToken
