@@ -1,7 +1,6 @@
 package com.devpaul.infographic
 
 import android.content.res.Configuration
-import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.setContent
@@ -78,9 +77,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         appUpdateManager = AppUpdateManagerFactory.create(this)
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-            enableEdgeToEdge()
-        }
+        enableEdgeToEdge()
 
         if (isUpdateRequiredForInstalledVersion()) {
             updateState = UpdateState.Required
