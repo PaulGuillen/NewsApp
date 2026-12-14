@@ -262,7 +262,28 @@ fun LoginBody(
                         textAlign = TextAlign.Center,
                         color = muted,
                     )
-
+                    OutlinedButton(
+                        onClick = onGoogleClick,
+                        enabled = !busy,
+                        modifier = Modifier.fillMaxWidth().height(48.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, if (dark) Color(0xFF3C4B5F) else Color(0xFFD1D5DB)),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = title),
+                        contentPadding = PaddingValues(horizontal = 12.dp),
+                    ) {
+                        Image(painter = painterResource(AuthR.drawable.ic_google_sign_in), contentDescription = null, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.size(12.dp))
+                        Text(fontFamily = LoginFont, text = if (busy) AppText.get(UiTextR.string.ui_connecting_4c541) else AppText.get(UiTextR.string.ui_continue_with_google_4943a), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        HorizontalDivider(modifier = Modifier.weight(1f), color = if (dark) Color(0xFF3C4B5F) else Color(0xFFE5E7EB))
+                        Text(fontFamily = LoginFont, text = AppText.get(UiTextR.string.ui_or_with_your_email_03ccd), color = Color(0xFF9CA3AF), fontSize = 12.sp)
+                        HorizontalDivider(modifier = Modifier.weight(1f), color = if (dark) Color(0xFF3C4B5F) else Color(0xFFE5E7EB))
+                    }
                     LoginField(
                         value = email,
                         onValueChange = onEmailChange,
@@ -296,27 +317,6 @@ fun LoginBody(
                         elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp),
                     ) {
                         Text(fontFamily = LoginFont, text = stringResource(R.string.login_button), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    ) {
-                        HorizontalDivider(modifier = Modifier.weight(1f), color = if (dark) Color(0xFF3C4B5F) else Color(0xFFE5E7EB))
-                        Text(fontFamily = LoginFont, text = AppText.get(UiTextR.string.ui_or_with_your_email_03ccd), color = Color(0xFF9CA3AF), fontSize = 12.sp)
-                        HorizontalDivider(modifier = Modifier.weight(1f), color = if (dark) Color(0xFF3C4B5F) else Color(0xFFE5E7EB))
-                    }                    OutlinedButton(
-                        onClick = onGoogleClick,
-                        enabled = !busy,
-                        modifier = Modifier.fillMaxWidth().height(48.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, if (dark) Color(0xFF3C4B5F) else Color(0xFFD1D5DB)),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = title),
-                        contentPadding = PaddingValues(horizontal = 12.dp),
-                    ) {
-                        Image(painter = painterResource(AuthR.drawable.ic_google_sign_in), contentDescription = null, modifier = Modifier.size(20.dp))
-                        Spacer(Modifier.size(12.dp))
-                        Text(fontFamily = LoginFont, text = if (busy) AppText.get(UiTextR.string.ui_connecting_4c541) else AppText.get(UiTextR.string.ui_continue_with_google_4943a), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                     }
 
                 }
