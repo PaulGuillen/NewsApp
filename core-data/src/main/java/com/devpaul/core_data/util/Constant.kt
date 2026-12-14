@@ -4,7 +4,7 @@ object Constant {
     const val LEGAL_DOCUMENT_VERSION = "1.0"
     // DataStore Keys
     const val LOG_IN_KEY = "logIn"
-    const val NEWS_COACHMARK_SHOWN_KEY = "coachMarkNews"
+    const val NEWS_COACHMARK_SHOWN_KEY = "coachMarkNewsCompletedV2"
     const val USER_UID_KEY = "userUID"
 
     //Collections

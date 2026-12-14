@@ -21,6 +21,7 @@ fun SourceFilterChip(
     isSelected: Boolean,
     primary: Color,
     soft: Color,
+    enabled: Boolean = true,
     onClick: () -> Unit
 ) {
 
@@ -38,7 +39,7 @@ fun SourceFilterChip(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
             .background(background)
-            .clickable { onClick() }
+            .clickable(enabled = enabled) { onClick() }
             .padding(horizontal = 14.dp, vertical = 6.dp)
     ) {
         Text(

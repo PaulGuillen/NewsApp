@@ -16,6 +16,9 @@ data class NewsUiState(
     val selectedCountry: CountryItemEntity? = null,
     val selectedSource: Source = Source.GOOGLE,
     val isNewsDetailLoading: Boolean = false,
+    val loadingNewsCountryId: String? = null,
+    val refreshingCountryId: String? = null,
+    val refreshingSource: Source? = null,
     val coachMarkStepIndex: Int = 0,
     val showCoachMark: Boolean = false
 )

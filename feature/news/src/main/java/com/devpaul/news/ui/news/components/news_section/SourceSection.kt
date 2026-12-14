@@ -20,11 +20,12 @@ import com.devpaul.shared.ui.components.organisms.sourceselector.Source
 @Composable
 fun SourceSection(
     uiState: NewsUiState,
-    onIntent: (NewsUiIntent) -> Unit
+    onIntent: (NewsUiIntent) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
 
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 6.dp, horizontal = 12.dp),
         horizontalArrangement = Arrangement.Start // 🔥 A LA DERECHA
@@ -34,6 +35,7 @@ fun SourceSection(
 
             SourceFilterChip(
                 text = "GOOGLE",
+                enabled = uiState.selectedCountry != null,
                 isSelected = uiState.selectedSource == Source.GOOGLE,
                 primary = GooglePrimary,
                 soft = GoogleSoft,
@@ -44,6 +46,7 @@ fun SourceSection(
 
             SourceFilterChip(
                 text = "REDDIT",
+                enabled = uiState.selectedCountry != null,
                 isSelected = uiState.selectedSource == Source.REDDIT,
                 primary = RedditPrimary,
                 soft = RedditSoft,
@@ -54,6 +57,7 @@ fun SourceSection(
 
             SourceFilterChip(
                 text = "DELTA",
+                enabled = uiState.selectedCountry != null,
                 isSelected = uiState.selectedSource == Source.DELTA,
                 primary = DeltaPrimary,
                 soft = DeltaSoft,

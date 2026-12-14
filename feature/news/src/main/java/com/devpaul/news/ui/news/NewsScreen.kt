@@ -23,9 +23,12 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -42,14 +45,13 @@ import com.devpaul.news.ui.news.components.country.CountryCards
 import com.devpaul.news.ui.news.components.news.ErrorRetryCard
 import com.devpaul.news.ui.news.components.news.NewsCard
 import com.devpaul.news.ui.news.components.news.rememberUiPagination
-import com.devpaul.news.ui.news.components.news_section.SourceSection
 import com.devpaul.shared.data.skeleton.SkeletonRenderer
 import com.devpaul.shared.data.skeleton.SkeletonType
-import com.devpaul.shared.domain.formatDeltaTime
-import com.devpaul.shared.domain.formatRedditTime
 import com.devpaul.shared.domain.getRelativeTime
+import com.devpaul.shared.ui.components.atoms.skeleton.news.NewsLayoutMetrics
 import com.devpaul.shared.ui.components.molecules.AppHeader
 import com.devpaul.shared.ui.components.molecules.HomeBottomBar
+import com.devpaul.shared.ui.components.molecules.ServiceCacheStatus
 import com.devpaul.shared.ui.components.organisms.BaseContentLayout
 import com.devpaul.shared.ui.components.organisms.BaseScreenWithState
 import com.devpaul.shared.ui.components.organisms.LoadMoreFooter
@@ -69,19 +71,13 @@ fun NewsScreen(navController: NavHostController) {
         mutableStateMapOf<String, LayoutCoordinates>()
     }
 
-    val coachMarkSteps = remember {
+    val coachMarkSteps = remember(AppText.locale) {
         listOf(
             CoachMarkStep(
                 id = "country",
                 title = AppText.get(UiTextR.string.ui_select_a_country_c3e66),
                 description = AppText.get(UiTextR.string.ui_choose_a_country_to_see_available_news_e6bb5),
                 targetKey = CoachMarkTargets.COUNTRY_SELECTOR
-            ),
-            CoachMarkStep(
-                id = "source",
-                title = AppText.get(UiTextR.string.ui_select_a_source_2db92),
-                description = AppText.get(UiTextR.string.ui_switch_between_google_reddit_or_delta_project_90893),
-                targetKey = CoachMarkTargets.SOURCE_SELECTOR
             )
         )
     }
@@ -104,7 +100,7 @@ fun NewsScreen(navController: NavHostController) {
                     )
                 }
                 if (peru != null) {
-                    onIntent(NewsUiIntent.SelectCountry(peru))
+                    onIntent(NewsUiIntent.SelectCountry(peru, userInitiated = false))
                 }
             }
         }
@@ -113,7 +109,9 @@ fun NewsScreen(navController: NavHostController) {
             BaseContentLayout(
                 isBodyScrollable = false,
                 header = {
-                    NewsHeader()
+                    NewsHeader(onShowGuide = if (uiState.country is ResultState.Success) {
+                        { onIntent(NewsUiIntent.ShowCoachMark) }
+                    } else null)
                 },
                 body = {
                     NewsBody(
@@ -133,9 +131,10 @@ fun NewsScreen(navController: NavHostController) {
             val step = coachMarkSteps.getOrNull(uiState.coachMarkStepIndex)
             val target = step?.let { coachMarkTargets[it.targetKey] }
 
-            if (uiState.showCoachMark && step != null && target != null) {
+            if (uiState.showCoachMark && step != null && target != null && target.isAttached) {
                 CoachMarkOverlay(
                     target = target,
+                    targetVerticalPadding = 12.dp,
                     title = step.title,
                     description = step.description,
                     onNext = { onIntent(NewsUiIntent.NextCoachMark) },
@@ -147,16 +146,17 @@ fun NewsScreen(navController: NavHostController) {
 }
 
 @Composable
-fun NewsHeader() {
+fun NewsHeader(onShowGuide: (() -> Unit)? = null) {
     AppHeader(
         title = AppText.get(UiTextR.string.news_screen_title),
         subtitle = AppText.get(UiTextR.string.ui_news_from_peru_and_around_the_world_d7c0d),
         icon = Icons.Default.Newspaper,
+        onHelpClick = onShowGuide,
     )
 }
 
 @Composable
-private fun NewsBody(
+fun NewsBody(
     context: Context,
     uiState: NewsUiState,
     onIntent: (NewsUiIntent) -> Unit,
@@ -171,17 +171,22 @@ private fun NewsBody(
             coachMarkTargets = coachMarkTargets
         )
 
+        val waitingForCountry = uiState.country is ResultState.Loading ||
+            (uiState.country is ResultState.Success && uiState.country.response.data.isNotEmpty() && uiState.selectedCountry == null)
         when {
+            waitingForCountry -> {
+                SkeletonRenderer(SkeletonType.NEWS_DETAIL)
+            }
             uiState.selectedCountry == null -> {
                 EmptyCountryState()
             }
 
             else -> {
-                SourceSection(
-                    uiState = uiState,
-                    onIntent = onIntent,
-                )
-
+                val country = uiState.selectedCountry
+                val key = "news:google:${country.category}:es"
+                val loading = uiState.google is ResultState.Loading ||
+                    uiState.loadingNewsCountryId == country.id
+                ServiceCacheStatus(key, onRefresh = { onIntent(NewsUiIntent.RetrySelectedSource) }, busy = loading || uiState.isNewsDetailLoading)
                 NewsContent(
                     context = context,
                     uiState = uiState,
@@ -240,62 +245,37 @@ private fun NewsContent(
     selectedUrl: String?,
     onSelectUrl: (String) -> Unit
 ) {
-    val totalItems = remember(uiState.selectedSource, uiState) {
-        when (uiState.selectedSource) {
-            Source.GOOGLE ->
-                (uiState.google as? ResultState.Success)
-                    ?.response?.data?.newsItems?.size ?: 0
-
-            Source.REDDIT ->
-                (uiState.reddit as? ResultState.Success)
-                    ?.response?.data?.children?.size ?: 0
-
-            Source.DELTA ->
-                (uiState.deltaProject as? ResultState.Success)
-                    ?.response?.articles?.size ?: 0
-        }
-    }
+    val totalItems = (uiState.google as? ResultState.Success)
+        ?.response?.data?.newsItems?.size ?: 0
 
     val (visibleCount, listState, isLoadingMore) =
         rememberUiPagination(totalItems)
 
-    LaunchedEffect(uiState.selectedSource) {
+    LaunchedEffect(uiState.selectedCountry?.id) {
         listState.scrollToItem(0)
     }
 
-    when (uiState.selectedSource) {
-        Source.GOOGLE -> GoogleNewsContent(
-            context,
-            uiState,
-            onIntent,
-            listState,
-            visibleCount,
-            isLoadingMore,
-            selectedUrl,
-            onSelectUrl
-        )
-
-        Source.REDDIT -> RedditNewsContent(
-            context,
-            uiState,
-            onIntent,
-            listState,
-            visibleCount,
-            isLoadingMore,
-            selectedUrl,
-            onSelectUrl
-        )
-
-        Source.DELTA -> DeltaNewsContent(
-            context,
-            uiState,
-            onIntent,
-            listState,
-            visibleCount,
-            isLoadingMore,
-            selectedUrl,
-            onSelectUrl
-        )
+    val refreshing = uiState.isNewsDetailLoading &&
+        uiState.refreshingCountryId == uiState.selectedCountry?.id &&
+        uiState.refreshingSource == uiState.selectedSource
+    val loading = refreshing || (uiState.loadingNewsCountryId != null &&
+        uiState.loadingNewsCountryId == uiState.selectedCountry?.id)
+    Box(modifier = Modifier.fillMaxSize()) {
+        Box(modifier = Modifier.fillMaxSize().alpha(if (loading) 0f else 1f)) {
+            GoogleNewsContent(
+                context, uiState, onIntent, listState, visibleCount,
+                isLoadingMore, selectedUrl, onSelectUrl
+            )
+        }
+        if (loading) {
+            SkeletonRenderer(SkeletonType.NEWS_DETAIL, modifier = Modifier.matchParentSize()
+                .testTag("news_refresh_skeleton")
+                .pointerInput(Unit) {
+                    awaitPointerEventScope {
+                        while (true) awaitPointerEvent().changes.forEach { it.consume() }
+                    }
+                })
+        }
     }
 }
 
@@ -315,10 +295,10 @@ private fun GoogleNewsContent(
             SkeletonRenderer(SkeletonType.NEWS_DETAIL)
 
         is ResultState.Success -> {
-            LazyColumn(state = listState) {
+            LazyColumn(modifier = Modifier.fillMaxSize(), state = listState) {
                 items(uiState.google.response.data.newsItems.take(visibleCount)) { item ->
                     NewsCard(
-                        modifier = Modifier.padding(vertical = 8.dp, horizontal = 12.dp),
+                        modifier = Modifier.padding(vertical = NewsLayoutMetrics.ItemOuterVerticalPadding, horizontal = NewsLayoutMetrics.ItemOuterHorizontalPadding),
                         context = context,
                         title = item.title,
                         country = uiState.selectedCountry?.title ?: "",
@@ -345,103 +325,6 @@ private fun GoogleNewsContent(
         ResultState.Idle -> {}
     }
 }
-
-@Composable
-private fun RedditNewsContent(
-    context: Context,
-    uiState: NewsUiState,
-    onIntent: (NewsUiIntent) -> Unit,
-    listState: LazyListState,
-    visibleCount: Int,
-    isLoadingMore: Boolean,
-    selectedUrl: String?,
-    onSelectUrl: (String) -> Unit
-) {
-    when (uiState.reddit) {
-        is ResultState.Loading ->
-            SkeletonRenderer(SkeletonType.NEWS_DETAIL)
-
-        is ResultState.Success -> {
-            LazyColumn(state = listState) {
-                items(uiState.reddit.response.data.children.take(visibleCount)) { post ->
-                    val item = post.data
-                    NewsCard(
-                        modifier = Modifier.padding(vertical = 8.dp, horizontal = 12.dp),
-                        context = context,
-                        title = item.title ?: "",
-                        country = uiState.selectedCountry?.title ?: "",
-                        source = Source.REDDIT.label,
-                        category = item.subreddit ?: "Reddit",
-                        time = formatRedditTime(item.createdAtMillis),
-                        url = item.url ?: "",
-                        isSelected = selectedUrl == item.url,
-                        onSelect = {
-                            item.url?.let(onSelectUrl)
-                        }
-                    )
-                }
-                if (isLoadingMore) item { LoadMoreFooter() }
-            }
-        }
-
-        is ResultState.Error ->
-            ErrorRetryCard(
-                message = uiState.reddit.message,
-                onRetry = { onIntent(NewsUiIntent.RetrySelectedSource) }
-            )
-
-        ResultState.Idle -> {}
-    }
-}
-
-@Composable
-private fun DeltaNewsContent(
-    context: Context,
-    uiState: NewsUiState,
-    onIntent: (NewsUiIntent) -> Unit,
-    listState: LazyListState,
-    visibleCount: Int,
-    isLoadingMore: Boolean,
-    selectedUrl: String?,
-    onSelectUrl: (String) -> Unit
-) {
-    when (uiState.deltaProject) {
-        is ResultState.Loading ->
-            SkeletonRenderer(SkeletonType.NEWS_DETAIL)
-
-        is ResultState.Success -> {
-            LazyColumn(state = listState) {
-                items(uiState.deltaProject.response.articles.take(visibleCount)) { item ->
-                    val safeUrl = item.url
-                    NewsCard(
-                        modifier = Modifier.padding(vertical = 8.dp, horizontal = 12.dp),
-                        context = context,
-                        title = item.title,
-                        country = uiState.selectedCountry?.title ?: "",
-                        source = Source.DELTA.label,
-                        category = item.sourceCountry,
-                        time = formatDeltaTime(item.seenDate),
-                        url = safeUrl,
-                        isSelected = selectedUrl == safeUrl,
-                        onSelect = {
-                            onSelectUrl(safeUrl)
-                        }
-                    )
-                }
-                if (isLoadingMore) item { LoadMoreFooter() }
-            }
-        }
-
-        is ResultState.Error ->
-            ErrorRetryCard(
-                message = uiState.deltaProject.message,
-                onRetry = { onIntent(NewsUiIntent.RetrySelectedSource) }
-            )
-
-        ResultState.Idle -> {}
-    }
-}
-
 
 @Preview(
     name = "Light",
@@ -518,6 +401,7 @@ fun CoachMarkOverlayPreview() {
             if (target != null) {
                 CoachMarkOverlay(
                     target = target,
+                    targetVerticalPadding = 12.dp,
                     title = AppText.get(UiTextR.string.ui_select_a_country_c3e66),
                     description = AppText.get(UiTextR.string.ui_choose_a_country_to_see_available_news_e6bb5),
                     onNext = {},
@@ -655,6 +539,7 @@ fun NewsScreenWithCoachMarkPreview() {
             if (target != null) {
                 CoachMarkOverlay(
                     target = target,
+                    targetVerticalPadding = 12.dp,
                     title = AppText.get(UiTextR.string.ui_select_a_country_c3e66),
                     description = AppText.get(UiTextR.string.ui_choose_a_country_to_see_available_news_e6bb5),
                     onNext = {},

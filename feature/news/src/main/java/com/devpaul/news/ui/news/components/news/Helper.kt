@@ -17,12 +17,12 @@ fun rememberUiPagination(
 
     Timber.tag("UiPagination").d("INIT → totalItems=$totalItems")
 
-    var visibleCount by remember(totalItems) {
+    var visibleCount by remember() {
         Timber.tag("UiPagination").d("INIT visibleCount=$PAGE_SIZE")
         mutableIntStateOf(PAGE_SIZE)
     }
 
-    var isLoadingMore by remember(totalItems) {
+    var isLoadingMore by remember() {
         Timber.tag("UiPagination").d("INIT isLoadingMore=false")
         mutableStateOf(false)
     }
