@@ -1,5 +1,8 @@
 package com.devpaul.shared.ui.components.atoms.base.textfield
 
+import com.devpaul.core_platform.localization.AppText
+import com.devpaul.core_platform.R as UiTextR
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
@@ -42,7 +45,7 @@ fun CustomTextFieldPreview() {
         value = "",
         onValueChange = {},
         config = TextFieldConfig(
-            label = "Email",
+            label = AppText.get(UiTextR.string.email_label),
             leadingIcon = { /*Icon(Icons.Filled.Lock, contentDescription = null)*/ },
             visualTransformation = VisualTransformation.None,
             keyboardOptions = KeyboardOptions.Default

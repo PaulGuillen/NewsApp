@@ -1,8 +1,10 @@
 package com.devpaul.emergency.ui.details
 
 import com.devpaul.core_domain.entity.Output
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.lifecycle.StatefulViewModel
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.emergency.domain.usecase.CivilDefenseUC
 import com.devpaul.emergency.domain.usecase.GeneralUC
 import com.devpaul.emergency.domain.usecase.PoliceUC
@@ -57,7 +59,7 @@ class DetailsViewModel(
                     uiState.copy(
                         general = ResultState.Error(
                             message = result.error.message
-                                ?: "Error al cargar los servicios generales"
+                                ?: AppText.get(UiTextR.string.ui_could_not_load_general_services_fa4ee)
                         )
                     )
                 }
@@ -91,7 +93,7 @@ class DetailsViewModel(
                     uiState.copy(
                         civilDefense = ResultState.Error(
                             message = result.error.message
-                                ?: "Error al cargar los servicios generales"
+                                ?: AppText.get(UiTextR.string.ui_could_not_load_general_services_fa4ee)
                         )
                     )
                 }
@@ -113,7 +115,7 @@ class DetailsViewModel(
         when (val result = policeUC.policeService(type)) {
             is Output.Success -> updateUiStateOnMain { it.copy(police = ResultState.Success(result.data)) }
             is Output.Failure -> updateUiStateOnMain {
-                it.copy(police = ResultState.Error(result.error.message ?: "Error al cargar los servicios generales"))
+                it.copy(police = ResultState.Error(result.error.message ?: AppText.get(UiTextR.string.ui_could_not_load_general_services_fa4ee)))
             }
         }
     }

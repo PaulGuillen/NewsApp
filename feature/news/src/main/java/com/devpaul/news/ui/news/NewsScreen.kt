@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,7 +33,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.devpaul.core_data.util.Constant
 import com.devpaul.core_platform.R
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 import com.devpaul.news.data.datasource.mock.NewsMock
 import com.devpaul.news.ui.news.components.country.CountryCards
@@ -69,14 +73,14 @@ fun NewsScreen(navController: NavHostController) {
         listOf(
             CoachMarkStep(
                 id = "country",
-                title = "Selecciona un país",
-                description = "Elige el país para ver las noticias disponibles",
+                title = AppText.get(UiTextR.string.ui_select_a_country_c3e66),
+                description = AppText.get(UiTextR.string.ui_choose_a_country_to_see_available_news_e6bb5),
                 targetKey = CoachMarkTargets.COUNTRY_SELECTOR
             ),
             CoachMarkStep(
                 id = "source",
-                title = "Selecciona la fuente",
-                description = "Cambia entre Google, Reddit o Delta Project",
+                title = AppText.get(UiTextR.string.ui_select_a_source_2db92),
+                description = AppText.get(UiTextR.string.ui_switch_between_google_reddit_or_delta_project_90893),
                 targetKey = CoachMarkTargets.SOURCE_SELECTOR
             )
         )
@@ -145,7 +149,9 @@ fun NewsScreen(navController: NavHostController) {
 @Composable
 fun NewsHeader() {
     AppHeader(
-        title = "Emergencias PE",
+        title = AppText.get(UiTextR.string.news_screen_title),
+        subtitle = AppText.get(UiTextR.string.ui_news_from_peru_and_around_the_world_d7c0d),
+        icon = Icons.Default.Newspaper,
     )
 }
 
@@ -512,8 +518,8 @@ fun CoachMarkOverlayPreview() {
             if (target != null) {
                 CoachMarkOverlay(
                     target = target,
-                    title = "Selecciona un país",
-                    description = "Elige el país para ver las noticias disponibles",
+                    title = AppText.get(UiTextR.string.ui_select_a_country_c3e66),
+                    description = AppText.get(UiTextR.string.ui_choose_a_country_to_see_available_news_e6bb5),
                     onNext = {},
                     onSkip = {}
                 )
@@ -649,8 +655,8 @@ fun NewsScreenWithCoachMarkPreview() {
             if (target != null) {
                 CoachMarkOverlay(
                     target = target,
-                    title = "Selecciona un país",
-                    description = "Elige el país para ver las noticias disponibles",
+                    title = AppText.get(UiTextR.string.ui_select_a_country_c3e66),
+                    description = AppText.get(UiTextR.string.ui_choose_a_country_to_see_available_news_e6bb5),
                     onNext = {},
                     onSkip = {}
                 )

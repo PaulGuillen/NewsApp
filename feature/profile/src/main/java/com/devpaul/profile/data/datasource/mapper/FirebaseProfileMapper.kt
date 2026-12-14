@@ -1,5 +1,7 @@
 package com.devpaul.profile.data.datasource.mapper
 
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.profile.data.datasource.dto.req.UpdateRequest
 import com.devpaul.profile.domain.entity.CommentDataEntity
 import com.devpaul.profile.domain.entity.CreatedAtEntity
@@ -15,7 +17,7 @@ import com.google.firebase.firestore.FieldValue
 fun DocumentSnapshot.toProfileEntity(uid: String): ProfileEntity {
     return ProfileEntity(
         status = 200,
-        message = "Perfil obtenido correctamente",
+        message = AppText.get(UiTextR.string.ui_profile_loaded_successfully_fe370),
         data = toProfileUserEntity(uid)
     )
 }
@@ -120,4 +122,4 @@ fun Timestamp.toCreatedAtEntity(): CreatedAtEntity {
     )
 }
 
-fun String?.valueOrDefault(): String = this?.takeIf { it.isNotBlank() } ?: "Sin registrar"
+fun String?.valueOrDefault(): String = this?.takeIf { it.isNotBlank() } ?: AppText.get(UiTextR.string.ui_not_provided_c35b1)

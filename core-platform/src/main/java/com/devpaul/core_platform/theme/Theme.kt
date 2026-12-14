@@ -10,6 +10,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import com.devpaul.core_platform.localization.AppText
 
 private val DarkColorScheme = darkColorScheme(
     primary = BrandAccent,
@@ -48,7 +49,7 @@ private val LightColorScheme = lightColorScheme(
     onTertiary = TextSecondary,
     tertiaryContainer = Black,
     onTertiaryContainer = Blue500,
-    background = White,         // Color de fondo general de la app en modo claro
+    background = White,
     onBackground = TextSecondary,
     surface = White,
     onSurface = TextSecondary,
@@ -70,6 +71,7 @@ fun InfoXPeruTheme(
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
+    AppText.initialize(LocalContext.current)
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current

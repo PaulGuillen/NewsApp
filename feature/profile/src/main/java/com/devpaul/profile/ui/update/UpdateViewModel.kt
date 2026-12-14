@@ -5,8 +5,10 @@ import com.devpaul.core_data.serialization.Wrapper
 import com.devpaul.core_data.serialization.fromJsonGeneric
 import com.devpaul.core_domain.entity.Output
 import com.devpaul.core_domain.use_case.DataStoreUseCase
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.lifecycle.StatefulViewModel
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.profile.data.datasource.dto.req.UpdateRequest
 import com.devpaul.profile.domain.entity.ProfileUserEntity
 import com.devpaul.profile.domain.usecase.UpdateProfileUC
@@ -97,6 +99,6 @@ class UpdateViewModel(
     }
 
     private companion object {
-        const val ERROR_UPDATE_PROFILE = "Ocurrió un error al actualizar el perfil."
+        val ERROR_UPDATE_PROFILE get() = AppText.get(UiTextR.string.ui_an_error_occurred_while_updating_your_profile_9da37)
     }
 }

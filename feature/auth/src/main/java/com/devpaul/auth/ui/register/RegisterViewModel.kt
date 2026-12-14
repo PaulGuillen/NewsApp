@@ -6,8 +6,10 @@ import com.devpaul.core_data.util.Constant.LOG_IN_KEY
 import com.devpaul.core_data.util.Constant.USER_UID_KEY
 import com.devpaul.core_domain.entity.Output
 import com.devpaul.core_domain.use_case.DataStoreUseCase
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.lifecycle.StatefulViewModel
+import com.devpaul.core_platform.localization.AppText
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
@@ -77,18 +79,18 @@ class RegisterViewModel(
     private fun mapRegisterErrorToMessage(error: AuthUC.Failure): String =
         when (error) {
             AuthUC.Failure.InvalidCredentials ->
-                "Los datos ingresados no son válidos."
+                AppText.get(UiTextR.string.ui_the_details_you_entered_are_invalid_afc8c)
 
             AuthUC.Failure.EmailAlreadyInUse ->
-                "El correo electrónico ya se encuentra en uso."
+                AppText.get(UiTextR.string.auth_error_email_already_in_use)
 
             AuthUC.Failure.InvalidUser ->
-                "No se pudo crear la cuenta solicitada."
+                AppText.get(UiTextR.string.ui_could_not_create_the_requested_account_8c333)
 
             AuthUC.Failure.Network ->
-                "Ocurrió un error de conexión. Verifica tu acceso a internet."
+                AppText.get(UiTextR.string.auth_error_network)
 
             is AuthUC.Failure.Unknown ->
-                "Ocurrió un error inesperado. Inténtalo nuevamente."
+                AppText.get(UiTextR.string.auth_error_unknown)
         }
 }

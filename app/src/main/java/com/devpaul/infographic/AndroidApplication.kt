@@ -1,6 +1,7 @@
 package com.devpaul.infographic
 
 import android.app.Application
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.log.TimberFactory
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -10,6 +11,7 @@ class AndroidApplication : Application(){
 
     override fun onCreate() {
         super.onCreate()
+        AppText.initialize(this)
         koinInitializer()
         timberInitializer()
     }

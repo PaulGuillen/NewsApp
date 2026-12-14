@@ -23,10 +23,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.home.domain.entity.SeasonDetailEntity
 import com.devpaul.home.domain.entity.SeasonEntity
-import com.devpaul.shared.domain.SPANISH_DATE_FORMATTER
+import com.devpaul.shared.domain.APP_DATE_FORMATTER
 import com.devpaul.shared.domain.toLocalDate
 import java.time.LocalDate
 import java.time.ZoneId
@@ -59,7 +61,7 @@ fun SeasonSection(seasonState: ResultState<SeasonEntity>) {
                 Spacer(modifier = Modifier.width(6.dp))
 
                 Text(
-                    text = "Estaciones",
+                    text = AppText.get(UiTextR.string.ui_seasons_1c3fb),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.tertiaryContainer,
                     fontWeight = FontWeight.Bold
@@ -100,7 +102,7 @@ fun SeasonSection(seasonState: ResultState<SeasonEntity>) {
 
                         item {
                             SeasonErrorCard(
-                                message = "No hay estaciones disponibles para el año $currentYear.",
+                                message = AppText.get(UiTextR.string.ui_no_seasons_available_for_1_s_13e2f, currentYear),
                                 cardWidth = cardWidth,
                                 cardHeight = cardHeight
                             )
@@ -112,7 +114,7 @@ fun SeasonSection(seasonState: ResultState<SeasonEntity>) {
                     item {
                         SeasonErrorCard(
                             message = seasonState.message.ifBlank {
-                                "No se pudo cargar la información estacional."
+                                AppText.get(UiTextR.string.ui_could_not_load_seasonal_information_cf0ac)
                             },
                             cardWidth = cardWidth,
                             cardHeight = cardHeight
@@ -123,7 +125,7 @@ fun SeasonSection(seasonState: ResultState<SeasonEntity>) {
                 else -> {
                     item {
                         SeasonErrorCard(
-                            message = "Estado desconocido.",
+                            message = AppText.get(UiTextR.string.ui_unknown_status_78704),
                             cardWidth = cardWidth,
                             cardHeight = cardHeight
                         )
@@ -169,7 +171,7 @@ private fun SeasonStoryCard(
                             .padding(horizontal = 12.dp, vertical = 6.dp)
                     ) {
                         Text(
-                            text = if (item.isCurrent) "ACTUAL" else "ESTACION",
+                            text = if (item.isCurrent) AppText.get(UiTextR.string.ui_current_3bf5f) else AppText.get(UiTextR.string.ui_season_831d1),
                             color = Color.White,
                             style = MaterialTheme.typography.labelSmall
                         )
@@ -227,7 +229,7 @@ private fun SeasonStoryCard(
 @Composable
 private fun SeasonLoadingCard(cardWidth: Dp, cardHeight: Dp) {
     SeasonFallbackCard(
-        message = "Cargando estación...",
+        message = AppText.get(UiTextR.string.ui_loading_season_de7b1),
         cardWidth = cardWidth,
         cardHeight = cardHeight
     )
@@ -297,25 +299,25 @@ internal fun SeasonEntity.toSeasonCards(now: LocalDate): List<SeasonCardUi> {
 
     val seasonCards = listOfNotNull(
         year.autumn?.toSeasonCardUi(
-            "Otoño",
+            AppText.get(UiTextR.string.ui_autumn_fd141),
             Icons.Default.WbSunny,
             listOf(Color(0xFFB45309), Color(0xFFF59E0B)),
             now
         ),
         year.winter?.toSeasonCardUi(
-            "Invierno",
+            AppText.get(UiTextR.string.ui_winter_f5f17),
             Icons.Default.AcUnit,
             listOf(Color(0xFF0F172A), Color(0xFF2563EB)),
             now
         ),
         year.spring?.toSeasonCardUi(
-            "Primavera",
+            AppText.get(UiTextR.string.ui_spring_a3799),
             Icons.Default.LocalFlorist,
             listOf(Color(0xFF166534), Color(0xFF4ADE80)),
             now
         ),
         summer?.toSeasonCardUi(
-            "Verano",
+            AppText.get(UiTextR.string.ui_summer_6e7ca),
             Icons.Default.WbSunny,
             listOf(Color(0xFFE7CF0E), Color(0xFFB8DE28)),
             now
@@ -351,16 +353,16 @@ private fun SeasonDetailEntity.toSeasonCardUi(
         icon = icon,
         gradientColors = gradientColors,
         startText = startText ?: startDate.orEmpty(),
-        endText = end?.format(SPANISH_DATE_FORMATTER) ?: endDate.orEmpty(),
+        endText = end?.format(APP_DATE_FORMATTER) ?: endDate.orEmpty(),
         scheduleText = buildString {
-            append("Inicia")
+            append(AppText.get(UiTextR.string.season_starts))
             if (!startHour.isNullOrBlank()) {
-                append(" a las $startHour")
+                append(AppText.get(UiTextR.string.ui_at_1_s_3d899, startHour))
             }
             if (start != null) {
-                append(" el ${start.format(SPANISH_DATE_FORMATTER)}")
+                append(AppText.get(UiTextR.string.season_on_date, start.format(APP_DATE_FORMATTER)))
             }
-        }.ifBlank { "Sin horario disponible" },
+        }.ifBlank { AppText.get(UiTextR.string.ui_no_schedule_available_44226) },
         isCurrent = isCurrentOn(now)
     )
 }

@@ -1,5 +1,6 @@
 package com.devpaul.shared.ui.components.molecules
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,14 +15,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-
-import androidx.compose.foundation.layout.Box
-import androidx.compose.ui.Alignment
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -35,7 +36,7 @@ fun TopBar(
             IconButton(onClick = onLogoutClick) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ExitToApp,
-                    contentDescription = "Salir sesión"
+                    contentDescription = AppText.get(UiTextR.string.ui_sign_out_dfc46)
                 )
             }
         }
@@ -68,7 +69,7 @@ fun TopBar(
                         IconButton(onClick = it) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Atrás"
+                                contentDescription = AppText.get(UiTextR.string.ui_back_0e715)
                             )
                         }
                     }

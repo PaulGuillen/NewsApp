@@ -23,9 +23,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.NewReleases
@@ -52,6 +52,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.BrandAccent
 import com.devpaul.core_platform.theme.BrickRed
 import com.devpaul.core_platform.theme.ColorHorizontalDivider
@@ -157,7 +159,7 @@ private fun ForceUpdateBadge(
         )
 
         Text(
-            text = "NUEVA VERSIÓN DISPONIBLE",
+            text = AppText.get(UiTextR.string.ui_new_version_available_d8cb2),
             color = White.copy(alpha = 0.84f),
             fontSize = 10.sp,
             fontWeight = FontWeight.SemiBold,
@@ -179,7 +181,7 @@ private fun ForceUpdateBody(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Actualiza para continuar",
+            text = AppText.get(UiTextR.string.ui_update_to_continue_01e51),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = colors.title,
@@ -189,7 +191,7 @@ private fun ForceUpdateBody(
         Spacer(Modifier.height(6.dp))
 
         Text(
-            text = "Esta versión ya no está soportada. Descarga la más reciente para seguir usando la app.",
+            text = AppText.get(UiTextR.string.ui_this_version_is_no_longer_supported_download_5583b),
             style = MaterialTheme.typography.bodySmall,
             color = colors.description,
             textAlign = TextAlign.Center
@@ -201,9 +203,9 @@ private fun ForceUpdateBody(
 
         Spacer(Modifier.height(16.dp))
 
-        ForceUpdateFeature(Icons.Default.Security, "Correcciones de seguridad", colors, isDark)
-        ForceUpdateFeature(Icons.Default.Bolt, "Mejoras de rendimiento", colors, isDark)
-        ForceUpdateFeature(Icons.Default.NewReleases, "Nuevas funcionalidades", colors, isDark)
+        ForceUpdateFeature(Icons.Default.Security, AppText.get(UiTextR.string.ui_security_fixes_22a03), colors, isDark)
+        ForceUpdateFeature(Icons.Default.Bolt, AppText.get(UiTextR.string.ui_performance_improvements_cbcf0), colors, isDark)
+        ForceUpdateFeature(Icons.Default.NewReleases, AppText.get(UiTextR.string.ui_new_features_4907e), colors, isDark)
 
         Spacer(Modifier.height(12.dp))
 
@@ -219,7 +221,7 @@ private fun ForceUpdateBody(
             )
         ) {
             Text(
-                text = "Actualizar en Play Store",
+                text = AppText.get(UiTextR.string.ui_update_on_play_store_60cd3),
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 14.sp
             )
@@ -228,7 +230,7 @@ private fun ForceUpdateBody(
         Spacer(Modifier.height(10.dp))
 
         Text(
-            text = "La app no funcionará sin actualizar",
+            text = AppText.get(UiTextR.string.ui_the_app_cannot_be_used_without_updating_ac5db),
             style = MaterialTheme.typography.labelSmall,
             color = colors.caption,
             textAlign = TextAlign.Center

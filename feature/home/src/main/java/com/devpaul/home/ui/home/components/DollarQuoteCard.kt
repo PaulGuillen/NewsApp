@@ -1,5 +1,6 @@
 package com.devpaul.home.ui.home.components
 
+
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -39,7 +40,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import com.devpaul.core_platform.R
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 import com.devpaul.core_platform.theme.White
 import com.devpaul.home.data.datasource.mock.DollarQuoteMock
@@ -76,7 +79,7 @@ fun DollarQuoteCard(
                 Column {
                     Image(
                         painter = painterResource(id = R.drawable.dollar_background),
-                        contentDescription = "Imagen del dólar",
+                        contentDescription = AppText.get(UiTextR.string.ui_dollar_image_05230),
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(16f / 9f),
@@ -95,12 +98,12 @@ fun DollarQuoteCard(
                             Box(modifier = Modifier.size(24.dp)) {
                                 Image(
                                     painter = painterResource(id = R.drawable.icon_dollar),
-                                    contentDescription = "Icono del dólar"
+                                    contentDescription = AppText.get(UiTextR.string.ui_dollar_icon_fc870)
                                 )
                             }
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Valor del dólar (USD)",
+                                text = AppText.get(UiTextR.string.ui_dollar_value_usd_36b20),
                                 style = MaterialTheme.typography.bodyMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 18.sp
@@ -117,7 +120,7 @@ fun DollarQuoteCard(
                             horizontalArrangement = Arrangement.Center
                         ) {
                             Text(
-                                text = "Compra:",
+                                text = AppText.get(UiTextR.string.ui_buy_a4dbc),
                                 style = MaterialTheme.typography.bodyMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 16.sp
@@ -140,7 +143,7 @@ fun DollarQuoteCard(
                             horizontalArrangement = Arrangement.Center
                         ) {
                             Text(
-                                text = "Venta:",
+                                text = AppText.get(UiTextR.string.ui_sell_7d7eb),
                                 style = MaterialTheme.typography.bodyMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 16.sp
@@ -159,7 +162,7 @@ fun DollarQuoteCard(
                         Spacer(modifier = Modifier.height(10.dp))
 
                         Text(
-                            text = dollarQuoteState.response.site ?: "Sitio no disponible",
+                            text = dollarQuoteState.response.site ?: AppText.get(UiTextR.string.ui_website_unavailable_e79b2),
                             style = MaterialTheme.typography.bodySmall.copy(
                                 fontSize = 16.sp,
                             ),
@@ -172,7 +175,7 @@ fun DollarQuoteCard(
                         DividerView()
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = dollarQuoteState.response.date ?: "Fecha no disponible",
+                            text = dollarQuoteState.response.date ?: AppText.get(UiTextR.string.ui_date_unavailable_71764),
                             fontSize = 16.sp,
                             textAlign = TextAlign.End,
                             modifier = Modifier
@@ -222,7 +225,7 @@ fun DollarQuoteCard(
                                 contentColor = White
                             )
                         ) {
-                            Text(text = "Reintentar", fontSize = 14.sp)
+                            Text(text = AppText.get(UiTextR.string.retry), fontSize = 14.sp)
                         }
                     }
                 }
@@ -274,7 +277,7 @@ fun DollarQuoteSuccessCardPreview() {
 fun DollarQuoteErrorCardPreview() {
     DollarQuoteCard(
         context = LocalContext.current,
-        dollarQuoteState = ResultState.Error("Error al cargar el valor del dólar"),
+        dollarQuoteState = ResultState.Error(AppText.get(UiTextR.string.ui_could_not_load_the_dollar_value_9ad51)),
         onRetry = {}
     )
 }

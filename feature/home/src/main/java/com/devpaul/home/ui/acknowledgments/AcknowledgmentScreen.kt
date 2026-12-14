@@ -25,7 +25,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.home.data.datasource.mock.GratitudeMock
 import com.devpaul.home.ui.home.components.AcknowledgmentSection
 import com.devpaul.shared.ui.components.molecules.TopBarPrincipal
@@ -109,12 +111,12 @@ fun AcknowledgmentBody(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Gracias por el contenido",
+                    text = AppText.get(UiTextR.string.ui_thanks_for_the_content_21a5a),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    text = "Agradecemos a las siguientes fuentes por proporcionar información confiable.",
+                    text = AppText.get(UiTextR.string.ui_we_thank_the_following_sources_for_providing_ab487),
                     fontSize = 14.sp,
                     modifier = Modifier.padding(top = 8.dp),
                     textAlign = TextAlign.Center

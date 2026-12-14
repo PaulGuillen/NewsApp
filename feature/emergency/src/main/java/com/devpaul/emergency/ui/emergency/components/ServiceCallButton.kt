@@ -16,10 +16,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.Black
 import com.devpaul.core_platform.theme.White
-import androidx.compose.ui.graphics.Color
 @Composable
 fun ServiceCallButton(
     onClick: () -> Unit,
@@ -46,6 +48,6 @@ fun ServiceCallButton(
             modifier = Modifier.size(16.dp)
         )
         Spacer(modifier = Modifier.width(6.dp))
-        Text("Llamar")
+        Text(AppText.get(UiTextR.string.ui_call_2d17c))
     }
 }

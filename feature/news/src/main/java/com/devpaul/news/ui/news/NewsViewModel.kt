@@ -5,8 +5,10 @@ import androidx.compose.runtime.mutableStateOf
 import com.devpaul.core_data.util.Constant
 import com.devpaul.core_domain.entity.Output
 import com.devpaul.core_domain.use_case.DataStoreUseCase
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.lifecycle.StatefulViewModel
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.news.domain.entity.CountryItemEntity
 import com.devpaul.news.domain.usecase.CountryUC
 import com.devpaul.news.domain.usecase.DeltaProjectUC
@@ -256,7 +258,7 @@ class NewsViewModel(
         const val GOOGLE_LANG = "es"
         const val DELTA_MODE = "ArtList"
         const val DELTA_FORMAT = "json"
-        const val ERROR_COUNTRY = "Error al cargar las secciones"
-        const val ERROR_GOOGLE = "Error al cargar las noticias de Google"
+        val ERROR_COUNTRY get() = AppText.get(UiTextR.string.ui_could_not_load_sections_7951d)
+        val ERROR_GOOGLE get() = AppText.get(UiTextR.string.ui_could_not_load_google_news_cd497)
     }
 }

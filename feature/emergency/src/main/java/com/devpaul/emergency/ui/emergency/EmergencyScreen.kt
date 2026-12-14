@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 import com.devpaul.emergency.ui.emergency.components.CriticalServiceItem
 import com.devpaul.emergency.ui.emergency.components.SmallServiceCard
@@ -92,7 +94,9 @@ fun EmergencyScreen(
 @Composable
 fun EmergencyHeader() {
     AppHeader(
-        title = "Emergencias PE",
+        title = AppText.get(UiTextR.string.ui_emergencies_d6e10),
+        subtitle = AppText.get(UiTextR.string.ui_help_and_assistance_directory_cb591),
+        icon = Icons.Default.LocalHospital,
     )
 }
 
@@ -112,12 +116,12 @@ fun EmergencyBody(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        SectionTitle("Servicios Críticos", badge = "NACIONAL")
+        SectionTitle(AppText.get(UiTextR.string.ui_critical_services_8d46a), badge = AppText.get(UiTextR.string.ui_national_e3237))
 
         Spacer(modifier = Modifier.height(16.dp))
 
         CriticalServiceItem(
-            title = "Policía Nacional",
+            title = AppText.get(UiTextR.string.ui_national_police_0f9a0),
             number = "105",
             numberColor = Color(0xFF2563EB),
             iconBackgroundColor = if (isSystemInDarkTheme())
@@ -129,7 +133,7 @@ fun EmergencyBody(
         )
 
         CriticalServiceItem(
-            title = "Bomberos",
+            title = AppText.get(UiTextR.string.ui_firefighters_30b23),
             number = "116",
             numberColor = Color(0xFFDC2626),
             iconBackgroundColor = if (isSystemInDarkTheme())
@@ -153,7 +157,7 @@ fun EmergencyBody(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        SectionTitle("Otros Servicios")
+        SectionTitle(AppText.get(UiTextR.string.ui_other_services_f3b07))
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -203,8 +207,8 @@ fun OtherServicesGrid(onIntent: (EmergencyUiIntent) -> Unit) {
         ) {
 
             SmallServiceCard(
-                title = "Línea 100",
-                subtitle = "Violencia familiar y sexual",
+                title = AppText.get(UiTextR.string.ui_helpline_100_3907f),
+                subtitle = AppText.get(UiTextR.string.ui_domestic_and_sexual_violence_9aee5),
                 icon = Icons.Default.Female,
                 iconTint = Color(0xFFE91E63),
                 iconBackground = Color(0xFFFCE4EC),
@@ -215,7 +219,7 @@ fun OtherServicesGrid(onIntent: (EmergencyUiIntent) -> Unit) {
 
             SmallServiceCard(
                 title = "Indeci",
-                subtitle = "Defensa Civil nacional",
+                subtitle = AppText.get(UiTextR.string.ui_national_civil_defense_4660a),
                 icon = Icons.Default.Warning,
                 iconTint = Color(0xFFF57C00),
                 iconBackground = Color(0xFFFFF3E0),
@@ -233,7 +237,7 @@ fun OtherServicesGrid(onIntent: (EmergencyUiIntent) -> Unit) {
 
             SmallServiceCard(
                 title = "EsSalud",
-                subtitle = "Citas y urgencias médicas",
+                subtitle = AppText.get(UiTextR.string.ui_appointments_and_medical_emergencies_c3245),
                 icon = Icons.Default.LocalHospital,
                 iconTint = Color(0xFF1976D2),
                 iconBackground = Color(0xFFE3F2FD),
@@ -243,8 +247,8 @@ fun OtherServicesGrid(onIntent: (EmergencyUiIntent) -> Unit) {
             )
 
             SmallServiceCard(
-                title = "Cruz Roja",
-                subtitle = "Rescate y apoyo médico",
+                title = AppText.get(UiTextR.string.ui_red_cross_7a1f8),
+                subtitle = AppText.get(UiTextR.string.ui_rescue_and_medical_assistance_ff096),
                 icon = Icons.Default.Favorite,
                 iconTint = Color(0xFFD32F2F),
                 iconBackground = Color(0xFFFFEBEE),

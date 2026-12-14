@@ -14,6 +14,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.core.net.toUri
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 
 /**
  * Uso:
@@ -99,7 +101,7 @@ private fun startCall(context: Context, phone: String, direct: Boolean) {
     try {
         context.startActivity(intent)
     } catch (e: Exception) {
-        Toast.makeText(context, "No se pudo abrir el marcador", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, AppText.get(UiTextR.string.ui_could_not_open_the_dialer_d03c3), Toast.LENGTH_SHORT).show()
     }
 }
 

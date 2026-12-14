@@ -17,8 +17,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -41,6 +41,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.BrandAccent
 import com.devpaul.core_platform.theme.EmergencyRed
 
@@ -160,7 +162,7 @@ fun CoachMarkOverlay(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         TextButton(onClick = onSkip) {
-                            Text(text = "Saltar", color = if (isDark) Color.White.copy(alpha = 0.9f) else MaterialTheme.colorScheme.onSurface)
+                            Text(text = AppText.get(UiTextR.string.ui_skip_2e517), color = if (isDark) Color.White.copy(alpha = 0.9f) else MaterialTheme.colorScheme.onSurface)
                         }
 
                         Spacer(modifier = Modifier.weight(1f))
@@ -172,7 +174,7 @@ fun CoachMarkOverlay(
                                 contentColor = if (isDark) Color.Black else Color.White
                             )
                         ) {
-                            Text(text = "Siguiente")
+                            Text(text = AppText.get(UiTextR.string.ui_next_c4d83))
                         }
                     }
                 }

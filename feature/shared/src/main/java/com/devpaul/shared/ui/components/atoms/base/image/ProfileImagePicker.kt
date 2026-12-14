@@ -27,14 +27,16 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import coil.compose.AsyncImage
 import com.devpaul.core_platform.R
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.BrickRed
 import com.devpaul.shared.domain.uriToBase64
+import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 @Composable
 fun ProfileImagePicker(
@@ -81,7 +83,7 @@ fun ProfileImagePicker(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                Toast.makeText(context, "No se pudo procesar la imagen", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, AppText.get(UiTextR.string.ui_could_not_process_the_image_6e39d), Toast.LENGTH_SHORT).show()
                 return@launch
             }
             imageUri.value = uri
@@ -118,7 +120,7 @@ fun ProfileImagePicker(
                 showDialog.value = false
                 cameraLauncher.launch(photoUri)
             } else {
-                Toast.makeText(context, "Permiso de cámara denegado", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, AppText.get(UiTextR.string.ui_camera_permission_denied_34f56), Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -140,13 +142,13 @@ fun ProfileImagePicker(
             textContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
             iconContentColor = MaterialTheme.colorScheme.primary,
             tonalElevation = 0.dp,
-            title = { Text("Selecciona imagen", style = MaterialTheme.typography.titleMedium) },
+            title = { Text(AppText.get(UiTextR.string.ui_select_image_d3423), style = MaterialTheme.typography.titleMedium) },
             text = {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
-                    CameraOrGalleryOption("Cámara", R.drawable.outline_photo_camera_24) {
+                    CameraOrGalleryOption(AppText.get(UiTextR.string.ui_camera_0c76e), R.drawable.outline_photo_camera_24) {
                         showDialog.value = false
                         if (ContextCompat.checkSelfPermission(
                                 context, Manifest.permission.CAMERA
@@ -158,7 +160,7 @@ fun ProfileImagePicker(
                         }
                     }
 
-                    CameraOrGalleryOption("Galería", R.drawable.outline_gallery_thumbnail_24) {
+                    CameraOrGalleryOption(AppText.get(UiTextR.string.ui_gallery_b267d), R.drawable.outline_gallery_thumbnail_24) {
                         showDialog.value = false
                         galleryLauncher.launch("image/*")
                     }
@@ -187,7 +189,7 @@ fun ProfileImagePicker(
 
             AsyncImage(
                 model = imageBytes ?: imageUri.value ?: defaultImageUrl,
-                contentDescription = "Foto de perfil",
+                contentDescription = AppText.get(UiTextR.string.ui_profile_photo_4eb8e),
                 contentScale = ContentScale.Crop,
                 modifier = imageModifier
             )
@@ -204,7 +206,7 @@ fun ProfileImagePicker(
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.outline_photo_camera_24),
-                    contentDescription = "Cambiar foto",
+                    contentDescription = AppText.get(UiTextR.string.ui_change_photo_6ae0b),
                     tint = Color.White,
                     modifier = Modifier.size(20.dp)
                 )
@@ -238,7 +240,7 @@ private fun BoxScope.CameraIconOverlay() {
     ) {
         Icon(
             painter = painterResource(id = R.drawable.outline_photo_camera_24),
-            contentDescription = "Cambiar foto",
+            contentDescription = AppText.get(UiTextR.string.ui_change_photo_6ae0b),
             tint = Color.White,
             modifier = Modifier.size(20.dp)
         )

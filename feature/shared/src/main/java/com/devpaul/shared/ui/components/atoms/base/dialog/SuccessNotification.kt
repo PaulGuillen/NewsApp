@@ -25,6 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 import com.devpaul.core_platform.theme.SuccessButtonText
 
@@ -130,11 +132,11 @@ fun SuccessNotificationContentPreview() {
             contentAlignment = Alignment.Center
         ) {
             SuccessNotificationContent(
-                titleHeader = "Operacion completada",
-                title = "Registro exitoso",
-                message = "Tu cuenta ha sido creada y ya puedes continuar dentro de la aplicacion.",
-                primaryButtonText = "Ir al inicio",
-                secondaryButtonText = "Cancelar",
+                titleHeader = AppText.get(UiTextR.string.ui_operation_completed_e0d39),
+                title = AppText.get(UiTextR.string.register_success),
+                message = AppText.get(UiTextR.string.ui_your_account_has_been_created_you_can_eb836),
+                primaryButtonText = AppText.get(UiTextR.string.ui_go_to_home_099af),
+                secondaryButtonText = AppText.get(UiTextR.string.ui_cancel_c111e),
                 onPrimaryClick = {},
                 onSecondaryClick = {},
                 onDismiss = {}

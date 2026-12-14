@@ -1,23 +1,29 @@
 package com.devpaul.infographic
 
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts.StartIntentSenderForResult
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppLocalization
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 import com.devpaul.infographic.ui.ForceUpdateScreen
 import com.devpaul.infographic.ui.openPlayStore
@@ -37,7 +43,7 @@ sealed class UpdateState {
     data object NotRequired : UpdateState()
 }
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 
     private lateinit var appUpdateManager: AppUpdateManager
 
@@ -81,6 +87,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val isDarkTheme = isSystemInDarkTheme()
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+                    if (isDarkTheme) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+            }
             val navController = rememberNavController()
 
             SideEffect {
@@ -90,30 +100,34 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            InfoXPeruTheme(
-                darkTheme = isDarkTheme,
-                dynamicColor = false,
-            ) {
-                Surface(
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    when (updateState) {
-                        UpdateState.Required -> {
-                            ForceUpdateScreen(
-                                onOpenStore = {
-                                    startImmediateUpdate()
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                AppLocalization {
+                    InfoXPeruTheme(
+                        darkTheme = isDarkTheme,
+                        dynamicColor = false,
+                    ) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.background
+                        ) {
+                            when (updateState) {
+                                UpdateState.Required -> {
+                                    ForceUpdateScreen(
+                                        onOpenStore = {
+                                            startImmediateUpdate()
+                                        }
+                                    )
                                 }
-                            )
-                        }
 
-                        UpdateState.NotRequired -> {
-                            MainGraph(
-                                navController = navController
-                            )
-                        }
+                                UpdateState.NotRequired -> {
+                                    MainGraph(
+                                        navController = navController
+                                    )
+                                }
 
-                        UpdateState.Loading -> {
-                            // Pantalla vacía mientras Google Play valida la actualización
+                                UpdateState.Loading -> {
+                                    // Pantalla vacía mientras Google Play valida la actualización
+                                }
+                            }
                         }
                     }
                 }
@@ -124,6 +138,11 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         validateAppUpdate()
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        AppText.refreshLanguage(this)
     }
 
     private fun validateAppUpdate() {
@@ -213,7 +232,7 @@ class MainActivity : ComponentActivity() {
     private fun showForceUpdateMandatoryMessageAndClose() {
         Toast.makeText(
             this,
-            "Debes actualizar la aplicación para continuar.",
+            AppText.get(UiTextR.string.ui_you_must_update_the_app_to_continue_76be0),
             Toast.LENGTH_LONG
         ).show()
 

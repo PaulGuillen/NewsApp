@@ -23,9 +23,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.BrickRed
 import com.devpaul.core_platform.theme.White
-import com.devpaul.core_platform.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,7 +59,7 @@ fun TopBarWithSearch(
                     IconButton(onClick = { isSearching = true }) {
                         Icon(
                             painter = painterResource(id = R.drawable.baseline_search_24),
-                            contentDescription = "Buscar"
+                            contentDescription = AppText.get(UiTextR.string.ui_search_a6240)
                         )
                     }
                 }
@@ -69,17 +71,17 @@ fun TopBarWithSearch(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 8.dp),
-                placeholder = { Text("Buscar distrito...") },
+                placeholder = { Text(AppText.get(UiTextR.string.ui_search_district_e0af3)) },
                 leadingIcon = {
                     Icon(
                         painter = painterResource(id = R.drawable.baseline_search_24),
-                        contentDescription = "Buscar"
+                        contentDescription = AppText.get(UiTextR.string.ui_search_a6240)
                     )
                 },
                 trailingIcon = {
                     Icon(
                         painter = painterResource(id = R.drawable.baseline_close_24),
-                        contentDescription = "Cerrar búsqueda",
+                        contentDescription = AppText.get(UiTextR.string.ui_close_search_26202),
                         modifier = Modifier
                             .padding(end = 12.dp)
                             .clickable {

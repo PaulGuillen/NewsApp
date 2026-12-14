@@ -1,5 +1,8 @@
 package com.devpaul.shared.ui.components.atoms.base.textfield
 
+import com.devpaul.core_platform.localization.AppText
+import com.devpaul.core_platform.R as UiTextR
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -60,7 +63,7 @@ fun PreviewPasswordTextField() {
     PasswordField(
         value = "password",
         onValueChange = {},
-        label = "Password",
+        label = AppText.get(UiTextR.string.password_label),
         passwordVisible = true,
         onPasswordVisibilityChange = {},
     )

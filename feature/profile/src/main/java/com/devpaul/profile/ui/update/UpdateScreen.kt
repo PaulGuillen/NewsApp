@@ -1,9 +1,9 @@
 package com.devpaul.profile.ui.update
 
 import android.net.Uri
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,10 +21,10 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,7 +42,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.devpaul.core_data.util.Constant
 import com.devpaul.core_platform.R
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.profile.domain.entity.ProfileUserEntity
 import com.devpaul.profile.ui.components.ProfileActionButton
 import com.devpaul.profile.ui.components.rememberProfileUiColors
@@ -56,6 +58,7 @@ import com.devpaul.shared.ui.components.atoms.base.textfield.DateTextField
 import com.devpaul.shared.ui.components.atoms.base.textfield.PhoneOutlinedTextField
 import com.devpaul.shared.ui.components.atoms.base.tooltip.CustomOutlinedTextFieldWithTooltip
 import com.devpaul.shared.ui.components.atoms.base.tooltip.PasswordFieldWithTooltip
+import com.devpaul.shared.ui.components.molecules.AppHeader
 import com.devpaul.shared.ui.components.molecules.TopBarPrincipal
 import com.devpaul.shared.ui.components.organisms.BaseContentLayout
 import com.devpaul.shared.ui.components.organisms.BaseScreenWithState
@@ -151,9 +154,9 @@ fun UpdateScreenContent(
     if (showDialogInfo.value) {
         InfoNotification(
             visible = true,
-            title = "Perfil sin cambios",
-            message = "No se detectaron cambios en los campos del perfil.",
-            primaryButtonText = "Aceptar",
+            title = AppText.get(UiTextR.string.ui_profile_unchanged_00757),
+            message = AppText.get(UiTextR.string.ui_no_profile_fields_were_changed_7f6f1),
+            primaryButtonText = AppText.get(UiTextR.string.accept),
             onPrimaryClick = { showDialogInfo.value = false },
             onDismiss = { showDialogInfo.value = false },
             showDismissIcon = false
@@ -164,9 +167,9 @@ fun UpdateScreenContent(
         SuccessNotification(
             visible = true,
             titleHeader = "¡Felicidades!",
-            title = "Actualización exitosa",
-            message = "Los datos se han actualizado exitosamente.",
-            primaryButtonText = "Aceptar",
+            title = AppText.get(UiTextR.string.ui_update_successful_b8239),
+            message = AppText.get(UiTextR.string.ui_your_details_were_updated_successfully_75177),
+            primaryButtonText = AppText.get(UiTextR.string.accept),
             onPrimaryClick = {
                 showSuccessDialog.value = false
                 viewModel.resetUpdateUser()
@@ -181,9 +184,9 @@ fun UpdateScreenContent(
         ErrorNotification(
             visible = true,
             titleHeader = "Error",
-            title = "Actualización fallida",
-            message = errorMessage.value.ifEmpty { "Ocurrió un error al actualizar los datos." },
-            primaryButtonText = "Aceptar",
+            title = AppText.get(UiTextR.string.ui_update_failed_b130b),
+            message = errorMessage.value.ifEmpty { AppText.get(UiTextR.string.ui_an_error_occurred_while_updating_your_details_bd66b) },
+            primaryButtonText = AppText.get(UiTextR.string.accept),
             onPrimaryClick = {
                 showErrorDialog.value = false
                 viewModel.resetUpdateUser()
@@ -238,45 +241,15 @@ fun UpdateScreenHeader(
     navController: NavHostController,
     shouldReloadGlobal: MutableState<Boolean>
 ) {
-    val colors = rememberProfileUiColors()
-
-    if (isSystemInDarkTheme()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(colors.background)
-                .padding(horizontal = 6.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(
-                onClick = {
-                    navController.setNavigationResult("shouldReload", shouldReloadGlobal.value)
-                    navController.popBackStack()
-                }
-            ) {
-                Icon(
-                    imageVector = Icons.Default.ArrowBack,
-                    contentDescription = "Atrás",
-                    tint = colors.primaryText
-                )
-            }
-
-            Text(
-                text = stringResource(R.string.header_update),
-                color = colors.primaryText,
-                style = MaterialTheme.typography.titleMedium
-            )
-        }
-    } else {
-        TopBarPrincipal(
-            style = 2,
-            title = stringResource(R.string.header_update),
-            onStartIconClick = {
-                navController.setNavigationResult("shouldReload", shouldReloadGlobal.value)
-                navController.popBackStack()
-            }
-        )
-    }
+    AppHeader(
+        title = stringResource(R.string.header_update),
+        subtitle = AppText.get(UiTextR.string.ui_update_your_personal_details_50895),
+        icon = Icons.Default.Person,
+        onBackClick = {
+            navController.setNavigationResult("shouldReload", shouldReloadGlobal.value)
+            navController.popBackStack()
+        },
+    )
 }
 
 @Composable
@@ -375,7 +348,7 @@ fun UpdateScreenBody(
                         onDateSelected = { birthdate.value = it },
                         labelRes = R.string.register_screen_birthdate,
                         enabled = true,
-                        tooltipMessage = "Selecciona el icono para elegir la fecha",
+                        tooltipMessage = AppText.get(UiTextR.string.ui_select_the_icon_to_choose_a_date_ef66e),
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -390,7 +363,7 @@ fun UpdateScreenBody(
                             imeAction = ImeAction.Next
                         ),
                         enabled = false,
-                        tooltipMessage = "No puedes modificar este campo",
+                        tooltipMessage = AppText.get(UiTextR.string.ui_you_cannot_edit_this_field_22d51),
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -404,7 +377,7 @@ fun UpdateScreenBody(
                             isPasswordVisible.value = !isPasswordVisible.value
                         },
                         enabled = false,
-                        tooltipMessage = "No puedes modificar este campo",
+                        tooltipMessage = AppText.get(UiTextR.string.ui_you_cannot_edit_this_field_22d51),
                     )
                 }
             }

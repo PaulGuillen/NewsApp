@@ -1,5 +1,7 @@
 package com.devpaul.auth.ui.register
 
+import androidx.compose.material3.MaterialTheme
+
 import android.app.Activity
 import android.content.ContextWrapper
 import android.content.res.Configuration

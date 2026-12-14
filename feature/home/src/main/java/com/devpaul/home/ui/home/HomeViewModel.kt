@@ -1,8 +1,10 @@
 package com.devpaul.home.ui.home
 
 import com.devpaul.core_domain.entity.Output
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.lifecycle.StatefulViewModel
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.home.domain.usecase.DollarQuoteUC
 import com.devpaul.home.domain.usecase.HolidayAlertUC
 import com.devpaul.home.domain.usecase.SeasonUC
@@ -70,7 +72,7 @@ class HomeViewModel(
                             uiState.copy(
                                 dollarQuote = ResultState.Error(
                                     message = it.error.apiErrorResponse?.message
-                                        ?: "Error al cargar el valor del dólar"
+                                        ?: AppText.get(UiTextR.string.ui_could_not_load_the_dollar_value_9ad51)
                                 )
                             )
                         }
@@ -99,7 +101,7 @@ class HomeViewModel(
                             uiState.copy(
                                 holidayAlert = ResultState.Error(
                                     message = it.error.apiErrorResponse?.message
-                                        ?: "Error al cargar alerta de feriados"
+                                        ?: AppText.get(UiTextR.string.ui_could_not_load_the_holiday_alert_51a04)
                                 )
                             )
                         }
@@ -128,7 +130,7 @@ class HomeViewModel(
                             uiState.copy(
                                 sunatExchangeRate = ResultState.Error(
                                     message = it.error.apiErrorResponse?.message
-                                        ?: "Error al cargar tipo de cambio SUNAT"
+                                        ?: AppText.get(UiTextR.string.ui_could_not_load_sunat_exchange_rates_b6d8e)
                                 )
                             )
                         }
@@ -157,7 +159,7 @@ class HomeViewModel(
                             uiState.copy(
                                 uitValue = ResultState.Error(
                                     message = it.error.apiErrorResponse?.message
-                                        ?: "Error al cargar el valor de la UIT"
+                                        ?: AppText.get(UiTextR.string.ui_could_not_load_the_uit_value_eb626)
                                 )
                             )
                         }
@@ -186,7 +188,7 @@ class HomeViewModel(
                             uiState.copy(
                                 season = ResultState.Error(
                                     message = it.error.apiErrorResponse?.message
-                                        ?: "Error al cargar las estaciones"
+                                        ?: AppText.get(UiTextR.string.ui_could_not_load_seasons_5ec9a)
                                 )
                             )
                         }
@@ -209,7 +211,7 @@ class HomeViewModel(
                 updateUiStateOnMain { uiState ->
                     uiState.copy(
                         section = ResultState.Error(
-                            message = result.error.message ?: "Error al cargar las secciones"
+                            message = result.error.message ?: AppText.get(UiTextR.string.ui_could_not_load_sections_7951d)
                         )
                     )
                 }

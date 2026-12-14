@@ -14,6 +14,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 
 @Composable
 fun SmallServiceCard(
@@ -144,7 +146,7 @@ fun SmallServiceCard(
                     elevation = ButtonDefaults.buttonElevation(0.dp)
                 ) {
                     Text(
-                        text = "LLAMAR",
+                        text = AppText.get(UiTextR.string.ui_call_a06e2),
                         fontWeight = FontWeight.Medium
                     )
                 }

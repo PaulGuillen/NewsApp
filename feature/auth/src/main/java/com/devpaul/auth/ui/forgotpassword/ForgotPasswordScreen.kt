@@ -1,5 +1,6 @@
 package com.devpaul.auth.ui.forgotpassword
 
+
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -46,6 +47,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.devpaul.core_data.Screen
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.BrandAccent
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 import com.devpaul.core_platform.theme.ProfileDarkBackground
@@ -61,7 +64,7 @@ fun ForgotPasswordScreen(navHostController: NavHostController) {
     BaseScreenWithState(
         viewModel = viewModel,
         navController = navHostController,
-        containerColor = if (dark) Color.Black else Color(0xFFFDF6F4),
+        containerColor = if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4),
     ) { _, state, onIntent, _, _ ->
         ForgotPasswordContent(
             state = state,
@@ -89,7 +92,7 @@ fun ForgotPasswordContent(
     val title = if (dark) ProfileDarkText else Color(0xFF1F1F1F)
     val muted = if (dark) Color(0xFFB9C6D8) else Color(0xFF4B5056)
     val border = if (dark) Color(0xFF3C4B5F) else Color(0xFFE2E4E8)
-    val background = if (dark) Color.Black else Color(0xFFFDF6F4)
+    val background = if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4)
     BaseContentLayout(
         containerColor = background,
         header = {
@@ -97,7 +100,7 @@ fun ForgotPasswordContent(
                 TextButton(onClick = onBack) {
                     Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(20.dp), tint = muted)
                     Spacer(Modifier.size(8.dp))
-                    Text(text = "Volver", color = muted, fontSize = 15.sp)
+                    Text(text = AppText.get(UiTextR.string.ui_back_84a71), color = muted, fontSize = 15.sp)
                 }
             }
         },
@@ -118,7 +121,7 @@ fun ForgotPasswordContent(
                     }
                     Spacer(Modifier.height(28.dp))
                     Text(
-                        text = "\u00bfOlvidaste tu\ncontrase\u00f1a?",
+                        text = AppText.get(UiTextR.string.ui_forgot_your_password_9f1e2),
                         fontSize = 30.sp,
                         lineHeight = 36.sp,
                         fontWeight = FontWeight.Bold,
@@ -127,7 +130,7 @@ fun ForgotPasswordContent(
                     )
                     Spacer(Modifier.height(16.dp))
                     Text(
-                        text = "Ingresa tu correo electr\u00f3nico registrado y te enviaremos las instrucciones para restablecerla.",
+                        text = AppText.get(UiTextR.string.ui_enter_your_registered_email_and_we_will_fd16e),
                         fontSize = 16.sp,
                         lineHeight = 24.sp,
                         color = muted,
@@ -143,7 +146,7 @@ fun ForgotPasswordContent(
                         border = BorderStroke(1.dp, border),
                     ) {
                         Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text(text = "Correo electr\u00f3nico", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = title)
+                            Text(text = AppText.get(UiTextR.string.ui_email_address_59a16), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = title)
                             OutlinedTextField(
                                 value = state.email,
                                 onValueChange = { onIntent(ForgotPasswordUiIntent.EmailChanged(it)) },
@@ -151,7 +154,7 @@ fun ForgotPasswordContent(
                                 enabled = !state.loading,
                                 singleLine = true,
                                 isError = state.emailError != null,
-                                placeholder = { Text(text = "ejemplo@correo.com", fontSize = 15.sp, color = muted) },
+                                placeholder = { Text(text = AppText.get(UiTextR.string.ui_example_email_com_9c083), fontSize = 15.sp, color = muted) },
                                 leadingIcon = { Icon(imageVector = Icons.Outlined.Email, contentDescription = null) },
                                 shape = RoundedCornerShape(8.dp),
                                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = title),
@@ -177,7 +180,7 @@ fun ForgotPasswordContent(
                                 ),
                             ) {
                                 if (state.loading) CircularProgressIndicator(modifier = Modifier.size(22.dp), color = if (dark) BrandAccent else Color.White, strokeWidth = 2.dp)
-                                else Text(text = if (state.sent) "Instrucciones enviadas" else "Enviar instrucciones", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                                else Text(text = if (state.sent) AppText.get(UiTextR.string.ui_instructions_sent_81581) else AppText.get(UiTextR.string.ui_send_instructions_9df59), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                             }
                             state.message?.let {
                                 Text(text = it, color = if (state.sent) muted else MaterialTheme.colorScheme.error, fontSize = 13.sp)
@@ -193,9 +196,9 @@ fun ForgotPasswordContent(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = "\u00bfRecordaste tu contrase\u00f1a?", color = muted, fontSize = 13.sp)
+                Text(text = AppText.get(UiTextR.string.ui_remember_your_password_ae665), color = muted, fontSize = 13.sp)
                 TextButton(onClick = onLogin) {
-                    Text(text = "Iniciar sesi\u00f3n", color = accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(text = AppText.get(UiTextR.string.login_button), color = accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         },

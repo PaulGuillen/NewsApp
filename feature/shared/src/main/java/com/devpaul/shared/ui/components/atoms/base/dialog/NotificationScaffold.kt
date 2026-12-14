@@ -41,6 +41,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.Black
 import com.devpaul.core_platform.theme.White
 
@@ -177,7 +179,7 @@ internal fun NotificationContent(
                     IconButton(onClick = { onDismiss?.invoke() }) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Cerrar",
+                            contentDescription = AppText.get(UiTextR.string.ui_close_4b081),
                             tint = palette.closeTint
                         )
                     }

@@ -24,6 +24,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 
 @Composable
@@ -73,7 +75,7 @@ private fun ScreenLoadingContent() {
                 Spacer(modifier = Modifier.size(12.dp))
 
                 Text(
-                    text = "Cargando...",
+                    text = AppText.get(UiTextR.string.ui_loading_c3ec5),
                     color = textColor,
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.bodyLarge,

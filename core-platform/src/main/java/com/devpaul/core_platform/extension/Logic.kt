@@ -3,6 +3,7 @@ package com.devpaul.core_platform.extension
 import android.content.Context
 import android.util.Patterns
 import com.devpaul.core_platform.R
+import com.devpaul.core_platform.localization.AppText
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -89,20 +90,20 @@ fun limitText(text: String, maxCharacters: Int): String {
 
 fun Long.toDateText(
     zoneId: ZoneId = ZoneId.of("America/Lima"),
-    pattern: String = "dd 'de' MMMM yyyy, HH:mm"
+    pattern: String = if (AppText.locale.language == "en") "MMM d, yyyy, HH:mm" else "dd 'de' MMMM yyyy, HH:mm"
 ): String {
     return Instant.ofEpochMilli(this)
         .atZone(zoneId)
         .format(
             DateTimeFormatter
                 .ofPattern(pattern)
-                .withLocale(Locale("es", "PE"))
+                .withLocale(AppText.locale)
         )
 }
 
 fun String.toReadableDate(
     zoneId: ZoneId = ZoneId.of("America/Lima"),
-    pattern: String = "dd 'de' MMMM yyyy, HH:mm"
+    pattern: String = if (AppText.locale.language == "en") "MMM d, yyyy, HH:mm" else "dd 'de' MMMM yyyy, HH:mm"
 ): String {
     val millis = this.toEpochMillis()
     if (millis == 0L) return ""
@@ -112,7 +113,7 @@ fun String.toReadableDate(
         .format(
             DateTimeFormatter
                 .ofPattern(pattern)
-                .withLocale(Locale("es", "PE"))
+                .withLocale(AppText.locale)
         )
 }
 

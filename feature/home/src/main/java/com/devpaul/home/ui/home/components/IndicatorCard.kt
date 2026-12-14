@@ -23,6 +23,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 
 @Composable
@@ -118,9 +120,9 @@ fun IndicatorCardPreview() {
         dynamicColor = false
     ) {
         IndicatorCard(
-            title = "Ventas",
-            subtitle = "Comparado con el mes pasado",
-            badgeText = "Nuevo",
+            title = AppText.get(UiTextR.string.ui_sales_9aac1),
+            subtitle = AppText.get(UiTextR.string.ui_compared_with_last_month_72717),
+            badgeText = AppText.get(UiTextR.string.ui_new_a9599),
             valueContent = {
                 Text(
                     text = "S/ 12,345.67",

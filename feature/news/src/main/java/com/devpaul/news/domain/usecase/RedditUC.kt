@@ -2,11 +2,13 @@ package com.devpaul.news.domain.usecase
 
 import com.devpaul.core_domain.entity.Defaults
 import com.devpaul.core_domain.entity.error.ApiException
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.news.domain.entity.RedditEntity
 import com.devpaul.news.domain.repository.NewsRepository
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.koin.core.annotation.Factory
 
@@ -38,10 +40,10 @@ class RedditUC(
         } catch (exception: Exception) {
             val message = when {
                 exception is ApiException && exception.code == 403 ->
-                    "Reddit no permite consultar las noticias en este momento. Prueba otra fuente."
+                    AppText.get(UiTextR.string.ui_reddit_is_not_allowing_news_requests_right_08f7c)
                 exception is ApiException && exception.code == 429 ->
-                    "Reddit ha recibido demasiadas consultas. Intenta de nuevo más tarde."
-                else -> "No se pudieron cargar las noticias de Reddit. Intenta de nuevo."
+                    AppText.get(UiTextR.string.ui_reddit_received_too_many_requests_please_try_1fb6a)
+                else -> AppText.get(UiTextR.string.ui_could_not_load_reddit_news_please_try_18f60)
             }
             ResultState.Error(message)
         }

@@ -1,16 +1,18 @@
 package com.devpaul.news.domain.usecase
 
 import com.devpaul.core_domain.entity.Defaults
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.news.domain.entity.Article
 import com.devpaul.news.domain.entity.DeltaProjectDataEntity
 import com.devpaul.news.domain.repository.NewsRepository
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.withContext
-import org.koin.core.annotation.Factory
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.koin.core.annotation.Factory
 
 @Factory
 class DeltaProjectUC(
@@ -34,13 +36,13 @@ class DeltaProjectUC(
                         DeltaProjectDataEntity(sortedArticles)
                     )
                 } else {
-                    ResultState.Error("No se encontraron artículos válidos.")
+                    ResultState.Error(AppText.get(UiTextR.string.ui_no_valid_articles_were_found_c11ae))
                 }
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (exception: Exception) {
-            ResultState.Error("No se pudieron cargar las noticias de Delta. Intenta de nuevo.")
+            ResultState.Error(AppText.get(UiTextR.string.ui_could_not_load_delta_news_please_try_f44bc))
         }
     }
 

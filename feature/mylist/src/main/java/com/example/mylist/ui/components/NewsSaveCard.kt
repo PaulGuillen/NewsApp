@@ -28,6 +28,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.BrandAccent
 import com.devpaul.core_platform.theme.GreenDark
 
@@ -102,7 +104,7 @@ fun NewsSavedCard(
                 if (onDelete != null) {
                     Icon(
                         imageVector = Icons.Outlined.Delete,
-                        contentDescription = "Eliminar noticia",
+                        contentDescription = AppText.get(UiTextR.string.ui_remove_article_98889),
                         tint = metaColor,
                         modifier = Modifier
                             .size(18.dp)

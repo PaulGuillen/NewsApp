@@ -25,28 +25,30 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.lifecycle.Lifecycle
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavHostController
 import com.devpaul.core_data.util.Constant
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
-import com.devpaul.profile.ui.components.rememberProfileUiColors
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.profile.domain.entity.DailyCommentPolicy
+import com.devpaul.profile.ui.components.rememberProfileUiColors
 import com.devpaul.profile.ui.suggestions.components.CommentScreen
 import com.devpaul.profile.ui.suggestions.components.PostScreen
 import com.devpaul.shared.ui.components.atoms.base.ScreenLoading
 import com.devpaul.shared.ui.components.atoms.base.image.ProfileImagePicker
 import com.devpaul.shared.ui.components.organisms.BaseContentLayout
 import com.devpaul.shared.ui.components.organisms.BaseScreenWithState
-import org.koin.androidx.compose.koinViewModel
-import kotlinx.coroutines.delay
 import java.time.Instant
+import kotlinx.coroutines.delay
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun SuggestionsScreen(navController: NavHostController) {
@@ -195,10 +197,10 @@ fun CommentsFooter(
         Text(
             text = when (val dailyLimit = uiState.dailyLimit) {
                 is ResultState.Success -> if (dailyLimit.response) {
-                    "Gracias por participar. Podrás escribir de nuevo mañana (hora de Perú)."
-                } else "Una sugerencia o comentario al día por cuenta · Hora de Perú"
+                    AppText.get(UiTextR.string.ui_thank_you_for_participating_you_can_write_341c5)
+                } else AppText.get(UiTextR.string.ui_one_suggestion_or_comment_per_day_per_00360)
                 is ResultState.Error -> dailyLimit.message
-                else -> "Verificando tu participación de hoy…"
+                else -> AppText.get(UiTextR.string.ui_checking_today_s_participation_88510)
             },
             style = MaterialTheme.typography.bodySmall,
             color = colors.secondaryText,
@@ -206,7 +208,7 @@ fun CommentsFooter(
         )
         if (uiState.dailyLimit is ResultState.Error) {
             androidx.compose.material3.TextButton(onClick = { onRetryDailyLimit() }) {
-                Text("Reintentar")
+                Text(AppText.get(UiTextR.string.retry))
             }
         }
         (uiState.createComment as? ResultState.Error)?.let { error ->
@@ -240,7 +242,7 @@ fun CommentsFooter(
                     maxLines = 4,
                     value = commentText,
                     onValueChange = { if (it.length <= DailyCommentPolicy.MAX_LENGTH) onCommentChange(it) },
-                    placeholder = { Text("Comparte tu sugerencia") },
+                    placeholder = { Text(AppText.get(UiTextR.string.ui_share_your_suggestion_59e36)) },
                     supportingText = { Text("${commentText.length}/${DailyCommentPolicy.MAX_LENGTH}") },
                     modifier = Modifier.weight(1f),
                     colors = TextFieldDefaults.colors(
@@ -262,7 +264,7 @@ fun CommentsFooter(
                 ) {
                     Icon(
                         Icons.AutoMirrored.Filled.Send,
-                        contentDescription = "Enviar",
+                        contentDescription = AppText.get(UiTextR.string.ui_send_a91a9),
                         tint = colors.accent
                     )
                 }

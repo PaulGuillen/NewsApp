@@ -1,5 +1,6 @@
 package com.devpaul.emergency.ui.details.components
 
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.emergency.domain.entity.GeneralEntityItem
 import com.devpaul.emergency.ui.details.DetailsUiIntent
 import com.devpaul.shared.domain.extractPhones
@@ -60,7 +63,7 @@ fun CivilDefenseCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Contacto ${index + 1}: $phone",
+                        text = AppText.get(UiTextR.string.ui_contact_1_s_2_s_832cc, index + 1, phone),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier
                             .weight(1f)
@@ -69,13 +72,13 @@ fun CivilDefenseCard(
                     Button(
                         onClick = { onIntent(DetailsUiIntent.CallNumber(phone)) },
                         modifier = Modifier.height(36.dp)
-                    ) { Text("Llamar") }
+                    ) { Text(AppText.get(UiTextR.string.ui_call_2d17c)) }
                 }
             }
 
             if (phones.isEmpty()) {
                 Text(
-                    text = "Sin números disponibles",
+                    text = AppText.get(UiTextR.string.ui_no_numbers_available_e5684),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

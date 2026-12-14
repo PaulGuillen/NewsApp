@@ -29,12 +29,12 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -42,17 +42,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.credentials.exceptions.GetCredentialCancellationException
-import androidx.credentials.exceptions.NoCredentialException
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
-import com.devpaul.auth.ui.login.googleIdToken
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -68,24 +63,31 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.NoCredentialException
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.devpaul.auth.R as AuthR
 import com.devpaul.auth.ui.components.rememberAuthUiColors
 import com.devpaul.auth.ui.login.LoginUIState
 import com.devpaul.auth.ui.login.LoginUiIntent
+import com.devpaul.auth.ui.login.googleIdToken
 import com.devpaul.core_data.BuildConfig
 import com.devpaul.core_data.Screen
 import com.devpaul.core_platform.R
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.extension.validateStartSession
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.BrandAccent
+import com.devpaul.core_platform.theme.InfoXPeruTheme
 import com.devpaul.core_platform.theme.ProfileDarkBackground
 import com.devpaul.core_platform.theme.ProfileDarkText
-import com.devpaul.core_platform.theme.InfoXPeruTheme
 import com.devpaul.shared.ui.components.atoms.base.ScreenLoading
 import com.devpaul.shared.ui.components.organisms.BaseContentLayout
 import com.devpaul.shared.ui.components.organisms.DialogCard
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 private val LoginFont = FontFamily(Font(AuthR.font.plus_jakarta_sans))
 
@@ -140,7 +142,7 @@ fun LoginForm(
                             try {
                                 val resourceId = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
                                 if (resourceId == 0) {
-                                    showSnackBar("Actualiza google-services.json desde Firebase para habilitar Google.")
+                                    showSnackBar(AppText.get(UiTextR.string.ui_update_google_services_json_from_firebase_to_9e2a1))
                                 } else {
                                     val token = googleIdToken(context = context, webClientId = context.getString(resourceId))
                                     onIntent(LoginUiIntent.GoogleToken(token))
@@ -148,11 +150,11 @@ fun LoginForm(
                             } catch (_: GetCredentialCancellationException) {
                                 // Dismissing the account picker leaves the form available.
                             } catch (_: NoCredentialException) {
-                                showSnackBar("No se encontr\u00f3 una cuenta de Google. Agrega una en el dispositivo e int\u00e9ntalo nuevamente.")
+                                showSnackBar(AppText.get(UiTextR.string.ui_no_google_account_was_found_add_one_a1f95))
                             } catch (error: CancellationException) {
                                 throw error
                             } catch (_: Exception) {
-                                showSnackBar("No se pudo abrir Google. Verifica la conexi\u00f3n y la configuraci\u00f3n de Firebase.")
+                                showSnackBar(AppText.get(UiTextR.string.ui_could_not_open_google_check_your_connection_c3226))
                             } finally {
                                 choosingGoogleAccount = false
                             }
@@ -203,7 +205,7 @@ fun LoginBody(
 ) {
     val dark = isSystemInDarkTheme()
     val coral = if (dark) BrandAccent else Color(0xFFD8432E)
-    val background = if (dark) Color.Black else Color(0xFFFDF6F4)
+    val background = if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4)
     val surface = if (dark) ProfileDarkBackground else Color.White
     val title = if (dark) ProfileDarkText else Color(0xFF1E1E1E)
     val muted = if (dark) Color(0xFFB9C6D8) else Color(0xFF6B7280)
@@ -244,7 +246,7 @@ fun LoginBody(
                 Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(0.dp)) {
                     Text(
                         fontFamily = LoginFont,
-                        text = "Bienvenido a InfoPerú",
+                        text = AppText.get(UiTextR.string.ui_welcome_to_infoperu_d636f),
                         modifier = Modifier.fillMaxWidth(),
                         fontSize = 24.sp,
                         letterSpacing = (-0.6).sp,
@@ -254,32 +256,33 @@ fun LoginBody(
                     )
                     Text(
                         fontFamily = LoginFont,
-                        text = "Ingresa con tus credenciales para iniciar sesión",
+                        text = AppText.get(UiTextR.string.ui_sign_in_with_your_credentials_d146a),
                         modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 24.dp),
                         fontSize = 14.sp,
                         textAlign = TextAlign.Center,
                         color = muted,
                     )
+
                     LoginField(
                         value = email,
                         onValueChange = onEmailChange,
-                        label = "Correo",
-                        placeholder = "ejemplo@correo.com",
+                        label = AppText.get(UiTextR.string.register_screen_email),
+                        placeholder = AppText.get(UiTextR.string.ui_example_email_com_9c083),
                         isEmail = true,
                     )
                     Spacer(Modifier.height(16.dp))
                     LoginField(
                         value = password,
                         onValueChange = onPasswordChange,
-                        label = "Contrase\u00f1a",
-                        placeholder = "Ingresa tu contrase\u00f1a",
+                        label = AppText.get(UiTextR.string.register_screen_password),
+                        placeholder = AppText.get(UiTextR.string.ui_enter_your_password_feb21),
                         isEmail = false,
                         passwordVisible = passwordVisible,
                         onVisibilityClick = onPasswordVisibilityChange,
                         onDone = onLoginClick,
                     )
                     TextButton(modifier = Modifier.align(Alignment.End).padding(top = 4.dp, bottom = 8.dp), onClick = onForgotPasswordClick) {
-                        Text(fontFamily = LoginFont, text = "¿Has olvidado tu contraseña?", color = coral, fontSize = 12.sp)
+                        Text(fontFamily = LoginFont, text = AppText.get(UiTextR.string.ui_forgot_your_password_0a6a3), color = coral, fontSize = 12.sp)
                     }
                     Button(
                         onClick = onLoginClick,
@@ -300,10 +303,9 @@ fun LoginBody(
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
                         HorizontalDivider(modifier = Modifier.weight(1f), color = if (dark) Color(0xFF3C4B5F) else Color(0xFFE5E7EB))
-                        Text(fontFamily = LoginFont, text = "o", color = Color(0xFF9CA3AF), fontSize = 12.sp)
+                        Text(fontFamily = LoginFont, text = AppText.get(UiTextR.string.ui_or_with_your_email_03ccd), color = Color(0xFF9CA3AF), fontSize = 12.sp)
                         HorizontalDivider(modifier = Modifier.weight(1f), color = if (dark) Color(0xFF3C4B5F) else Color(0xFFE5E7EB))
-                    }
-                    OutlinedButton(
+                    }                    OutlinedButton(
                         onClick = onGoogleClick,
                         enabled = !busy,
                         modifier = Modifier.fillMaxWidth().height(48.dp),
@@ -314,13 +316,14 @@ fun LoginBody(
                     ) {
                         Image(painter = painterResource(AuthR.drawable.ic_google_sign_in), contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.size(12.dp))
-                        Text(fontFamily = LoginFont, text = if (busy) "Conectando..." else "Continuar con Google", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                        Text(fontFamily = LoginFont, text = if (busy) AppText.get(UiTextR.string.ui_connecting_4c541) else AppText.get(UiTextR.string.ui_continue_with_google_4943a), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                     }
+
                 }
             }
             Text(
                         fontFamily = LoginFont,
-                text = "Versión " + BuildConfig.VERSION_NAME,
+                text = AppText.get(UiTextR.string.ui_version_fb270) + BuildConfig.VERSION_NAME,
                 modifier = Modifier.padding(top = 24.dp),
                 color = muted,
                 fontSize = 11.sp,
@@ -385,7 +388,7 @@ private fun LoginField(
                 if (!isEmail) IconButton(onClick = onVisibilityClick, modifier = Modifier.size(48.dp)) {
                     Icon(
                         imageVector = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                        contentDescription = if (passwordVisible) "Ocultar contrase\u00f1a" else "Mostrar contrase\u00f1a",
+                        contentDescription = if (passwordVisible) AppText.get(UiTextR.string.ui_hide_password_a0e89) else AppText.get(UiTextR.string.ui_show_password_3d04b),
                         tint = Color(0xFF9CA3AF),
                         modifier = Modifier.size(20.dp),
                     )

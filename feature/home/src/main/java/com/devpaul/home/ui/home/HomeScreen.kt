@@ -1,5 +1,6 @@
 package com.devpaul.home.ui.home
 
+
 import android.content.Intent
 import android.content.res.Configuration
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -10,6 +11,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,7 +26,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 import com.devpaul.home.domain.entity.DollarQuoteEntity
 import com.devpaul.home.domain.entity.HolidayAlertEntity
@@ -42,10 +47,10 @@ import com.devpaul.shared.ui.components.molecules.AppHeader
 import com.devpaul.shared.ui.components.molecules.HomeBottomBar
 import com.devpaul.shared.ui.components.organisms.BaseContentLayout
 import com.devpaul.shared.ui.components.organisms.BaseScreenWithState
-import org.koin.androidx.compose.koinViewModel
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.abs
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun HomeScreen(navController: NavHostController) {
@@ -78,7 +83,8 @@ fun HomeScreen(navController: NavHostController) {
 @Composable
 fun HomeHeader() {
     AppHeader(
-        title = "Emergencias PE",
+        title = "InfoPerú",
+        icon = Icons.Default.Public,
     )
 }
 
@@ -117,7 +123,7 @@ fun HomeIndicatorsSection(uiState: HomeUiState) {
         IndicatorCard(
             modifier = Modifier.weight(1f),
             title = "UIT ${uiState.uitValue.let { if (it is ResultState.Success) it.response.year ?: "" else "" }}",
-            subtitle = "Valor tributario anual",
+            subtitle = AppText.get(UiTextR.string.ui_annual_tax_value_cc7ac),
             badgeText = "INFO",
             valueContent = {
                 when (val state = uiState.uitValue) {
@@ -135,7 +141,7 @@ fun HomeIndicatorsSection(uiState: HomeUiState) {
                     }
 
                     is ResultState.Loading -> Text(
-                        text = "Cargando...",
+                        text = AppText.get(UiTextR.string.ui_loading_c3ec5),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.tertiaryContainer
@@ -161,7 +167,7 @@ fun HomeIndicatorsSection(uiState: HomeUiState) {
         IndicatorCard(
             modifier = Modifier.weight(1f),
             title = "USD / PEN",
-            subtitle = "Compra / Venta Interb.",
+            subtitle = AppText.get(UiTextR.string.ui_interbank_buy_sell_dd714),
             variationText = run {
                 val state = uiState.dollarQuote
                 if (state is ResultState.Success) {
@@ -206,7 +212,7 @@ fun HomeIndicatorsSection(uiState: HomeUiState) {
                 }
 
                 is ResultState.Loading -> Text(
-                    text = "Cargando...",
+                    text = AppText.get(UiTextR.string.ui_loading_c3ec5),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.tertiaryContainer
@@ -251,7 +257,7 @@ fun HomeGeneralPreview() {
                     uiState = HomeUiState(
                         dollarQuote = ResultState.Success(
                             response = DollarQuoteEntity(
-                                service = "Tipo de cambio referencial dolares",
+                                service = AppText.get(UiTextR.string.ui_indicative_dollar_exchange_rate_70185),
                                 site = "DePeru.com",
                                 link = "https://www.deperu.com/tipo_cambio/",
                                 prices = listOf(PriceItemEntity(buy = 3.512, sell = 3.521)),
@@ -262,7 +268,7 @@ fun HomeGeneralPreview() {
                         ),
                         uitValue = ResultState.Success(
                             response = UITEntity(
-                                service = "Valor de UIT anual",
+                                service = AppText.get(UiTextR.string.ui_annual_uit_value_4fee7),
                                 site = "DePeru.com",
                                 link = "",
                                 year = 2026,
@@ -278,7 +284,7 @@ fun HomeGeneralPreview() {
                                             startDay = "20",
                                             startMonth = "3",
                                             startDate = "20-3-2026",
-                                            startText = "20 de Marzo de 2026",
+                                            startText = AppText.get(UiTextR.string.ui_march_20_2026_0e25e),
                                             endDate = "21-6-2026"
                                         ),
                                         winter = SeasonDetailEntity(
@@ -286,7 +292,7 @@ fun HomeGeneralPreview() {
                                             startDay = "21",
                                             startMonth = "6",
                                             startDate = "21-6-2026",
-                                            startText = "21 de Junio de 2026",
+                                            startText = AppText.get(UiTextR.string.ui_june_21_2026_f44ab),
                                             endDate = "22-9-2026"
                                         ),
                                         spring = SeasonDetailEntity(
@@ -294,7 +300,7 @@ fun HomeGeneralPreview() {
                                             startDay = "22",
                                             startMonth = "9",
                                             startDate = "22-9-2026",
-                                            startText = "22 de Setiembre de 2026",
+                                            startText = AppText.get(UiTextR.string.ui_september_22_2026_a0659),
                                             endDate = "21-12-2026"
                                         ),
                                         summer = SeasonDetailEntity(
@@ -302,7 +308,7 @@ fun HomeGeneralPreview() {
                                             startDay = "21",
                                             startMonth = "12",
                                             startDate = "21-12-2026",
-                                            startText = "21 de Diciembre de 2026",
+                                            startText = AppText.get(UiTextR.string.ui_december_21_2026_2d5c6),
                                             endDate = "20-3-2027"
                                         )
                                     )
@@ -311,15 +317,15 @@ fun HomeGeneralPreview() {
                         ),
                         holidayAlert = ResultState.Success(
                             response = HolidayAlertEntity(
-                                service = "Alerta de Feriados",
-                                source = "Calendario en DePeru.com",
+                                service = AppText.get(UiTextR.string.ui_holiday_alert_cf6f3),
+                                source = AppText.get(UiTextR.string.ui_calendar_at_deperu_com_377cd),
                                 link = "https://www.deperu.com/calendario/feriados.php",
                                 date = "03-05-2026",
-                                alert = "No es feriado",
+                                alert = AppText.get(UiTextR.string.ui_not_a_holiday_0af15),
                                 status = "0",
                                 title = "",
                                 scope = "",
-                                data = "Existe más información regional"
+                                data = AppText.get(UiTextR.string.ui_more_regional_information_is_available_15e31)
                             )
                         ),
                         sunatExchangeRate = ResultState.Success(
@@ -429,11 +435,11 @@ fun HomeErrorPreview() {
             body = {
                 HomeBody(
                     uiState = HomeUiState(
-                        dollarQuote = ResultState.Error("Error al cargar tipo de cambio"),
-                        uitValue = ResultState.Error("Error al cargar UIT"),
-                        season = ResultState.Error("Error al cargar estaciones"),
-                        holidayAlert = ResultState.Error("Error al cargar feriados"),
-                        sunatExchangeRate = ResultState.Error("Error al cargar SUNAT"),
+                        dollarQuote = ResultState.Error(AppText.get(UiTextR.string.ui_could_not_load_exchange_rates_43c91)),
+                        uitValue = ResultState.Error(AppText.get(UiTextR.string.ui_could_not_load_uit_86aab)),
+                        season = ResultState.Error(AppText.get(UiTextR.string.ui_could_not_load_seasons_0f68a)),
+                        holidayAlert = ResultState.Error(AppText.get(UiTextR.string.ui_could_not_load_holidays_bc3d3)),
+                        sunatExchangeRate = ResultState.Error(AppText.get(UiTextR.string.ui_could_not_load_sunat_6bdaa)),
                         section = ResultState.Error("Error"),
                         showEmergencySheet = false
                     ),
@@ -466,7 +472,7 @@ fun HomeEmergencyPreview() {
                     uiState = HomeUiState(
                         dollarQuote = ResultState.Success(
                             response = DollarQuoteEntity(
-                                service = "Tipo de cambio",
+                                service = AppText.get(UiTextR.string.ui_exchange_rate_3e973),
                                 site = "Demo",
                                 link = "",
                                 prices = listOf(PriceItemEntity(buy = 3.5, sell = 3.51)),
@@ -487,11 +493,11 @@ fun HomeEmergencyPreview() {
                         season = ResultState.Loading,
                         holidayAlert = ResultState.Success(
                             response = HolidayAlertEntity(
-                                service = "Alerta",
+                                service = AppText.get(UiTextR.string.bottom_nav_emergency),
                                 source = "Demo",
                                 link = "",
                                 date = "03-05-2026",
-                                alert = "No es feriado",
+                                alert = AppText.get(UiTextR.string.ui_not_a_holiday_0af15),
                                 status = "0",
                                 title = "",
                                 scope = "",

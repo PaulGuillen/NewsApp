@@ -26,6 +26,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 
 // 1) Modelo simple para la selección
 enum class Region { Lima, Provincias }
@@ -97,7 +99,7 @@ fun RegionChooserRow(
             modifier = Modifier.weight(1f)
         )
         RegionCard(
-            text = "Provincias",
+            text = AppText.get(UiTextR.string.ui_provinces_a97b5),
             selected = selected == Region.Provincias,
             enabled = provinciasEnabled,
             onClick = { if (provinciasEnabled) onSelect(Region.Provincias) },
@@ -118,6 +120,6 @@ fun RegionRowPreview() {
 fun RegionCardPreview() {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(16.dp)) {
         RegionCard(text = "Lima", selected = true, onClick = {})
-        RegionCard(text = "Provincias", selected = false, onClick = {})
+        RegionCard(text = AppText.get(UiTextR.string.ui_provinces_a97b5), selected = false, onClick = {})
     }
 }

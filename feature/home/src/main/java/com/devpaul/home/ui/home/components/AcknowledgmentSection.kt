@@ -38,7 +38,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import coil.compose.AsyncImage
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.White
 import com.devpaul.home.data.datasource.mock.GratitudeMock
 import com.devpaul.home.domain.entity.GratitudeDataEntity
@@ -119,7 +121,7 @@ fun AcknowledgmentSection(
                             ),
                             modifier = Modifier.padding(top = 8.dp)
                         ) {
-                            Text("Reintentar")
+                            Text(AppText.get(UiTextR.string.retry))
                         }
                     }
                 }
@@ -216,7 +218,7 @@ fun AcknowledgmentSectionLoadingPreview() {
 fun AcknowledgmentSectionErrorPreview() {
     AcknowledgmentSection(
         context = LocalContext.current,
-        gratitudeState = ResultState.Error("Error al cargar los agradecimientos"),
+        gratitudeState = ResultState.Error(AppText.get(UiTextR.string.ui_could_not_load_acknowledgments_2b0f5)),
         onRetry = {}
     )
 }

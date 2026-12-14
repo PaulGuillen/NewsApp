@@ -26,6 +26,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.devpaul.core_platform.R
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 
 @Composable
 fun TopBarPrincipal(
@@ -67,7 +69,7 @@ fun TopBarPrincipal(
                         ) {
                             Icon(
                                 painter = painterResource(id = R.drawable.outline_hr_resting_24),
-                                contentDescription = "Favoritos",
+                                contentDescription = AppText.get(UiTextR.string.ui_favorites_33b33),
                                 tint = MaterialTheme.colorScheme.tertiary,
                             )
                         }
@@ -89,7 +91,7 @@ fun TopBarPrincipal(
                         ) {
                             Icon(
                                 painter = painterResource(id = R.drawable.outline_arrow_circle_left_24),
-                                contentDescription = "Atrás",
+                                contentDescription = AppText.get(UiTextR.string.ui_back_0e715),
                                 tint = MaterialTheme.colorScheme.tertiary,
                             )
                         }
@@ -110,7 +112,7 @@ fun TopBarPrincipal(
                         {
                             Icon(
                                 painter = painterResource(id = R.drawable.outline_hr_resting_24),
-                                contentDescription = "Favoritos",
+                                contentDescription = AppText.get(UiTextR.string.ui_favorites_33b33),
                                 tint = MaterialTheme.colorScheme.tertiary,
                             )
                         }
@@ -138,7 +140,7 @@ fun TopBarPrincipal(
                         ) {
                             Icon(
                                 painter = painterResource(id = R.drawable.outline_hr_resting_24),
-                                contentDescription = "Icono final",
+                                contentDescription = AppText.get(UiTextR.string.ui_end_icon_0faed),
                                 tint = MaterialTheme.colorScheme.tertiary,
                             )
                         }

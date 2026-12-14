@@ -1,5 +1,7 @@
 package com.devpaul.auth.ui.register.components
 
+import androidx.compose.material3.MaterialTheme
+
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -49,8 +51,10 @@ import com.devpaul.auth.domain.entity.Register
 import com.devpaul.auth.ui.register.RegisterFormCallbacks
 import com.devpaul.auth.ui.register.RegisterFormState
 import com.devpaul.core_data.Screen
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.extension.validateRegistration
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.BrandAccent
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 import com.devpaul.core_platform.theme.ProfileDarkBackground
@@ -144,9 +148,9 @@ fun RegisterForm(
         ErrorNotification(
             visible = true,
             titleHeader = "Oops!",
-            title = "Error de registro",
+            title = AppText.get(UiTextR.string.ui_sign_up_error_b0c24),
             message = registerState.message,
-            primaryButtonText = "Reintentar",
+            primaryButtonText = AppText.get(UiTextR.string.retry),
             onPrimaryClick = {
                 showErrorDialog = false
                 onError()
@@ -184,13 +188,13 @@ fun RegisterBody(
             TextButton(onClick = onBack, contentPadding = PaddingValues(0.dp)) {
                 Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(20.dp), tint = muted)
                 Spacer(Modifier.size(6.dp))
-                Text(text = "Volver", color = muted, fontSize = 15.sp)
+                Text(text = AppText.get(UiTextR.string.ui_back_84a71), color = muted, fontSize = 15.sp)
             }
             Spacer(Modifier.height(20.dp))
-            Text(text = "Crear Cuenta", fontSize = 30.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.6).sp, color = title)
+            Text(text = AppText.get(UiTextR.string.ui_create_account_97733), fontSize = 30.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.6).sp, color = title)
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "Reg\u00edstrate para acceder a las \u00faltimas noticias financieras y herramientas de inversi\u00f3n.",
+                text = AppText.get(UiTextR.string.ui_sign_up_to_access_the_latest_financial_a4099),
                 fontSize = 15.sp,
                 lineHeight = 23.sp,
                 color = muted,
@@ -206,7 +210,7 @@ fun RegisterBody(
             ) {
                 Column(modifier = Modifier.padding(24.dp)) {
                     Text(
-                        text = "Si te registras podr\u00e1s mantenerte al tanto de los cambios realizados.",
+                        text = AppText.get(UiTextR.string.ui_sign_up_to_stay_informed_about_changes_35184),
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
                         color = muted,
@@ -227,7 +231,7 @@ fun RegisterBody(
                 ),
                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 5.dp),
             ) {
-                Text(text = "Registrarse", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = AppText.get(UiTextR.string.register_button), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -238,7 +242,7 @@ fun RegisterFooter(navHostController: NavHostController) {
     val dark = isSystemInDarkTheme()
     Box(
         modifier = Modifier.fillMaxWidth()
-            .background(if (dark) Color.Black else Color(0xFFFDF6F4)),
+            .background(if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4)),
         contentAlignment = Alignment.Center,
     ) {
         Box(modifier = Modifier.align(Alignment.BottomEnd).size(144.dp).offset(x = 40.dp, y = (-40).dp)
@@ -248,14 +252,14 @@ fun RegisterFooter(navHostController: NavHostController) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
-            Text(text = "\u00bfYa tienes cuenta?", fontSize = 14.sp, color = if (dark) Color(0xFFB9C6D8) else Color(0xFF5F6368))
+            Text(text = AppText.get(UiTextR.string.register_screen_already_have_account), fontSize = 14.sp, color = if (dark) Color(0xFFB9C6D8) else Color(0xFF5F6368))
             TextButton(onClick = {
                 navHostController.navigate(Screen.Login.route) {
                     popUpTo(Screen.Login.route) { inclusive = true }
                     launchSingleTop = true
                 }
             }) {
-                Text(text = "Iniciar sesi\u00f3n", color = if (dark) BrandAccent else Color(0xFFD8432E), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                Text(text = AppText.get(UiTextR.string.login_button), color = if (dark) BrandAccent else Color(0xFFD8432E), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
             }
         }
     }

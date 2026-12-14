@@ -16,8 +16,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Email
-import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Icon
@@ -45,6 +45,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.devpaul.auth.ui.register.RegisterFormCallbacks
 import com.devpaul.auth.ui.register.RegisterFormState
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.BrandAccent
 import com.devpaul.core_platform.theme.ProfileDarkText
 
@@ -59,14 +61,14 @@ fun RegisterFormFields(
         RegisterField(
             value = state.name,
             onValueChange = callbacks.onNameChange,
-            placeholder = "Nombre",
+            placeholder = AppText.get(UiTextR.string.register_screen_name),
             icon = Icons.Outlined.Person,
             enabled = enabled,
         )
         RegisterField(
             value = state.email,
             onValueChange = callbacks.onEmailChange,
-            placeholder = "Correo",
+            placeholder = AppText.get(UiTextR.string.register_screen_email),
             icon = Icons.Outlined.Email,
             keyboardType = KeyboardType.Email,
             enabled = enabled,
@@ -74,7 +76,7 @@ fun RegisterFormFields(
         RegisterField(
             value = state.password,
             onValueChange = callbacks.onPasswordChange,
-            placeholder = "Contrase\u00f1a",
+            placeholder = AppText.get(UiTextR.string.register_screen_password),
             icon = Icons.Outlined.Lock,
             keyboardType = KeyboardType.Password,
             passwordVisible = state.passwordVisible,
@@ -130,7 +132,7 @@ private fun RegisterField(
                 if (isPassword) IconButton(onClick = onVisibilityClick, enabled = enabled, modifier = Modifier.size(48.dp)) {
                     Icon(
                         imageVector = if (passwordVisible) Icons.Outlined.Visibility else Icons.Outlined.VisibilityOff,
-                        contentDescription = if (passwordVisible) "Ocultar contrase\u00f1a" else "Mostrar contrase\u00f1a",
+                        contentDescription = if (passwordVisible) AppText.get(UiTextR.string.ui_hide_password_a0e89) else AppText.get(UiTextR.string.ui_show_password_3d04b),
                         modifier = Modifier.size(20.dp),
                         tint = muted,
                     )

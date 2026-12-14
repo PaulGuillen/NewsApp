@@ -7,8 +7,10 @@ import com.devpaul.core_data.util.Constant.LOG_IN_KEY
 import com.devpaul.core_data.util.Constant.USER_UID_KEY
 import com.devpaul.core_domain.entity.Output
 import com.devpaul.core_domain.use_case.DataStoreUseCase
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.lifecycle.StatefulViewModel
+import com.devpaul.core_platform.localization.AppText
 import kotlinx.coroutines.delay
 import org.koin.android.annotation.KoinViewModel
 
@@ -82,8 +84,8 @@ class LoginViewModel(
             is Output.Failure -> updateUiStateOnMain {
                 it.copy(loginStatus = ResultState.Error(
                     if (result.error == AuthUC.Failure.Network)
-                        "No se pudo conectar. Revisa tu conexi\u00f3n e int\u00e9ntalo nuevamente."
-                    else "No se pudo completar el acceso con Google o preparar tu perfil. Int\u00e9ntalo nuevamente.",
+                        AppText.get(UiTextR.string.ui_could_not_connect_check_your_connection_and_d064a)
+                    else AppText.get(UiTextR.string.ui_could_not_sign_in_with_google_or_23752),
                 ))
             }
         }
@@ -92,19 +94,19 @@ class LoginViewModel(
     private fun mapAuthErrorToMessage(error: AuthUC.Failure): String =
         when (error) {
             AuthUC.Failure.InvalidCredentials ->
-                "El correo o la contraseña ingresados son incorrectos."
+                AppText.get(UiTextR.string.auth_error_invalid_credentials)
 
             AuthUC.Failure.EmailAlreadyInUse ->
-                "El correo electrónico ya se encuentra en uso."
+                AppText.get(UiTextR.string.auth_error_email_already_in_use)
 
             AuthUC.Failure.InvalidUser ->
-                "No existe una cuenta asociada a este correo electrónico."
+                AppText.get(UiTextR.string.ui_no_account_is_associated_with_this_email_b1819)
 
             AuthUC.Failure.Network ->
-                "Ocurrió un error de conexión. Verifica tu acceso a internet."
+                AppText.get(UiTextR.string.auth_error_network)
 
             is AuthUC.Failure.Unknown ->
-                "Ocurrió un error inesperado. Inténtalo nuevamente."
+                AppText.get(UiTextR.string.auth_error_unknown)
         }
 
     suspend fun onDialogDismissed() {
@@ -143,19 +145,19 @@ class LoginViewModel(
         val base = Constant.PASSWORD_RECOVERY_FAILURE
         return when (error) {
             AuthUC.Failure.InvalidCredentials ->
-                base + "Correo electrónico inválido."
+                base + AppText.get(UiTextR.string.ui_invalid_email_address_5a473)
 
             AuthUC.Failure.InvalidUser ->
-                base + "No existe una cuenta asociada a este correo."
+                base + AppText.get(UiTextR.string.ui_no_account_is_associated_with_this_email_3bf00)
 
             AuthUC.Failure.Network ->
-                base + "Verifica tu conexión a internet."
+                base + AppText.get(UiTextR.string.ui_check_your_internet_connection_08e63)
 
             AuthUC.Failure.EmailAlreadyInUse ->
-                base + "No se pudo procesar la solicitud."
+                base + AppText.get(UiTextR.string.ui_could_not_process_the_request_7c19a)
 
             is AuthUC.Failure.Unknown ->
-                base + "Inténtalo nuevamente."
+                base + AppText.get(UiTextR.string.ui_please_try_again_8e93e)
         }
     }
 

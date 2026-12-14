@@ -34,6 +34,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.devpaul.core_data.Screen
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 
 @Composable
 fun HomeBottomBar(navController: NavHostController) {
@@ -77,7 +79,7 @@ fun HomeBottomBar(navController: NavHostController) {
                     }
                 },
                 icon = { Icon(Icons.Default.Home, null) },
-                label = { Text("Inicio") },
+                label = { Text(AppText.get(UiTextR.string.bottom_nav_home)) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = selectedColor,
                     selectedTextColor = selectedColor,
@@ -95,7 +97,7 @@ fun HomeBottomBar(navController: NavHostController) {
                     }
                 },
                 icon = { Icon(Icons.Default.Newspaper, null) },
-                label = { Text("Noticias") },
+                label = { Text(AppText.get(UiTextR.string.news_screen_title)) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = selectedColor,
                     selectedTextColor = selectedColor,
@@ -115,7 +117,7 @@ fun HomeBottomBar(navController: NavHostController) {
                     }
                 },
                 icon = { Icon(Icons.Default.DateRange, null) },
-                label = { Text("Mi Lista") },
+                label = { Text(AppText.get(UiTextR.string.ui_my_list_e0a1d)) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = selectedColor,
                     selectedTextColor = selectedColor,
@@ -133,7 +135,7 @@ fun HomeBottomBar(navController: NavHostController) {
                     }
                 },
                 icon = { Icon(Icons.Default.Person, null) },
-                label = { Text("Perfil") },
+                label = { Text(AppText.get(UiTextR.string.bottom_nav_profile)) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = selectedColor,
                     selectedTextColor = selectedColor,

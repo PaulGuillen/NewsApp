@@ -30,6 +30,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.BrandAccent
 import com.devpaul.core_platform.theme.EmergencyRed
 import com.devpaul.core_platform.theme.InfoXPeruTheme
@@ -99,15 +101,15 @@ fun EmergencyCard(onClick: () -> Unit) {
                 Column(modifier = Modifier.weight(1f)) {
 
                     Text(
-                        text = if (isDark) "Central de Emergencias"
-                        else "Números de Emergencia",
+                        text = if (isDark) AppText.get(UiTextR.string.ui_emergency_center_775b9)
+                        else AppText.get(UiTextR.string.ui_emergency_numbers_85d42),
                         style = MaterialTheme.typography.titleMedium,
                         color = if (isDark) BrandAccent else EmergencyRed
                     )
 
                     Text(
                         text = if (isDark)
-                            "Policía, SAMU y Bomberos"
+                            AppText.get(UiTextR.string.ui_police_samu_and_firefighters_9efa3)
                         else
                             "PNP, SAMU y Bomberos",
                         style = MaterialTheme.typography.bodySmall,
@@ -126,7 +128,7 @@ fun EmergencyCard(onClick: () -> Unit) {
                     )
                 ) {
                     Text(
-                        "LLAMAR",
+                        AppText.get(UiTextR.string.ui_call_a06e2),
                         color = if (isDark) Color.Black else Color.White
                     )
                 }

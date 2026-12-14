@@ -1,5 +1,7 @@
 package com.devpaul.profile.domain.entity
 
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
@@ -19,5 +21,5 @@ object DailyCommentPolicy {
 }
 
 class DailyCommentLimitException : IllegalStateException(
-    "Ya enviaste tu participación de hoy. Podrás volver a escribir mañana, según la hora de Perú."
+    AppText.get(UiTextR.string.ui_you_already_participated_today_you_can_write_75607)
 )

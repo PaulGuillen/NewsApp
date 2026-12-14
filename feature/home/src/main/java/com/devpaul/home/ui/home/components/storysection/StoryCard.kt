@@ -19,6 +19,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 
 @Composable
 fun StoryCard(
@@ -56,7 +58,7 @@ fun StoryCard(
                         .padding(horizontal = 12.dp, vertical = 4.dp)
                 ) {
                     Text(
-                        text = "ECONOMÍA",
+                        text = AppText.get(UiTextR.string.ui_economy_4fec8),
                         color = Color.White,
                         style = MaterialTheme.typography.labelSmall
                     )

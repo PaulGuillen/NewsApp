@@ -1,13 +1,13 @@
 package com.devpaul.shared.ui.components.organisms
 
+import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import android.content.res.Configuration
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -20,13 +20,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 
 @Composable
 fun DialogCard(
     message: String,
-    title: String = "Ocurrió un problema",
-    confirmText: String = "Entendido",
+    title: String = AppText.get(UiTextR.string.ui_something_went_wrong_d8936),
+    confirmText: String = AppText.get(UiTextR.string.ui_got_it_ee24e),
     onConfirm: (() -> Unit)? = null,
     onDismiss: () -> Unit,
 ) {
@@ -95,9 +97,9 @@ fun DialogCard(
 fun DialogCardPreview() {
     InfoXPeruTheme(darkTheme = isSystemInDarkTheme()) {
         DialogCard(
-            title = "Ocurrió un problema",
-            message = "Para continuar con la operación, solicita una nueva clave por SMS.",
-            confirmText = "Entendido",
+            title = AppText.get(UiTextR.string.ui_something_went_wrong_d8936),
+            message = AppText.get(UiTextR.string.ui_to_continue_request_a_new_code_by_35c14),
+            confirmText = AppText.get(UiTextR.string.ui_got_it_ee24e),
             onConfirm = {},
             onDismiss = {}
         )

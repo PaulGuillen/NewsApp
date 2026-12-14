@@ -1,8 +1,10 @@
 package com.devpaul.home.ui.acknowledgments
 
 import com.devpaul.core_domain.entity.Output
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.lifecycle.StatefulViewModel
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.home.domain.usecase.GratitudeUC
 import org.koin.android.annotation.KoinViewModel
 
@@ -38,7 +40,7 @@ class AcknowledgmentViewModel(
                 updateUiStateOnMain { uiState ->
                     uiState.copy(
                         gratitude = ResultState.Error(
-                            message = result.error.message ?: "Error al cargar los agradecimientos"
+                            message = result.error.message ?: AppText.get(UiTextR.string.ui_could_not_load_acknowledgments_2b0f5)
                         )
                     )
                 }

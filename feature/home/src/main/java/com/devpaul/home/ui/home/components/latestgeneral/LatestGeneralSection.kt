@@ -1,5 +1,6 @@
 package com.devpaul.home.ui.home.components.latestgeneral
 
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,7 +21,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.home.ui.home.HomeUiState
 
 @Composable
@@ -29,12 +32,12 @@ fun LatestGeneralSection(uiState: HomeUiState) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 imageVector = Icons.Filled.Update,
-                contentDescription = "Últimas",
+                contentDescription = AppText.get(UiTextR.string.ui_latest_78e6f),
                 tint = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                "Últimas Actualizaciones",
+                AppText.get(UiTextR.string.ui_latest_updates_35cf1),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.tertiaryContainer,
                 fontWeight = FontWeight.Bold,
@@ -48,10 +51,10 @@ fun LatestGeneralSection(uiState: HomeUiState) {
             is ResultState.Success -> {
                 val h = state.response
                 LatestGeneralItem(
-                    category = "FERIADOS",
+                    category = AppText.get(UiTextR.string.ui_holidays_c2be7),
                     title = h.title?.takeIf { it.isNotBlank() } ?: h.service
-                    ?: "Alerta de feriados",
-                    body = h.alert ?: "No hay alerta disponible",
+                    ?: AppText.get(UiTextR.string.ui_holiday_alert_3757f),
+                    body = h.alert ?: AppText.get(UiTextR.string.ui_no_alert_available_0d8c4),
                     footer = "Fuente: ${h.source ?: "-"} • ${h.date ?: "-"}")
             }
 
@@ -74,7 +77,7 @@ fun LatestGeneralSection(uiState: HomeUiState) {
                             .padding(16.dp)
                     ) {
                         Text(
-                            text = "Cargando...",
+                            text = AppText.get(UiTextR.string.ui_loading_c3ec5),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -83,7 +86,7 @@ fun LatestGeneralSection(uiState: HomeUiState) {
             }
 
             is ResultState.Error -> LatestGeneralItem(
-                category = "FERIADOS",
+                category = AppText.get(UiTextR.string.ui_holidays_c2be7),
                 title = "Error",
                 body = state.message,
                 footer = ""
@@ -105,7 +108,7 @@ fun LatestGeneralSection(uiState: HomeUiState) {
                 val s = state.response
                 LatestGeneralItem(
                     category = "SUNAT",
-                    title = "Tipo de cambio ${s.currency ?: "USD"}",
+                    title = AppText.get(UiTextR.string.ui_exchange_rate_1_s_9e889, s.currency ?: "USD"),
                     body = "Compra: ${s.buy ?: "-"} • Venta: ${s.sell ?: "-"}",
                     footer = s.date ?: "-"
                 )
@@ -130,7 +133,7 @@ fun LatestGeneralSection(uiState: HomeUiState) {
                             .padding(16.dp)
                     ) {
                         Text(
-                            text = "Cargando...",
+                            text = AppText.get(UiTextR.string.ui_loading_c3ec5),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )

@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">"InfoPerú"</string>
+    <string name="logout_confirmation_title">"Do you want to sign out?"</string>
+    <string name="logout_confirmation_message">"You will return to the sign-in screen."</string>
+    <string name="logout_confirmation_confirm">"Sign out"</string>
+    <string name="logout_confirmation_cancel">"Cancel"</string>
+    <string name="logout_in_progress">"Signing out…"</string>
+    <string name="logout_error">"We could not sign you out. Please try again."</string>
+</resources>

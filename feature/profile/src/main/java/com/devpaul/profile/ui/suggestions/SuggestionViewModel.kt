@@ -4,19 +4,21 @@ import com.devpaul.core_data.serialization.Wrapper
 import com.devpaul.core_data.serialization.fromJsonGeneric
 import com.devpaul.core_domain.entity.Output
 import com.devpaul.core_domain.use_case.DataStoreUseCase
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.lifecycle.StatefulViewModel
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.profile.data.datasource.dto.req.CommentRequest
-import com.devpaul.profile.domain.entity.ProfileUserEntity
 import com.devpaul.profile.domain.entity.DailyCommentLimitException
 import com.devpaul.profile.domain.entity.DailyCommentPolicy
+import com.devpaul.profile.domain.entity.ProfileUserEntity
 import com.devpaul.profile.domain.usecase.CreateCommentUC
 import com.devpaul.profile.domain.usecase.GetCommentUC
 import com.devpaul.profile.domain.usecase.GetPostUC
 import com.devpaul.profile.domain.usecase.IncrementLikeUC
 import com.google.gson.Gson
-import org.koin.android.annotation.KoinViewModel
 import kotlinx.coroutines.sync.Mutex
+import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
 class SuggestionViewModel(
@@ -98,7 +100,7 @@ class SuggestionViewModel(
         try {
             if (comment.isBlank() || comment.trim().length > DailyCommentPolicy.MAX_LENGTH) {
                 updateUiStateOnMain {
-                    it.copy(createComment = ResultState.Error("Escribe entre 1 y ${DailyCommentPolicy.MAX_LENGTH} caracteres."))
+                    it.copy(createComment = ResultState.Error(AppText.get(UiTextR.string.ui_enter_between_1_and_1_s_characters_fa0ed, DailyCommentPolicy.MAX_LENGTH)))
                 }
                 return
             }
@@ -150,7 +152,7 @@ class SuggestionViewModel(
                 } else it
             }
             is Output.Failure -> updateUiStateOnMain {
-                it.copy(dailyLimit = ResultState.Error("No pudimos verificar tu participación diaria. Reintenta con conexión."))
+                it.copy(dailyLimit = ResultState.Error(AppText.get(UiTextR.string.ui_we_could_not_verify_your_daily_participation_62f85)))
             }
         }
     }
@@ -271,9 +273,9 @@ class SuggestionViewModel(
     }
 
     private companion object {
-        const val ERROR_CREATE_COMMENT = "No pudimos enviar tu comentario. Revisa tu sesión, conexión y la fecha y hora del dispositivo."
-        const val ERROR_INCREMENT_LIKE = "No pudimos actualizar tu reacción."
-        const val ERROR_GET_POSTS = "No pudimos cargar las publicaciones."
-        const val ERROR_GET_COMMENTS = "No pudimos cargar los comentarios."
+        val ERROR_CREATE_COMMENT get() = AppText.get(UiTextR.string.ui_we_could_not_send_your_comment_check_da278)
+        val ERROR_INCREMENT_LIKE get() = AppText.get(UiTextR.string.ui_we_could_not_update_your_reaction_90a65)
+        val ERROR_GET_POSTS get() = AppText.get(UiTextR.string.ui_we_could_not_load_posts_539d5)
+        val ERROR_GET_COMMENTS get() = AppText.get(UiTextR.string.ui_we_could_not_load_comments_8409f)
     }
 }

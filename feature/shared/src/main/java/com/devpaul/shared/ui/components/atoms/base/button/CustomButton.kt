@@ -1,7 +1,7 @@
 package com.devpaul.shared.ui.components.atoms.base.button
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,6 +22,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.BrickRed
 
 @Composable
@@ -90,7 +92,7 @@ fun CustomButton(
 @Composable
 fun CustomButtonPreview() {
     CustomButton(
-        text = "Iniciar sesión",
+        text = AppText.get(UiTextR.string.login_button),
         onClick = {}
     )
 }

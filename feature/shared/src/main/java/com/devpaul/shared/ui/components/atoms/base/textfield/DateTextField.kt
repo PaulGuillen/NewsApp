@@ -38,13 +38,15 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.vanpra.composematerialdialogs.MaterialDialog
 import com.vanpra.composematerialdialogs.datetime.date.DatePickerDefaults
 import com.vanpra.composematerialdialogs.datetime.date.datepicker
 import com.vanpra.composematerialdialogs.rememberMaterialDialogState
-import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.delay
 
 @Composable
 fun DateTextField(
@@ -95,12 +97,12 @@ fun DateTextField(
             backgroundColor = dialogBackground,
             buttons = {
                 positiveButton(text = "OK", textStyle = TextStyle(color = buttonColor))
-                negativeButton(text = "Cancelar", textStyle = TextStyle(color = buttonColor))
+                negativeButton(text = AppText.get(UiTextR.string.ui_cancel_c111e), textStyle = TextStyle(color = buttonColor))
             }
         ) {
             datepicker(
                 initialDate = date.value,
-                title = "Selecciona una fecha",
+                title = AppText.get(UiTextR.string.ui_select_a_date_cd996),
                 colors = DatePickerDefaults.colors(
                     headerBackgroundColor = accent,
                     dateActiveBackgroundColor = accent,

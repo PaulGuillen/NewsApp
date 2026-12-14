@@ -1,5 +1,6 @@
 package com.devpaul.home.ui.home.components.emergency
 
+
 import android.content.res.Configuration
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -76,7 +79,7 @@ private fun EmergencyBottomSheetContent(
             Spacer(modifier = Modifier.width(8.dp))
 
             Text(
-                text = "Llamada de Emergencia",
+                text = AppText.get(UiTextR.string.ui_emergency_call_23f97),
                 style = MaterialTheme.typography.titleMedium,
                 color = if (isDark) Color.White else Color.Black
             )
@@ -85,16 +88,16 @@ private fun EmergencyBottomSheetContent(
         Spacer(modifier = Modifier.height(20.dp))
 
         EmergencyCallItem(
-            title = "Policía Nacional",
-            subtitle = "Central de Emergencias 105",
+            title = AppText.get(UiTextR.string.ui_national_police_0f9a0),
+            subtitle = AppText.get(UiTextR.string.ui_emergency_center_105_3d17d),
             iconColor = Color(0xFF2563EB),
             isDark = isDark,
             onClick = { onCall("105") }
         )
 
         EmergencyCallItem(
-            title = "Cuerpo de Bomberos",
-            subtitle = "Emergencias 116",
+            title = AppText.get(UiTextR.string.ui_fire_department_71620),
+            subtitle = AppText.get(UiTextR.string.ui_emergencies_116_09aab),
             iconColor = Color(0xFFDC2626),
             isDark = isDark,
             onClick = { onCall("116") }
@@ -102,7 +105,7 @@ private fun EmergencyBottomSheetContent(
 
         EmergencyCallItem(
             title = "SAMU",
-            subtitle = "Atención Médica 106",
+            subtitle = AppText.get(UiTextR.string.ui_medical_assistance_106_6f182),
             iconColor = Color(0xFF10B981),
             isDark = isDark,
             onClick = { onCall("106") }
@@ -115,7 +118,7 @@ private fun EmergencyBottomSheetContent(
             modifier = Modifier.align(Alignment.CenterHorizontally)
         ) {
             Text(
-                "CANCELAR",
+                AppText.get(UiTextR.string.ui_cancel_1e786),
                 letterSpacing = 2.sp,
                 color = if (isDark) Color.Gray else Color.DarkGray
             )

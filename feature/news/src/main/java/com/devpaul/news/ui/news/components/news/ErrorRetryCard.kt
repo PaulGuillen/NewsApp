@@ -22,13 +22,15 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.White
 
 @Composable
 fun ErrorRetryCard(
     modifier: Modifier = Modifier,
     message: String? = null,
-    buttonText: String? = "Reintentar",
+    buttonText: String? = AppText.get(UiTextR.string.retry),
     onRetry: () -> Unit
 ) {
 

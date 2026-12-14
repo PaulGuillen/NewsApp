@@ -38,7 +38,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.devpaul.core_data.util.Constant
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.profile.domain.entity.CreatedAtEntity
 import com.devpaul.profile.domain.entity.GetCommentDataEntity
 import com.devpaul.profile.domain.entity.GetCommentEntity
@@ -82,7 +84,7 @@ fun CommentScreen(
                 if (comments.isEmpty()) {
                     item {
                         Text(
-                            "Todavía no hay comentarios. Comparte una idea para mejorar InfoPerú.",
+                            AppText.get(UiTextR.string.ui_no_comments_yet_share_an_idea_to_d8d28),
                             modifier = Modifier.padding(16.dp),
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -96,7 +98,7 @@ fun CommentScreen(
                     item {
                         val colors = rememberProfileUiColors()
                         Text(
-                            "Cargando más...",
+                            AppText.get(UiTextR.string.ui_loading_more_f609c),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(16.dp),
@@ -110,7 +112,7 @@ fun CommentScreen(
 
         is ResultState.Error -> {
             Text(
-                "Error al cargar comentarios",
+                AppText.get(UiTextR.string.ui_could_not_load_comments_f6f18),
                 color = MaterialTheme.colorScheme.primary
             )
         }
@@ -202,7 +204,7 @@ fun CommentCard(commentData: GetCommentDataEntity) {
 
             if (isTextOverflow) {
                 Text(
-                    "Ver más",
+                    AppText.get(UiTextR.string.ui_show_more_dd6ef),
                     style = MaterialTheme.typography.labelSmall,
                     color = colors.accent,
                     modifier = Modifier
@@ -231,7 +233,7 @@ fun CommentCard(commentData: GetCommentDataEntity) {
                     },
                     confirmButton = {
                         Text(
-                            "Cerrar",
+                            AppText.get(UiTextR.string.ui_close_4b081),
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier
                                 .padding(8.dp)

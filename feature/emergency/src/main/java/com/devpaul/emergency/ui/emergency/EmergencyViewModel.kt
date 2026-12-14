@@ -1,8 +1,10 @@
 package com.devpaul.emergency.ui.emergency
 
 import com.devpaul.core_domain.entity.Output
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.lifecycle.StatefulViewModel
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.emergency.domain.usecase.SectionUC
 import org.koin.android.annotation.KoinViewModel
 
@@ -44,7 +46,7 @@ class EmergencyViewModel(
                 updateUiStateOnMain { uiState ->
                     uiState.copy(
                         section = ResultState.Error(
-                            message = result.error.message ?: "Error al cargar la sección de emergencia"
+                            message = result.error.message ?: AppText.get(UiTextR.string.ui_could_not_load_the_emergency_section_0a4fd)
                         )
                     )
                 }

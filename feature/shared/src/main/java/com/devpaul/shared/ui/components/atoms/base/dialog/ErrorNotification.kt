@@ -25,6 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.ErrorButtonText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 
@@ -130,11 +132,11 @@ fun ErrorNotificationPreview() {
             contentAlignment = Alignment.Center
         ) {
             ErrorNotificationContent(
-                titleHeader = "Atencion",
-                title = "Actualizacion fallida",
-                message = "No pudimos guardar tus cambios en este momento. Intentalo nuevamente en unos segundos.",
-                primaryButtonText = "Reintentar",
-                secondaryButtonText = "Cancelar",
+                titleHeader = AppText.get(UiTextR.string.ui_attention_87556),
+                title = AppText.get(UiTextR.string.ui_update_failed_22901),
+                message = AppText.get(UiTextR.string.ui_we_could_not_save_your_changes_right_0d702),
+                primaryButtonText = AppText.get(UiTextR.string.retry),
+                secondaryButtonText = AppText.get(UiTextR.string.ui_cancel_c111e),
                 onPrimaryClick = {},
                 onSecondaryClick = {},
                 onDismiss = {}

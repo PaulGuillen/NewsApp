@@ -34,7 +34,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.profile.data.datasource.mock.PostMock
 import com.devpaul.profile.domain.entity.PostEntity
 import com.devpaul.profile.domain.entity.PostItemEntity
@@ -61,7 +63,7 @@ fun PostScreen(
 
         is ResultState.Error -> {
             Text(
-                text = "Error al cargar el post.",
+                text = AppText.get(UiTextR.string.ui_could_not_load_the_post_2d28b),
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(16.dp)
             )
@@ -118,7 +120,7 @@ private fun PostContent(
                         icon = {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Volver",
+                                contentDescription = AppText.get(UiTextR.string.ui_back_84a71),
                                 tint = colors.primaryText
                             )
                         }
@@ -137,7 +139,7 @@ private fun PostContent(
                         icon = {
                             Icon(
                                 imageVector = Icons.Default.FavoriteBorder,
-                                contentDescription = "Favorito",
+                                contentDescription = AppText.get(UiTextR.string.ui_favorite_04bc8),
                                 tint = if (isLiked) colors.accent else colors.primaryText
                             )
                         }
@@ -162,7 +164,7 @@ private fun PostContent(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    text = "$likeCount me gusta",
+                    text = AppText.get(UiTextR.string.ui_1_s_likes_05d7c, likeCount),
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.secondaryText,
                     modifier = Modifier
@@ -192,7 +194,7 @@ private fun PostContent(
 
                 if (shouldForceShowMore || isOverflowing) {
                     Text(
-                        text = if (isExpanded) "Ver menos" else "Ver más",
+                        text = if (isExpanded) AppText.get(UiTextR.string.ui_show_less_f83a3) else AppText.get(UiTextR.string.ui_show_more_dd6ef),
                         color = colors.accent,
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier

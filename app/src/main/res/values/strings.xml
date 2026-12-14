@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">InfoPerú</string>
+    <string name="logout_confirmation_title">¿Quieres cerrar sesión?</string>
+    <string name="logout_confirmation_message">Volverás a la pantalla de inicio de sesión.</string>
+    <string name="logout_confirmation_confirm">Cerrar sesión</string>
+    <string name="logout_confirmation_cancel">Cancelar</string>
+    <string name="logout_in_progress">Cerrando sesión…</string>
+    <string name="logout_error">No pudimos cerrar sesión. Intenta nuevamente.</string>
 </resources>

@@ -25,13 +25,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.InfoButtonText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 
 @Composable
 fun InfoNotification(
     visible: Boolean,
-    titleHeader: String = "Notificacion",
+    titleHeader: String = AppText.get(UiTextR.string.ui_notification_18233),
     title: String,
     message: String,
     primaryButtonText: String,
@@ -130,11 +132,11 @@ fun InfoNotificationPreview() {
             contentAlignment = Alignment.Center
         ) {
             InfoNotificationContent(
-                titleHeader = "Recordatorio",
-                title = "Perfil sin cambios",
-                message = "No se detectaron cambios en los campos del perfil. Revisa tu informacion antes de continuar.",
-                primaryButtonText = "Aceptar",
-                secondaryButtonText = "Editar",
+                titleHeader = AppText.get(UiTextR.string.ui_reminder_f4942),
+                title = AppText.get(UiTextR.string.ui_profile_unchanged_00757),
+                message = AppText.get(UiTextR.string.ui_no_profile_fields_were_changed_review_your_20fd8),
+                primaryButtonText = AppText.get(UiTextR.string.accept),
+                secondaryButtonText = AppText.get(UiTextR.string.ui_edit_2b5f2),
                 onPrimaryClick = {},
                 onSecondaryClick = {},
                 onDismiss = {}

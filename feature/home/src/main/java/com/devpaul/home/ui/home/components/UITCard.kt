@@ -37,7 +37,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import com.devpaul.core_platform.R
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 import com.devpaul.core_platform.theme.White
 import com.devpaul.home.data.datasource.mock.UITMock
@@ -82,12 +84,12 @@ fun UITCard(
                         Box(modifier = Modifier.size(24.dp)) {
                             Image(
                                 painter = painterResource(id = R.drawable.uit_icon),
-                                contentDescription = "Icono del UIT"
+                                contentDescription = AppText.get(UiTextR.string.ui_uit_icon_bd722)
                             )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = uitState.response.service ?: "Servicio no disponible",
+                            text = uitState.response.service ?: AppText.get(UiTextR.string.ui_service_unavailable_4acfe),
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 18.sp
@@ -120,7 +122,7 @@ fun UITCard(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = uitState.response.site ?: "Sitio no disponible",
+                        text = uitState.response.site ?: AppText.get(UiTextR.string.ui_website_unavailable_e79b2),
                         style = MaterialTheme.typography.bodySmall.copy(
                             fontSize = 16.sp,
                         ),
@@ -183,7 +185,7 @@ fun UITCard(
                                 contentColor = White
                             )
                         ) {
-                            Text(text = "Reintentar", fontSize = 14.sp)
+                            Text(text = AppText.get(UiTextR.string.retry), fontSize = 14.sp)
                         }
                     }
                 }
@@ -235,7 +237,7 @@ fun UITCardSuccessPreview() {
 fun UITCardErrorPreview() {
     UITCard(
         context = LocalContext.current,
-        uitState = ResultState.Error("Error al cargar la UIT"),
+        uitState = ResultState.Error(AppText.get(UiTextR.string.ui_could_not_load_uit_47d0d)),
         onRetry = {}
     )
 }

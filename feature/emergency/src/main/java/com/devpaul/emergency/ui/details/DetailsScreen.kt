@@ -34,7 +34,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.emergency.domain.entity.GeneralEntity
 import com.devpaul.emergency.domain.entity.GeneralEntityItem
 import com.devpaul.emergency.ui.details.components.CivilDefenseCard
@@ -61,7 +63,7 @@ fun DetailsScreen(
     val viewModel: DetailsViewModel = koinViewModel()
     val actions = rememberCallActions(
         onDenied = {
-            Toast.makeText(context, "Permiso de llamada denegado", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, AppText.get(UiTextR.string.ui_call_permission_denied_137c0), Toast.LENGTH_SHORT).show()
         }
     )
 
@@ -163,8 +165,8 @@ fun GeneralCase(
                     onValueChange = { query = it },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    label = { Text("Buscar por distrito o dirección") },
-                    placeholder = { Text("Ej: Central Policial, Bomberos y Defensa...") },
+                    label = { Text(AppText.get(UiTextR.string.ui_search_by_district_or_address_6ce5b)) },
+                    placeholder = { Text(AppText.get(UiTextR.string.ui_e_g_police_fire_department_and_civil_f5508)) },
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Text,
                         imeAction = ImeAction.Search
@@ -176,7 +178,7 @@ fun GeneralCase(
 
                 if (filtered.isEmpty()) {
                     Text(
-                        text = "No se encontraron resultados",
+                        text = AppText.get(UiTextR.string.ui_no_results_found_379d8),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 8.dp)
@@ -228,7 +230,7 @@ fun EmergencyError(
                 Button(
                     onClick = { onIntent(DetailsUiIntent.CallGeneralService) },
                     modifier = Modifier.height(36.dp)
-                ) { Text("Reintentar") }
+                ) { Text(AppText.get(UiTextR.string.retry)) }
             }
         }
     }
@@ -285,8 +287,8 @@ fun CivilDefenseCase(
                     onValueChange = { query = it },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    label = { Text("Buscar por distrito o dirección") },
-                    placeholder = { Text("Ej: Central Policial, Bomberos y Defensa...") },
+                    label = { Text(AppText.get(UiTextR.string.ui_search_by_district_or_address_6ce5b)) },
+                    placeholder = { Text(AppText.get(UiTextR.string.ui_e_g_police_fire_department_and_civil_f5508)) },
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Text,
                         imeAction = ImeAction.Search
@@ -298,7 +300,7 @@ fun CivilDefenseCase(
 
                 if (filtered.isEmpty()) {
                     Text(
-                        text = "No se encontraron resultados",
+                        text = AppText.get(UiTextR.string.ui_no_results_found_379d8),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 8.dp)
@@ -385,8 +387,8 @@ fun PoliceCase(
                     onValueChange = { query = it },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    label = { Text("Buscar por distrito o dirección") },
-                    placeholder = { Text("Ej: San Isidro, Canaval y Moreyra...") },
+                    label = { Text(AppText.get(UiTextR.string.ui_search_by_district_or_address_6ce5b)) },
+                    placeholder = { Text(AppText.get(UiTextR.string.ui_e_g_san_isidro_canaval_y_moreyra_f7d11)) },
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Text,
                         imeAction = ImeAction.Search
@@ -398,7 +400,7 @@ fun PoliceCase(
 
                 if (filtered.isEmpty()) {
                     Text(
-                        text = "No se encontraron resultados",
+                        text = AppText.get(UiTextR.string.ui_no_results_found_379d8),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 8.dp)
@@ -424,7 +426,7 @@ fun PoliceCase(
 fun EmergencyCardPreview() {
     CivilDefenseCard(
         item = GeneralEntityItem(
-            key = "Policía Nacional",
+            key = AppText.get(UiTextR.string.ui_national_police_0f9a0),
             value = listOf("123456789", "987654321 (Emergencias)", "555-1234 (Oficina)")
         ),
         onIntent = {}
@@ -435,7 +437,7 @@ fun EmergencyCardPreview() {
 @Composable
 fun EmergencyErrorPreview() {
     EmergencyError(
-        error = "Ha ocurrido un error inesperado",
+        error = AppText.get(UiTextR.string.ui_an_unexpected_error_occurred_7cd6c),
         onIntent = {}
     )
 }

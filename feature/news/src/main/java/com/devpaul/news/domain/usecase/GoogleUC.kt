@@ -5,14 +5,15 @@ import com.devpaul.core_domain.entity.Defaults
 import com.devpaul.core_domain.entity.transform
 import com.devpaul.core_domain.entity.transformHttpError
 import com.devpaul.core_domain.use_case.SimpleUC
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.news.domain.entity.GoogleEntity
 import com.devpaul.news.domain.entity.NewsItemJSON
 import com.devpaul.news.domain.repository.NewsRepository
-import org.koin.core.annotation.Factory
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import org.koin.core.annotation.Factory
 
 @Factory
 class GoogleUC(
@@ -58,10 +59,10 @@ class GoogleUC(
         }.getOrDefault(0L) ?: 0L
     }
 
-    private fun NewsItemJSON.withSpanishDate(): NewsItemJSON {
+    private fun NewsItemJSON.withLocalizedDate(): NewsItemJSON {
         val formatter = SimpleDateFormat(
-            "dd 'de' MMMM yyyy, HH:mm",
-            Locale("es", "PE")
+            if (AppText.locale.language == "en") "MMM d, yyyy, HH:mm" else "dd 'de' MMMM yyyy, HH:mm",
+            AppText.locale
         ).apply {
             timeZone = TimeZone.getTimeZone("America/Lima")
         }

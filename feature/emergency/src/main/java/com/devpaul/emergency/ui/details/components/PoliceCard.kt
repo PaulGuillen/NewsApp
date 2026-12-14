@@ -15,6 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.emergency.domain.entity.PoliceEntityItem
 import com.devpaul.emergency.ui.details.DetailsUiIntent
 
@@ -59,7 +61,7 @@ fun PoliceCard(
 
                 Column {
                     Text(
-                        text = "Teléfono",
+                        text = AppText.get(UiTextR.string.ui_phone_number_99af3),
                         style = MaterialTheme.typography.labelSmall
                     )
 
@@ -76,7 +78,7 @@ fun PoliceCard(
                     },
                     shape = RoundedCornerShape(50),
                 ) {
-                    Text("Llamar")
+                    Text(AppText.get(UiTextR.string.ui_call_2d17c))
                 }
             }
         }

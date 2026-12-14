@@ -11,12 +11,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.rememberSwipeToDismissBoxState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -31,6 +34,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.navigation.NavHostController
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.shared.data.datasource.NewsSavedStore
 import com.devpaul.shared.data.datasource.displayTime
 import com.devpaul.shared.ui.components.molecules.AppHeader
@@ -59,7 +64,11 @@ fun MyListScreen(navHostController: NavHostController) {
 
 @Composable
 fun MyListHeader() {
-    AppHeader(title = "Emergencias PE")
+    AppHeader(
+        title = AppText.get(UiTextR.string.ui_my_list_66999),
+        subtitle = AppText.get(UiTextR.string.ui_your_saved_items_2f00f),
+        icon = Icons.Default.Bookmark,
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -83,12 +92,12 @@ fun MyListContent() {
         Spacer(modifier = Modifier.height(16.dp))
 
         Row {
-            TabItem("Por leer", selectedTab == 0) {
+            TabItem(AppText.get(UiTextR.string.ui_unread_fccd5), selectedTab == 0) {
                 selectedTab = 0
                 selectedArticleId = null
             }
             Spacer(modifier = Modifier.height(0.dp))
-            TabItem("Leídas", selectedTab == 1) {
+            TabItem(AppText.get(UiTextR.string.ui_read_b6334), selectedTab == 1) {
                 selectedTab = 1
                 selectedArticleId = null
             }
@@ -101,7 +110,7 @@ fun MyListContent() {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (savedList.isEmpty()) {
                 NewsSavedCard(
-                    title = "No tienes artículos guardados",
+                    title = AppText.get(UiTextR.string.ui_you_have_no_saved_articles_66649),
                     category = "",
                     time = "",
                     isHighlighted = false
@@ -110,7 +119,7 @@ fun MyListContent() {
                 val filtered = savedList.filter { if (selectedTab == 0) !it.isRead else it.isRead }
                 if (filtered.isEmpty()) {
                     NewsSavedCard(
-                        title = if (selectedTab == 0) "No hay artículos por leer" else "No hay artículos leídos",
+                        title = if (selectedTab == 0) AppText.get(UiTextR.string.ui_no_unread_articles_04990) else AppText.get(UiTextR.string.ui_no_read_articles_f5bf5),
                         category = "",
                         time = "",
                         isHighlighted = false
