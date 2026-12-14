@@ -32,7 +32,6 @@
     <string name="error_password_empty">La contraseña no puede estar vacía</string>
     <string name="error_confirm_password_empty">La confirmación de contraseña no puede estar vacía</string>
     <string name="error_password_mismatch">Las contraseñas no coinciden</string>
-    <string name="section_gratitude_header">Agradecimientos</string>
     <string name="section_available_sections_header">Secciones disponibles</string>
     <string name="section_daily_info_header">Información diaria</string>
     <string name="icon_search">Icono de búsqueda</string>
@@ -135,7 +134,6 @@
     <string name="ui_continue_with_google_4943a">"Continuar con Google"</string>
     <string name="ui_could_not_connect_check_your_connection_and_d064a">"No se pudo conectar. Revisa tu conexión e inténtalo nuevamente."</string>
     <string name="ui_could_not_create_the_requested_account_8c333">"No se pudo crear la cuenta solicitada."</string>
-    <string name="ui_could_not_load_acknowledgments_2b0f5">"Error al cargar los agradecimientos"</string>
     <string name="ui_could_not_load_comments_f6f18">"Error al cargar los comentarios"</string>
     <string name="ui_could_not_load_delta_news_please_try_f44bc">"No se pudieron cargar las noticias de Delta. Intenta de nuevo."</string>
     <string name="ui_could_not_load_exchange_rates_43c91">"Error al cargar el tipo de cambio"</string>

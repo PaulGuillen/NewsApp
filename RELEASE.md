@@ -1,5 +1,17 @@
 # Production release
 
+Current production version: **1.0.13-prod**, version code **16**.
+
+This release removes the acknowledgments screen and its Firestore data flow,
+and preserves the Google OAuth web client ID during resource shrinking.
+Before building with updated Firebase credentials, replace the ignored local
+`app/google-services.json` with the file downloaded for `com.devpaul.infographic`.
+
+Validation for this release: the production bundle and debug/test APKs build
+successfully, the home unit tests pass, and all 17 selected instrumentation tests
+pass on the API 36 emulator. The bundle audit verifies its signature, R8 metadata,
+native 16 KB alignment, and retention of the Google OAuth web client resource.
+
 Build the signed, optimized Play Store bundle using the signing configuration in `local.properties`:
 
 ```powershell

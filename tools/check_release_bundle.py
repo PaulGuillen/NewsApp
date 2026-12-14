@@ -72,6 +72,12 @@ def main():
     report["optimization_disabled_by_keep_rules"] = False
     with ZipFile(args.bundle) as bundle:
         names = bundle.namelist()
+        report["google_oauth_web_client_resource_retained"] = (
+            b"default_web_client_id" in bundle.read("base/resources.pb")
+        )
+        assert report["google_oauth_web_client_resource_retained"], (
+            "Release resources are missing the Google sign-in web client ID",
+        )
         mapping_path = "BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map"
         assert mapping_path in names, "Bundle is missing its obfuscation mapping"
         mapping = bundle.read(mapping_path).decode("utf-8")

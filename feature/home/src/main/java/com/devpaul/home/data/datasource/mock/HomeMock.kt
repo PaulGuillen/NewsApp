@@ -1,8 +1,6 @@
 package com.devpaul.home.data.datasource.mock
 
 import com.devpaul.home.domain.entity.DollarQuoteEntity
-import com.devpaul.home.domain.entity.GratitudeDataEntity
-import com.devpaul.home.domain.entity.GratitudeEntity
 import com.devpaul.home.domain.entity.PriceItemEntity
 import com.devpaul.home.domain.entity.SectionDataEntity
 import com.devpaul.home.domain.entity.SectionEntity
@@ -30,27 +28,6 @@ data class UITMock(
         value = 123.45,
         year = 1,
         service = "Mock Service",
-    )
-)
-
-data class GratitudeMock(
-    val gratitudeMock: GratitudeEntity = GratitudeEntity(
-        status = 200,
-        message = "Success",
-        data = listOf(
-            GratitudeDataEntity(
-                id = "1",
-                imageUrl = "https:via.placeholder.com/150",
-                title = "Mock Title 1",
-                link = "https:example.com"
-            ),
-            GratitudeDataEntity(
-                id = "2",
-                imageUrl = "https:via.placeholder.com/150",
-                title = "Mock Title 2",
-                link = "https:example.com"
-            )
-        )
     )
 )
 

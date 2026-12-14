@@ -5,10 +5,8 @@ import com.devpaul.core_data.safeApiCall
 import com.devpaul.core_data.util.Constant
 import com.devpaul.core_domain.entity.transform
 import com.devpaul.home.data.datasource.mapper.toDomain
-import com.devpaul.home.data.datasource.mapper.toGratitudeEntity
 import com.devpaul.home.data.datasource.mapper.toSectionEntity
 import com.devpaul.home.domain.entity.DollarQuoteEntity
-import com.devpaul.home.domain.entity.GratitudeEntity
 import com.devpaul.home.domain.entity.HolidayAlertEntity
 import com.devpaul.home.domain.entity.SeasonEntity
 import com.devpaul.home.domain.entity.SectionEntity
@@ -63,12 +61,4 @@ class HomeServiceDS(
         return snapshot.documents.toSectionEntity()
     }
 
-    suspend fun gratitudeService(): GratitudeEntity {
-        val snapshot = firestore
-            .collection(Constant.COLLECTION_GRATITUDE)
-            .get()
-            .await()
-
-        return snapshot.documents.toGratitudeEntity()
-    }
 }

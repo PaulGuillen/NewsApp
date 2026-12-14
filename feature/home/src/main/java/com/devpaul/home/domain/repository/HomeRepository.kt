@@ -2,7 +2,6 @@ package com.devpaul.home.domain.repository
 
 import com.devpaul.core_data.DefaultOutput
 import com.devpaul.home.domain.entity.DollarQuoteEntity
-import com.devpaul.home.domain.entity.GratitudeEntity
 import com.devpaul.home.domain.entity.HolidayAlertEntity
 import com.devpaul.home.domain.entity.SeasonEntity
 import com.devpaul.home.domain.entity.SectionEntity
@@ -17,5 +16,4 @@ interface HomeRepository {
     suspend fun holidayAlertService(): DefaultOutput<HolidayAlertEntity>
     suspend fun sunatExchangeRateService(): DefaultOutput<SunatExchangeRateEntity>
     suspend fun sectionService(): SectionEntity
-    suspend fun gratitudeService(): GratitudeEntity
 }

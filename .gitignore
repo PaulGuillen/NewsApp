@@ -255,4 +255,5 @@ fabric.properties
 kotlin-compiler-*
 
 # Local documentation and reference projects
-/docs/
+/docs/*
+!/docs/screenshots/

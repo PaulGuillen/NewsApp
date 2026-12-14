@@ -17,7 +17,6 @@ object Constant {
     const val COLLECTION_GENERAL = "general"
     const val COLLECTION_DEFENSE_CIVIL = "civil_defense"
     const val COLLECTION_SECTION_ITEMS = "sectionItems"
-    const val COLLECTION_GRATITUDE = "gratitude"
 
     // Fields
     const val ID_FIELD = "id"

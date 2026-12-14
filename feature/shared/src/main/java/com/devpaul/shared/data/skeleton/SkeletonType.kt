@@ -5,7 +5,6 @@ enum class SkeletonType {
     SECTION_BANNER,
     DOLLAR_QUOTE,
     UIT_CARD,
-    ACKNOWLEDGEMENT,
     COUNTRY_CARD,
     GENERAL_NEWS,
     NEWS_DETAIL,

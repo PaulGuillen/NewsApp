@@ -4,7 +4,6 @@ import com.devpaul.core_data.DefaultOutput
 import com.devpaul.core_data.cache.ServiceCache
 import com.devpaul.home.data.datasource.remote.HomeServiceDS
 import com.devpaul.home.domain.entity.DollarQuoteEntity
-import com.devpaul.home.domain.entity.GratitudeEntity
 import com.devpaul.home.domain.entity.HolidayAlertEntity
 import com.devpaul.home.domain.entity.SeasonEntity
 import com.devpaul.home.domain.entity.SectionEntity
@@ -43,7 +42,4 @@ class HomeRepositoryImpl(
         return cache.daily("home:sections", SectionEntity::class.java) { serviceDS.sectionService() }
     }
 
-    override suspend fun gratitudeService(): GratitudeEntity {
-        return cache.daily("home:gratitude", GratitudeEntity::class.java) { serviceDS.gratitudeService() }
-    }
 }
