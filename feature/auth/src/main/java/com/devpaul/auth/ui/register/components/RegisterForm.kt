@@ -3,23 +3,27 @@ package com.devpaul.auth.ui.register.components
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -27,36 +31,38 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.devpaul.auth.domain.entity.Register
-import com.devpaul.auth.ui.components.rememberAuthUiColors
 import com.devpaul.auth.ui.register.RegisterFormCallbacks
 import com.devpaul.auth.ui.register.RegisterFormState
 import com.devpaul.core_data.Screen
-import com.devpaul.core_platform.R
 import com.devpaul.core_platform.extension.ResultState
 import com.devpaul.core_platform.extension.validateRegistration
+import com.devpaul.core_platform.theme.BrandAccent
 import com.devpaul.core_platform.theme.InfoXPeruTheme
+import com.devpaul.core_platform.theme.ProfileDarkBackground
+import com.devpaul.core_platform.theme.ProfileDarkText
 import com.devpaul.shared.ui.components.atoms.base.ScreenLoading
-import com.devpaul.shared.ui.components.atoms.base.button.CustomButton
 import com.devpaul.shared.ui.components.atoms.base.dialog.ErrorNotification
 import com.devpaul.shared.ui.components.organisms.BaseContentLayout
 
 @Composable
 fun RegisterForm(
     navHostController: NavHostController,
-    onRegister: (String, String, String, String) -> Unit,
+    onRegister: (String, String, String) -> Unit,
     showSnackBar: (String) -> Unit,
     registerState: ResultState<Register>?,
     onSuccess: () -> Unit,
@@ -64,13 +70,10 @@ fun RegisterForm(
 ) {
     val context = LocalContext.current
 
-    var name by remember { mutableStateOf("") }
-    var lastName by remember { mutableStateOf("") }
-    var email by remember { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var email by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var confirmPassword by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
-    var confirmPasswordVisible by remember { mutableStateOf(false) }
 
     var showErrorDialog by remember { mutableStateOf(false) }
     LaunchedEffect(registerState) {
@@ -86,48 +89,44 @@ fun RegisterForm(
     }
 
     fun validateAndRegister() {
+        if (registerState is ResultState.Loading) return
         val validationResult = validateRegistration(
             context = context,
             name = name,
-            lastName = lastName,
             email = email,
             password = password,
-            confirmPassword = confirmPassword
         )
         if (validationResult != null) {
             showSnackBar(validationResult)
         } else {
-            onRegister(name, lastName, email, password)
+            onRegister(name.trim(), email.trim(), password)
         }
     }
 
     val state = RegisterFormState(
         name = name,
-        lastName = lastName,
         email = email,
         password = password,
-        confirmPassword = confirmPassword,
         passwordVisible = passwordVisible,
-        confirmPasswordVisible = confirmPasswordVisible
     )
 
     val callbacks = RegisterFormCallbacks(
         onNameChange = { name = it },
-        onLastNameChange = { lastName = it },
         onEmailChange = { email = it },
         onPasswordChange = { password = it },
-        onConfirmPasswordChange = { confirmPassword = it },
         onPasswordVisibilityChange = { passwordVisible = !passwordVisible },
-        onConfirmPasswordVisibilityChange = { confirmPasswordVisible = !confirmPasswordVisible }
     )
 
     BaseContentLayout(
+        containerColor = if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4),
         isBodyScrollable = true,
         body = {
             RegisterBody(
                 state = state,
                 callbacks = callbacks,
-                validateAndRegister = ::validateAndRegister
+                validateAndRegister = ::validateAndRegister,
+                onBack = { navHostController.popBackStack() },
+                loading = registerState is ResultState.Loading,
             )
         },
         footer = {
@@ -165,170 +164,115 @@ fun RegisterBody(
     state: RegisterFormState,
     callbacks: RegisterFormCallbacks,
     validateAndRegister: () -> Unit,
+    onBack: () -> Unit = {},
+    loading: Boolean = false,
 ) {
-    val colors = rememberAuthUiColors()
-    val cardShape = RoundedCornerShape(28.dp)
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colors.background)
-            .imePadding()
-    ) {
+    val dark = isSystemInDarkTheme()
+    val accent = if (dark) BrandAccent else Color(0xFFD8432E)
+    val title = if (dark) ProfileDarkText else Color(0xFF1F1F1F)
+    val muted = if (dark) Color(0xFFB9C6D8) else Color(0xFF5F6368)
+    Box(modifier = Modifier.fillMaxWidth().clipToBounds(), contentAlignment = Alignment.TopCenter) {
         Box(
-            modifier = Modifier
-                .size(200.dp)
-                .offset(x = (-90).dp, y = (-20).dp)
-                .background(colors.accentSoft, CircleShape)
+            modifier = Modifier.size(256.dp).offset(x = (-150).dp, y = (-80).dp)
+                .background(Brush.radialGradient(listOf(accent.copy(alpha = 0.09f), Color.Transparent))),
         )
-
         Box(
-            modifier = Modifier
-                .size(140.dp)
-                .align(Alignment.BottomEnd)
-                .offset(x = 40.dp, y = 30.dp)
-                .background(colors.accentSoft.copy(alpha = 0.65f), CircleShape)
+            modifier = Modifier.size(224.dp).align(Alignment.BottomEnd).offset(x = 80.dp)
+                .background(Brush.radialGradient(listOf(accent.copy(alpha = 0.18f), Color.Transparent))),
         )
-
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 16.dp),
-            horizontalAlignment = Alignment.Start,
-        ) {
-            Spacer(modifier = Modifier.height(24.dp))
-
+        Column(modifier = Modifier.widthIn(max = 448.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 32.dp)) {
+            TextButton(onClick = onBack, contentPadding = PaddingValues(0.dp)) {
+                Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(20.dp), tint = muted)
+                Spacer(Modifier.size(6.dp))
+                Text(text = "Volver", color = muted, fontSize = 15.sp)
+            }
+            Spacer(Modifier.height(20.dp))
+            Text(text = "Crear Cuenta", fontSize = 30.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.6).sp, color = title)
+            Spacer(Modifier.height(10.dp))
             Text(
-                text = "Crear Cuenta",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.title
+                text = "Reg\u00edstrate para acceder a las \u00faltimas noticias financieras y herramientas de inversi\u00f3n.",
+                fontSize = 15.sp,
+                lineHeight = 23.sp,
+                color = muted,
             )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = "Regístrate para acceder a las últimas noticias financieras y herramientas de inversión.",
-                style = MaterialTheme.typography.bodyLarge,
-                color = colors.body
-            )
-
-            Spacer(modifier = Modifier.height(22.dp))
-
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .shadow(
-                        elevation = 16.dp,
-                        shape = cardShape,
-                        ambientColor = colors.buttonGlow,
-                        spotColor = colors.buttonGlow
-                    ),
-                colors = CardDefaults.cardColors(containerColor = colors.card),
-                shape = cardShape,
-                border = BorderStroke(1.dp, colors.cardBorder),
+            Spacer(Modifier.height(28.dp))
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                color = if (dark) ProfileDarkBackground else Color.White,
+                shape = RoundedCornerShape(24.dp),
+                tonalElevation = 0.dp,
+                shadowElevation = 2.dp,
+                border = BorderStroke(1.dp, if (dark) Color(0xFF3C4B5F) else Color(0xFFE2E4E8).copy(alpha = 0.6f)),
             ) {
-                Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 22.dp)) {
+                Column(modifier = Modifier.padding(24.dp)) {
                     Text(
-                        text = stringResource(id = R.string.register_screen_description),
-                        style = MaterialTheme.typography.bodyMedium,
-                        textAlign = TextAlign.Start,
-                        color = colors.body,
-                        modifier = Modifier.padding(bottom = 18.dp),
+                        text = "Si te registras podr\u00e1s mantenerte al tanto de los cambios realizados.",
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = muted,
+                        modifier = Modifier.padding(bottom = 20.dp),
                     )
-
-                    RegisterFormFields(state = state, callbacks = callbacks)
+                    RegisterFormFields(state = state, callbacks = callbacks, enabled = !loading, onSubmit = validateAndRegister)
                 }
             }
-
-            Spacer(modifier = Modifier.height(18.dp))
-
-            CustomButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(id = R.string.register_button),
-                onClick = { validateAndRegister() },
-                containerColor = colors.buttonContainer,
-                contentColor = colors.buttonContent,
-                glowColor = colors.buttonGlow,
-                shadowEnabled = true,
-                borderColor = colors.buttonBorder
-            )
-
-            Spacer(modifier = Modifier.height(14.dp))
-
+            Spacer(Modifier.height(24.dp))
+            Button(
+                onClick = validateAndRegister,
+                enabled = !loading,
+                modifier = Modifier.fillMaxWidth().height(56.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (dark) Color(0xFF083A44) else accent,
+                    contentColor = if (dark) BrandAccent else Color.White,
+                ),
+                elevation = ButtonDefaults.buttonElevation(defaultElevation = 5.dp),
+            ) {
+                Text(text = "Registrarse", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            }
         }
     }
 }
 
 @Composable
-fun RegisterFooter(
-    navHostController: NavHostController,
-) {
-    val colors = rememberAuthUiColors()
-
+fun RegisterFooter(navHostController: NavHostController) {
+    val dark = isSystemInDarkTheme()
     Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(colors.backgroundSolid)
-            .padding(bottom = 8.dp),
-        contentAlignment = Alignment.BottomCenter
+        modifier = Modifier.fillMaxWidth()
+            .background(if (dark) Color.Black else Color(0xFFFDF6F4)),
+        contentAlignment = Alignment.Center,
     ) {
+        Box(modifier = Modifier.align(Alignment.BottomEnd).size(144.dp).offset(x = 40.dp, y = (-40).dp)
+            .background((if (dark) BrandAccent else Color(0xFFD8432E)).copy(alpha = 0.15f), CircleShape))
         Row(
-            horizontalArrangement = Arrangement.Center,
+            modifier = Modifier.padding(top = 24.dp, bottom = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth()
+            horizontalArrangement = Arrangement.Center,
         ) {
-            Text(
-                text = stringResource(id = R.string.register_screen_already_have_account),
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.body
-            )
+            Text(text = "\u00bfYa tienes cuenta?", fontSize = 14.sp, color = if (dark) Color(0xFFB9C6D8) else Color(0xFF5F6368))
             TextButton(onClick = {
                 navHostController.navigate(Screen.Login.route) {
+                    popUpTo(Screen.Login.route) { inclusive = true }
                     launchSingleTop = true
                 }
             }) {
-                Text(
-                    text = stringResource(id = R.string.login_button),
-                    color = colors.link
-                )
+                Text(text = "Iniciar sesi\u00f3n", color = if (dark) BrandAccent else Color(0xFFD8432E), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
             }
         }
     }
 }
 
-@Preview(
-    name = "Register Form - Light",
-    showBackground = true,
-    uiMode = Configuration.UI_MODE_NIGHT_NO
-)
-@Preview(
-    name = "Register Form - Dark",
-    showBackground = true,
-    uiMode = Configuration.UI_MODE_NIGHT_YES
-)
+@Preview(name = "Crear Cuenta - Claro", showBackground = true)
+@Preview(name = "Crear Cuenta - Oscuro", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
-fun BaseContentLayoutPreview() {
-    InfoXPeruTheme(darkTheme = androidx.compose.foundation.isSystemInDarkTheme(), dynamicColor = false) {
-        BaseContentLayout(
-            body = {
-                RegisterBody(
-                    state = RegisterFormState(),
-                    callbacks = RegisterFormCallbacks(
-                        onNameChange = {},
-                        onLastNameChange = {},
-                        onEmailChange = {},
-                        onPasswordChange = {},
-                        onConfirmPasswordChange = {},
-                        onPasswordVisibilityChange = {},
-                        onConfirmPasswordVisibilityChange = {}
-                    ),
-                    validateAndRegister = {}
-                )
-            },
-            footer = {
-                RegisterFooter(navHostController = rememberNavController())
-            }
+private fun RegisterFormPreview() {
+    InfoXPeruTheme(darkTheme = isSystemInDarkTheme(), dynamicColor = false) {
+        RegisterForm(
+            navHostController = rememberNavController(),
+            onRegister = { _, _, _ -> },
+            showSnackBar = {},
+            registerState = ResultState.Idle,
+            onSuccess = {},
+            onError = {},
         )
     }
 }

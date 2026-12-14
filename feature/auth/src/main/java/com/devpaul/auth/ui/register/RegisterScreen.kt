@@ -1,6 +1,14 @@
 package com.devpaul.auth.ui.register
 
+import android.app.Activity
+import android.content.ContextWrapper
 import android.content.res.Configuration
+import android.os.Build
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.devpaul.auth.domain.entity.Register
 import com.devpaul.auth.ui.register.components.RegisterForm
 import com.devpaul.core_data.Screen
 import com.devpaul.core_platform.extension.ResultState
@@ -24,6 +31,7 @@ fun RegisterScreen(navHostController: NavHostController) {
     val viewModel: RegisterViewModel = koinViewModel()
 
     BaseScreenWithState(
+        containerColor = if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4),
         viewModel = viewModel,
         navController = navHostController,
         onDefaultError = { error, showSnackBar ->
@@ -50,11 +58,11 @@ fun RegisterContent(
 ) {
     RegisterForm(
         navHostController = navHostController,
-        onRegister = { name, lastName, email, password ->
+        onRegister = { name, email, password ->
             onIntent(
                 RegisterUiIntent.Register(
                     name = name,
-                    lastname = lastName,
+                    lastname = "",
                     email = email,
                     password = password,
                 )
@@ -88,15 +96,7 @@ fun RegisterContentPreview() {
             navHostController = rememberNavController(),
             onIntent = { },
             showSnackBar = { },
-            uiState = RegisterUiState(
-                register = ResultState.Success(
-                    Register(
-                        status = 200,
-                        message = "Registration successful",
-                        uid = "12345",
-                    )
-                )
-            ),
+            uiState = RegisterUiState(register = ResultState.Idle),
         )
     }
 }

@@ -16,14 +16,11 @@ fun isValidEmail(email: String): Boolean {
 fun validateRegistration(
     context: Context,
     name: String,
-    lastName: String,
     email: String,
     password: String,
-    confirmPassword: String
 ): String? {
 
     val cleanName = name.trim()
-    val cleanLastName = lastName.trim()
     val cleanEmail = email.trim()
 
     return when {
@@ -33,12 +30,6 @@ fun validateRegistration(
 
         cleanName.length < 2 ->
             context.getString(R.string.error_name_invalid)
-
-        cleanLastName.isEmpty() ->
-            context.getString(R.string.error_lastname_empty)
-
-        cleanLastName.length < 2 ->
-            context.getString(R.string.error_lastname_invalid)
 
         cleanEmail.isEmpty() ->
             context.getString(R.string.error_email_empty)
@@ -51,12 +42,6 @@ fun validateRegistration(
 
         password.length < 6 ->
             context.getString(R.string.error_password_length)
-
-        confirmPassword.isEmpty() ->
-            context.getString(R.string.error_confirm_password_empty)
-
-        password != confirmPassword ->
-            context.getString(R.string.error_password_mismatch)
 
         else -> null
     }

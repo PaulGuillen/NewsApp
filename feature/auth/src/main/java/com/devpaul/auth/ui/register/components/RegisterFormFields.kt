@@ -1,115 +1,141 @@
 package com.devpaul.auth.ui.register.components
 
-import android.content.res.Configuration
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.devpaul.auth.ui.register.RegisterFormCallbacks
 import com.devpaul.auth.ui.register.RegisterFormState
-import com.devpaul.core_platform.R
-import com.devpaul.core_platform.theme.InfoXPeruTheme
-import com.devpaul.shared.ui.components.atoms.base.textfield.CustomOutlinedTextField
-import com.devpaul.shared.ui.components.atoms.base.textfield.PasswordField
+import com.devpaul.core_platform.theme.BrandAccent
+import com.devpaul.core_platform.theme.ProfileDarkText
 
 @Composable
 fun RegisterFormFields(
     state: RegisterFormState,
     callbacks: RegisterFormCallbacks,
+    enabled: Boolean = true,
+    onSubmit: () -> Unit = {},
 ) {
-    CustomOutlinedTextField(
-        value = state.name,
-        onValueChange = callbacks.onNameChange,
-        labelRes = R.string.register_screen_name,
-        leadingIcon = Icons.Default.Person,
-    )
-
-    Spacer(modifier = Modifier.height(8.dp))
-
-    CustomOutlinedTextField(
-        value = state.lastName,
-        onValueChange = callbacks.onLastNameChange,
-        labelRes = R.string.register_screen_last_name,
-        leadingIcon = Icons.Default.Person,
-    )
-
-    Spacer(modifier = Modifier.height(8.dp))
-
-    CustomOutlinedTextField(
-        value = state.email,
-        onValueChange = callbacks.onEmailChange,
-        labelRes = R.string.register_screen_email,
-        leadingIcon = Icons.Default.Email,
-    )
-
-    Spacer(modifier = Modifier.height(8.dp))
-
-    PasswordField(
-        value = state.password,
-        onValueChange = callbacks.onPasswordChange,
-        label = stringResource(id = R.string.register_screen_password),
-        passwordVisible = state.passwordVisible,
-        onPasswordVisibilityChange = callbacks.onPasswordVisibilityChange,
-    )
-
-    Spacer(modifier = Modifier.height(8.dp))
-
-    PasswordField(
-        value = state.confirmPassword,
-        onValueChange = callbacks.onConfirmPasswordChange,
-        label = stringResource(id = R.string.register_screen_confirm_password),
-        passwordVisible = state.confirmPasswordVisible,
-        onPasswordVisibilityChange = callbacks.onConfirmPasswordVisibilityChange,
-    )
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        RegisterField(
+            value = state.name,
+            onValueChange = callbacks.onNameChange,
+            placeholder = "Nombre",
+            icon = Icons.Outlined.Person,
+            enabled = enabled,
+        )
+        RegisterField(
+            value = state.email,
+            onValueChange = callbacks.onEmailChange,
+            placeholder = "Correo",
+            icon = Icons.Outlined.Email,
+            keyboardType = KeyboardType.Email,
+            enabled = enabled,
+        )
+        RegisterField(
+            value = state.password,
+            onValueChange = callbacks.onPasswordChange,
+            placeholder = "Contrase\u00f1a",
+            icon = Icons.Outlined.Lock,
+            keyboardType = KeyboardType.Password,
+            passwordVisible = state.passwordVisible,
+            onVisibilityClick = callbacks.onPasswordVisibilityChange,
+            enabled = enabled,
+            onSubmit = onSubmit,
+        )
+    }
 }
 
-@Preview(
-    name = "Register Fields - Light",
-    showBackground = true,
-    uiMode = Configuration.UI_MODE_NIGHT_NO
-)
-@Preview(
-    name = "Register Fields - Dark",
-    showBackground = true,
-    uiMode = Configuration.UI_MODE_NIGHT_YES
-)
 @Composable
-fun PreviewRegisterFormFields() {
-    val state = RegisterFormState(
-        name = "Paul",
-        lastName = "Guillen",
-        email = "correo@ejemplo.com",
-        passwordVisible = false,
-        confirmPasswordVisible = false,
+private fun RegisterField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    icon: ImageVector,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    passwordVisible: Boolean = false,
+    onVisibilityClick: () -> Unit = {},
+    enabled: Boolean = true,
+    onSubmit: () -> Unit = {},
+) {
+    val dark = isSystemInDarkTheme()
+    val accent = if (dark) BrandAccent else Color(0xFFD8432E)
+    val muted = if (dark) Color(0xFFB9C6D8) else Color(0xFF5F6368)
+    val isPassword = keyboardType == KeyboardType.Password
+    var focused by remember { mutableStateOf(false) }
+    BasicTextField(
+        value = value,
+        onValueChange = onValueChange,
+        enabled = enabled,
+        modifier = Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused }
+            .semantics { contentDescription = placeholder },
+        singleLine = true,
+        textStyle = TextStyle(fontSize = 15.sp, color = if (dark) ProfileDarkText else Color(0xFF1F1F1F)),
+        cursorBrush = SolidColor(accent),
+        visualTransformation = if (isPassword && !passwordVisible) PasswordVisualTransformation() else VisualTransformation.None,
+        keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = if (isPassword) ImeAction.Done else ImeAction.Next),
+        keyboardActions = KeyboardActions(onDone = { onSubmit() }),
+        decorationBox = { innerField ->
+            Row(
+                modifier = Modifier.fillMaxWidth()
+                    .background(if (dark) Color(0xFF111C26) else Color.White, RoundedCornerShape(16.dp))
+                    .border(1.dp, if (focused) accent else if (dark) Color(0xFF3C4B5F) else Color(0xFFE2E4E8), RoundedCornerShape(16.dp))
+                    .padding(start = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = muted)
+                Box(modifier = Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 16.dp)) {
+                    if (value.isEmpty()) Text(text = placeholder, fontSize = 15.sp, color = muted.copy(alpha = 0.8f))
+                    innerField()
+                }
+                if (isPassword) IconButton(onClick = onVisibilityClick, enabled = enabled, modifier = Modifier.size(48.dp)) {
+                    Icon(
+                        imageVector = if (passwordVisible) Icons.Outlined.Visibility else Icons.Outlined.VisibilityOff,
+                        contentDescription = if (passwordVisible) "Ocultar contrase\u00f1a" else "Mostrar contrase\u00f1a",
+                        modifier = Modifier.size(20.dp),
+                        tint = muted,
+                    )
+                }
+            }
+        },
     )
-
-    val callbacks = RegisterFormCallbacks(
-        onNameChange = {},
-        onLastNameChange = {},
-        onEmailChange = {},
-        onPasswordChange = {},
-        onConfirmPasswordChange = {},
-        onPasswordVisibilityChange = {},
-        onConfirmPasswordVisibilityChange = {},
-    )
-
-    InfoXPeruTheme(darkTheme = isSystemInDarkTheme(), dynamicColor = false) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-        ) {
-            RegisterFormFields(state = state, callbacks = callbacks)
-        }
-    }
 }
