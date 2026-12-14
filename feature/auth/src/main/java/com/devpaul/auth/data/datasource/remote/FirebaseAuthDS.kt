@@ -4,6 +4,8 @@ import com.devpaul.auth.data.datasource.mapper.toDomain
 import com.devpaul.auth.domain.entity.Auth
 import com.devpaul.auth.domain.entity.Register
 import com.devpaul.core_data.util.Constant
+import com.google.firebase.auth.GoogleAuthProvider
+import kotlinx.coroutines.withTimeout
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
@@ -14,6 +16,35 @@ class FirebaseAuthDS(
     private val auth: FirebaseAuth,
     private val firestore: FirebaseFirestore,
 ) {
+
+    suspend fun signInWithGoogle(idToken: String): Auth {
+        val user = auth.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null))
+            .await().user ?: error("Firebase user is null")
+        try {
+            withTimeout(15_000) {
+                val document = firestore.collection(Constant.USERS_COLLECTION).document(user.uid)
+                firestore.runTransaction { transaction ->
+                    if (!transaction.get(document).exists()) {
+                        transaction.set(document, mapOf(
+                            "uid" to user.uid,
+                            "name" to user.displayName.orEmpty(),
+                            "lastname" to "",
+                            "email" to user.email.orEmpty(),
+                            "phone" to "",
+                            "birthdate" to "",
+                            "image" to user.photoUrl?.toString().orEmpty(),
+                        ))
+                    }
+                }.await()
+            }
+        } catch (error: Exception) {
+            auth.signOut()
+            throw error
+        }
+        return user.toDomain()
+    }
+
+    fun hasActiveSession(): Boolean = auth.currentUser != null
 
     suspend fun login(
         email: String,

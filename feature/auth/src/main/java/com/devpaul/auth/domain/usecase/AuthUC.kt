@@ -8,12 +8,23 @@ import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
+import kotlinx.coroutines.CancellationException
 import org.koin.core.annotation.Factory
 
 @Factory
 class AuthUC(
     private val authRepository: AuthRepository,
 ) {
+
+    suspend fun signInWithGoogle(idToken: String): Output<Auth, Failure> = try {
+        Output.Success(authRepository.signInWithGoogle(idToken))
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: Exception) {
+        Output.Failure(mapAuthException(error))
+    }
+
+    fun hasActiveSession(): Boolean = authRepository.hasActiveSession()
 
     suspend fun login(
         email: String,
@@ -52,6 +63,8 @@ class AuthUC(
         return try {
             authRepository.recoverPassword(email)
             Output.Success(Unit)
+        } catch (ex: CancellationException) {
+            throw ex
         } catch (ex: Exception) {
             Output.Failure(mapAuthException(ex))
         }

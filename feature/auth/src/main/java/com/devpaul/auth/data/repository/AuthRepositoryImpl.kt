@@ -11,6 +11,10 @@ class AuthRepositoryImpl(
     private val firebaseAuthDS: FirebaseAuthDS
 ) : AuthRepository {
 
+    override suspend fun signInWithGoogle(idToken: String): Auth = firebaseAuthDS.signInWithGoogle(idToken)
+
+    override fun hasActiveSession(): Boolean = firebaseAuthDS.hasActiveSession()
+
     override suspend fun login(
         email: String,
         password: String,
