@@ -3,13 +3,15 @@ package com.devpaul.home.ui.home.components.storysection
 import com.devpaul.home.domain.entity.SeasonDetailEntity
 import com.devpaul.home.domain.entity.SeasonEntity
 import com.devpaul.home.domain.entity.SeasonYearEntity
+import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.LocalDate
 
 class SeasonSectionTest {
+
+    // Identify seasons by their fixture dates; Android translations are tested on-device.
 
     private val seasons = SeasonEntity(
         years = mapOf(
@@ -29,7 +31,7 @@ class SeasonSectionTest {
     fun `spring appears first followed by the seasonal cycle`() {
         val cards = seasons.toSeasonCards(LocalDate.of(2026, 10, 30))
 
-        assertEquals(listOf("Primavera", "Verano", "Otoño", "Invierno"), cards.map { it.name })
+        assertEquals(listOf("22-9-2026", "21-12-2026", "20-3-2026", "21-6-2026"), cards.map { it.startText })
         assertTrue(cards.first().isCurrent)
         assertEquals(1, cards.count { it.isCurrent })
     }
@@ -38,7 +40,7 @@ class SeasonSectionTest {
     fun `winter appears first on its starting date`() {
         val cards = seasons.toSeasonCards(LocalDate.of(2026, 6, 21))
 
-        assertEquals(listOf("Invierno", "Primavera", "Verano", "Otoño"), cards.map { it.name })
+        assertEquals(listOf("21-6-2026", "22-9-2026", "21-12-2026", "20-3-2026"), cards.map { it.startText })
         assertTrue(cards.first().isCurrent)
         assertEquals(1, cards.count { it.isCurrent })
     }
@@ -47,7 +49,7 @@ class SeasonSectionTest {
     fun `autumn replaces summer on the shared boundary date`() {
         val cards = seasons.toSeasonCards(LocalDate.of(2026, 3, 20))
 
-        assertEquals(listOf("Otoño", "Invierno", "Primavera", "Verano"), cards.map { it.name })
+        assertEquals(listOf("20-3-2026", "21-6-2026", "22-9-2026", "21-12-2026"), cards.map { it.startText })
         assertTrue(cards.first().isCurrent)
         assertEquals(1, cards.count { it.isCurrent })
     }
@@ -56,7 +58,7 @@ class SeasonSectionTest {
     fun `summer appears first in December`() {
         val cards = seasons.toSeasonCards(LocalDate.of(2026, 12, 21))
 
-        assertEquals(listOf("Verano", "Otoño", "Invierno", "Primavera"), cards.map { it.name })
+        assertEquals(listOf("21-12-2026", "20-3-2026", "21-6-2026", "22-9-2026"), cards.map { it.startText })
         assertTrue(cards.first().isCurrent)
     }
 
@@ -64,7 +66,7 @@ class SeasonSectionTest {
     fun `January uses the summer that started in the previous year`() {
         val cards = seasons.toSeasonCards(LocalDate.of(2026, 1, 15))
 
-        assertEquals(listOf("Verano", "Otoño", "Invierno", "Primavera"), cards.map { it.name })
+        assertEquals(listOf("21-12-2025", "20-3-2026", "21-6-2026", "22-9-2026"), cards.map { it.startText })
         assertEquals("21-12-2025", cards.first().startText)
         assertTrue(cards.first().isCurrent)
         assertEquals(4, cards.size)
