@@ -5,6 +5,7 @@ import com.google.gson.Gson
 
 sealed class Screen(val route: String) {
     data object Login : Screen(route = "login")
+    data object ForgotPassword : Screen(route = "forgot-password")
     data object Register : Screen(route = "register")
     data object Home : Screen(route = "home")
     data object Acknowledgment : Screen(route = "acknowledgment")
