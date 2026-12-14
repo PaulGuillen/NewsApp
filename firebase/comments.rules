@@ -9,6 +9,23 @@ service cloud.firestore {
       return int((request.time.toMillis() - 18000000) / 86400000);
     }
 
+    // Latest private app feedback, keyed by the authenticated user's UID.
+    match /user_feedback/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create, update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll(['userId', 'rating', 'comment', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['userId', 'rating', 'comment', 'updatedAt'])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() <= 1000
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
     match /comments/{commentId} {
       allow read: if signedIn();
       allow create: if signedIn()

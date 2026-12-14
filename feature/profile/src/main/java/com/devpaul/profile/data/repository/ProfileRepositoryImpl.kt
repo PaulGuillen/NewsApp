@@ -1,5 +1,6 @@
 package com.devpaul.profile.data.repository
 
+import com.devpaul.profile.domain.entity.UserFeedback
 import com.devpaul.profile.data.datasource.dto.req.CommentRequest
 import com.devpaul.profile.data.datasource.dto.req.UpdateRequest
 import com.devpaul.profile.data.datasource.remote.ProfileServiceDS
@@ -15,6 +16,8 @@ import org.koin.core.annotation.Factory
 class ProfileRepositoryImpl(
     private val profileServiceDS: ProfileServiceDS,
 ) : ProfileRepository {
+    override suspend fun submitFeedback(feedback: UserFeedback) = profileServiceDS.submitFeedback(feedback)
+
     override suspend fun updateAccount(name: String, email: String): Boolean = profileServiceDS.updateAccount(name, email)
 
     override suspend fun signOut() = profileServiceDS.signOut()

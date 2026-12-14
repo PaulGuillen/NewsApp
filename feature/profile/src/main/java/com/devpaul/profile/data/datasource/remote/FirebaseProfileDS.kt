@@ -22,6 +22,7 @@ import com.devpaul.profile.domain.entity.GenericEntity
 import com.devpaul.profile.domain.entity.GetCommentEntity
 import com.devpaul.profile.domain.entity.PostEntity
 import com.devpaul.profile.domain.entity.ProfileEntity
+import com.devpaul.profile.domain.entity.UserFeedback
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.UserProfileChangeRequest
@@ -44,6 +45,18 @@ class FirebaseProfileDS(
     private val auth: FirebaseAuth,
     private val context: Context,
 ) {
+
+    suspend fun submitFeedback(feedback: UserFeedback) {
+        val uid = checkNotNull(auth.currentUser?.uid) { AppText.get(UiTextR.string.ui_sign_in_to_send_your_feedback_fadde) }
+        withTimeout(15_000) {
+            firestore.collection("user_feedback").document(uid).set(mapOf(
+                "userId" to uid,
+                "rating" to feedback.rating,
+                "comment" to feedback.comment.trim(),
+                "updatedAt" to FieldValue.serverTimestamp(),
+            )).await()
+        }
+    }
 
     suspend fun updateAccount(name: String, email: String): Boolean {
         val user = checkNotNull(auth.currentUser)

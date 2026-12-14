@@ -1,5 +1,6 @@
 package com.devpaul.profile.domain.repository
 
+import com.devpaul.profile.domain.entity.UserFeedback
 import com.devpaul.profile.data.datasource.dto.req.CommentRequest
 import com.devpaul.profile.data.datasource.dto.req.UpdateRequest
 import com.devpaul.profile.domain.entity.CommentEntity
@@ -9,6 +10,7 @@ import com.devpaul.profile.domain.entity.PostEntity
 import com.devpaul.profile.domain.entity.ProfileEntity
 
 interface ProfileRepository {
+    suspend fun submitFeedback(feedback: UserFeedback)
     suspend fun updateAccount(name: String, email: String): Boolean
     suspend fun signOut()
     suspend fun hasCommentedToday(): Boolean

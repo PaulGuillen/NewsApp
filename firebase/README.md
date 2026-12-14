@@ -55,3 +55,22 @@ También se puede iniciar el JAR con `--host 127.0.0.1 --port 8088
 Se verifican envíos repetidos y simultáneos, cuotas independientes por cuenta,
 suplantación, sesión ausente, cambio del día del cliente, tamaño del mensaje,
 timestamp manipulado y borrado para reiniciar el límite.
+
+
+## Private profile feedback
+
+The profile dialog writes `user_feedback/{uid}` with `userId`, an integer `rating`
+from 1 to 5, an optional `comment` of up to 1000 characters, and the server
+`updatedAt` timestamp. A later submission replaces that account's previous rating.
+The UID comes from Firebase Authentication, not form input. This collection is
+separate from legacy daily public comments, which remain unchanged.
+
+Merge the `match /user_feedback/{userId}` block from `comments.rules` into the
+production rules before using the dialog against production. Preserve existing
+rules for users and other collections. No rules are deployed by this change.
+Only the owner may read or write their document; administrative review requires
+Firebase Console or a trusted backend. Check for broader wildcard grants in the
+production rules, since Firestore grants from matching rules are additive.
+
+Run both comment and feedback rules tests with the local emulator:
+`firebase emulators:exec --only firestore --project demo-infoperu "node --test comments.rules.test.mjs"`

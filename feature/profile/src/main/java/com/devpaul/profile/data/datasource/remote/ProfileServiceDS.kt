@@ -1,5 +1,6 @@
 package com.devpaul.profile.data.datasource.remote
 
+import com.devpaul.profile.domain.entity.UserFeedback
 import com.devpaul.profile.data.datasource.dto.req.CommentRequest
 import com.devpaul.profile.data.datasource.dto.req.UpdateRequest
 import com.devpaul.profile.domain.entity.CommentEntity
@@ -13,6 +14,8 @@ import org.koin.core.annotation.Factory
 class ProfileServiceDS(
     private val firebaseProfileDS: FirebaseProfileDS
 ) {
+    suspend fun submitFeedback(feedback: UserFeedback) = firebaseProfileDS.submitFeedback(feedback)
+
     suspend fun updateAccount(name: String, email: String): Boolean = firebaseProfileDS.updateAccount(name, email)
 
     suspend fun signOut() = firebaseProfileDS.signOut()
