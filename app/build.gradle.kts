@@ -10,6 +10,12 @@ android {
         applicationId = "com.devpaul.infographic"
     }
 
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
 }
 
 dependencies {
