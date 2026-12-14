@@ -1,6 +1,7 @@
 package com.devpaul.news.data.repository
 
 import com.devpaul.core_data.DefaultOutput
+import com.devpaul.core_data.cache.ServiceCache
 import com.devpaul.news.data.datasource.mapper.toDomain
 import com.devpaul.news.data.datasource.remote.NewsServiceDS
 import com.devpaul.news.domain.entity.CountryEntity
@@ -12,36 +13,45 @@ import org.koin.core.annotation.Factory
 
 @Factory([NewsRepository::class])
 class NewsRepositoryImpl(
-    private val serviceDS: NewsServiceDS
+    private val serviceDS: NewsServiceDS,
+    private val cache: ServiceCache
 ) : NewsRepository {
 
     override suspend fun countryService(): CountryEntity {
-        return serviceDS.countryService()
+        return cache.daily("news:countries", CountryEntity::class.java) { serviceDS.countryService() }
     }
 
     override suspend fun googleService(
         q: String,
         hl: String,
+        refresh: Boolean,
     ): DefaultOutput<GoogleEntity> {
-        return serviceDS.googleService(
-            q = q,
-            hl = hl,
-        )
+        return cache.newsOutput("news:google:$q:$hl", "google:$q", GoogleEntity::class.java, refresh) {
+            serviceDS.googleService(
+                q = q,
+                hl = hl,
+            )
+        }
     }
 
     override suspend fun deltaProjectService(
         q: String,
         mode: String,
         format: String,
+        refresh: Boolean,
     ): DeltaProjectDataEntity {
-        return serviceDS.deltaProjectService(
-            query = q,
-            mode = mode,
-            format = format,
-        ).toDomain()
+        return cache.news("news:delta:$q:$mode:$format", "delta:$q", DeltaProjectDataEntity::class.java, refresh) {
+            serviceDS.deltaProjectService(
+                query = q,
+                mode = mode,
+                format = format,
+            ).toDomain()
+        }
     }
 
-    override suspend fun redditService(country: String): RedditEntity {
-        return serviceDS.redditService(country = country).toDomain()
+    override suspend fun redditService(country: String, refresh: Boolean): RedditEntity {
+        return cache.news("news:reddit:$country", "reddit:$country", RedditEntity::class.java, refresh) {
+            serviceDS.redditService(country = country).toDomain()
+        }
     }
 }

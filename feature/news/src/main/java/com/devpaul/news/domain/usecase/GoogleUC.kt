@@ -24,6 +24,7 @@ class GoogleUC(
         return newsRepository.googleService(
             q = params.q,
             hl = params.hl,
+            refresh = params.refresh,
         )
             .transformHttpError {
                 Failure.GoogleError(it)
@@ -81,6 +82,7 @@ class GoogleUC(
     data class Params(
         val q: String,
         val hl: String,
+        val refresh: Boolean = false,
     )
 
     sealed class Failure : Defaults.CustomError() {

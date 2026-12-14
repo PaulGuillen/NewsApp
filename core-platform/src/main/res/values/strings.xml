@@ -409,4 +409,17 @@
     <string name="share_app_body">"¡Descubre InfoPerú!\n\nMantente informado con noticias del Perú, precio del dólar, valor de la UIT y números de emergencia.\n\nDescárgala gratis en Google Play:\nhttps://play.google.com/store/apps/details?id=com.devpaul.infographic"</string>
     <string name="season_starts">"Comienza"</string>
     <string name="season_on_date">" el %1$s"</string>
+<string name="cache_updated_at">"Actualizado: %1$s (hora de Perú)"</string>
+<string name="cache_retry_at">"Podrás actualizar nuevamente: %1$s"</string>
+<string name="cache_refresh">"Actualizar noticias"</string>
+<string name="cache_updated_compact">"Actualizado: %1$s"</string>
+<string name="cache_quota_message">"Alcanzaste las 5 consultas para este país y esta fuente en una hora. %1$s."</string>
+<string name="cache_not_updated">"Sin actualizar"</string>
+<string name="cache_refresh_in">"Podrás actualizar en %1$s"</string>
+<string name="cache_one_minute">"1 minuto"</string>
+<string name="cache_minutes">"%1$s minutos"</string>
+<string name="cache_one_hour">"1 hora"</string>
+<string name="cache_hours">"%1$s horas"</string>
+<string name="cache_hours_and_minutes">"%1$s y %2$s"</string>
+<string name="cache_ready_to_refresh">"Ya puedes actualizar"</string>
 </resources>

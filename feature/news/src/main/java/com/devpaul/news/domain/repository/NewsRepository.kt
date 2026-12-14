@@ -13,13 +13,15 @@ interface NewsRepository {
     suspend fun googleService(
         q: String,
         hl: String,
+        refresh: Boolean = false,
     ): DefaultOutput<GoogleEntity>
 
     suspend fun deltaProjectService(
         q: String,
         mode: String,
         format: String,
+        refresh: Boolean = false,
     ): DeltaProjectDataEntity
 
-    suspend fun redditService(country: String): RedditEntity
+    suspend fun redditService(country: String, refresh: Boolean = false): RedditEntity
 }

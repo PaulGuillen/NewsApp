@@ -1,5 +1,6 @@
 package com.devpaul.news.domain.usecase
 
+import com.devpaul.core_data.cache.ServiceRetryException
 import com.devpaul.core_domain.entity.Defaults
 import com.devpaul.core_domain.entity.error.ApiException
 import com.devpaul.core_platform.R as UiTextR
@@ -20,7 +21,7 @@ class RedditUC(
     override suspend fun invoke(params: Params): ResultState<RedditEntity> {
         return try {
             withContext(Dispatchers.IO) {
-                val response = newsRepository.redditService(params.country)
+                val response = newsRepository.redditService(params.country, refresh = params.refresh)
 
                 val sortedNewsItems =
                     response.data.children
@@ -39,6 +40,7 @@ class RedditUC(
             throw cancelled
         } catch (exception: Exception) {
             val message = when {
+                exception is ServiceRetryException -> newsQuotaMessage(exception.retryAt)
                 exception is ApiException && exception.code == 403 ->
                     AppText.get(UiTextR.string.ui_reddit_is_not_allowing_news_requests_right_08f7c)
                 exception is ApiException && exception.code == 429 ->
@@ -51,6 +53,7 @@ class RedditUC(
 
     data class Params(
         val country: String,
+        val refresh: Boolean = false,
     )
 
     sealed class Failure : Defaults.CustomError() {

@@ -1,5 +1,6 @@
 package com.devpaul.news.domain.usecase
 
+import com.devpaul.core_data.cache.ServiceRetryException
 import com.devpaul.core_domain.entity.Defaults
 import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.extension.ResultState
@@ -26,6 +27,7 @@ class DeltaProjectUC(
                     q = params.q,
                     mode = params.mode,
                     format = params.format,
+                    refresh = params.refresh,
                 )
 
                 val validArticles = filterValidArticles(response.articles)
@@ -41,6 +43,8 @@ class DeltaProjectUC(
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
+        } catch (limited: ServiceRetryException) {
+            ResultState.Error(newsQuotaMessage(limited.retryAt))
         } catch (exception: Exception) {
             ResultState.Error(AppText.get(UiTextR.string.ui_could_not_load_delta_news_please_try_f44bc))
         }
@@ -50,6 +54,7 @@ class DeltaProjectUC(
         val q: String,
         val mode: String,
         val format: String,
+        val refresh: Boolean = false,
     )
 
     sealed class Failure : Defaults.CustomError() {
