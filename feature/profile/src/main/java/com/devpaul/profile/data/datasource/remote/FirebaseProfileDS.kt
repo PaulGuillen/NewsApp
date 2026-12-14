@@ -1,12 +1,11 @@
 package com.devpaul.profile.data.datasource.remote
 
 import android.content.Context
-import androidx.credentials.CredentialManager
 import androidx.credentials.ClearCredentialStateRequest
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeout
+import androidx.credentials.CredentialManager
 import com.devpaul.core_data.util.Constant
+import com.devpaul.core_platform.R as UiTextR
+import com.devpaul.core_platform.localization.AppText
 import com.devpaul.profile.data.datasource.dto.req.CommentRequest
 import com.devpaul.profile.data.datasource.dto.req.UpdateRequest
 import com.devpaul.profile.data.datasource.mapper.getLikedByMap
@@ -17,14 +16,15 @@ import com.devpaul.profile.data.datasource.mapper.toPostEntity
 import com.devpaul.profile.data.datasource.mapper.toProfileEntity
 import com.devpaul.profile.data.datasource.mapper.valueOrDefault
 import com.devpaul.profile.domain.entity.CommentEntity
-import com.devpaul.profile.domain.entity.DailyCommentPolicy
 import com.devpaul.profile.domain.entity.DailyCommentLimitException
+import com.devpaul.profile.domain.entity.DailyCommentPolicy
 import com.devpaul.profile.domain.entity.GenericEntity
 import com.devpaul.profile.domain.entity.GetCommentEntity
 import com.devpaul.profile.domain.entity.PostEntity
 import com.devpaul.profile.domain.entity.ProfileEntity
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.UserProfileChangeRequest
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
@@ -32,7 +32,10 @@ import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.SetOptions
 import com.google.firebase.firestore.Source
 import java.time.Instant
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import org.koin.core.annotation.Factory
 
 @Factory
@@ -41,6 +44,19 @@ class FirebaseProfileDS(
     private val auth: FirebaseAuth,
     private val context: Context,
 ) {
+
+    suspend fun updateAccount(name: String, email: String): Boolean {
+        val user = checkNotNull(auth.currentUser)
+        return withTimeout(15_000) {
+            user.reload().await()
+            val emailChanged = !email.equals(user.email, ignoreCase = true)
+            if (emailChanged) user.verifyBeforeUpdateEmail(email).await()
+            user.updateProfile(UserProfileChangeRequest.Builder().setDisplayName(name).build()).await()
+            firestore.collection(Constant.USERS_COLLECTION).document(user.uid)
+                .update("name", name).await()
+            emailChanged
+        }
+    }
 
     suspend fun signOut() = withContext(NonCancellable) {
         auth.signOut()
@@ -54,10 +70,19 @@ class FirebaseProfileDS(
     }
 
     suspend fun getProfileById(uid: String): ProfileEntity {
-        val snapshot = firestore.collection(Constant.USERS_COLLECTION).document(uid).get().await()
+        val user = checkNotNull(auth.currentUser)
+        check(user.uid == uid)
+        withTimeout(15_000) { user.reload().await() }
+        val reference = firestore.collection(Constant.USERS_COLLECTION).document(uid)
+        var snapshot = reference.get().await()
+        val accountEmail = auth.currentUser?.email
+        if (snapshot.exists() && accountEmail != null && snapshot.getString("email") != accountEmail) {
+            reference.update("email", accountEmail).await()
+            snapshot = reference.get().await()
+        }
 
         if (!snapshot.exists()) {
-            throw NoSuchElementException("No se encontró el perfil del usuario")
+            throw NoSuchElementException(AppText.get(UiTextR.string.ui_your_profile_could_not_be_found_5d16b))
         }
 
         return snapshot.toProfileEntity(uid)
@@ -74,18 +99,18 @@ class FirebaseProfileDS(
 
         return GenericEntity(
             status = 200,
-            message = "Perfil actualizado correctamente"
+            message = AppText.get(UiTextR.string.ui_profile_updated_successfully_6bd03)
         )
     }
 
     suspend fun createComment(
         commentRequest: CommentRequest
     ): CommentEntity {
-        val userId = requireNotNull(auth.currentUser?.uid) { "Inicia sesión para participar." }
-        require(userId == commentRequest.userId) { "La sesión cambió. Vuelve a abrir Sugerencias." }
+        val userId = requireNotNull(auth.currentUser?.uid) { AppText.get(UiTextR.string.ui_sign_in_to_participate_36ec9) }
+        require(userId == commentRequest.userId) { AppText.get(UiTextR.string.ui_your_session_changed_please_reopen_suggestions_24f66) }
         val comment = commentRequest.comment.trim()
         require(comment.isNotBlank() && comment.length <= DailyCommentPolicy.MAX_LENGTH) {
-            "Escribe entre 1 y ${DailyCommentPolicy.MAX_LENGTH} caracteres."
+            AppText.get(UiTextR.string.ui_enter_between_1_and_1_s_characters_fa0ed, DailyCommentPolicy.MAX_LENGTH)
         }
         val commentRef = firestore.collection(Constant.COMMENTS_COLLECTION)
             .document(DailyCommentPolicy.documentId(userId, Instant.now()))
@@ -111,7 +136,7 @@ class FirebaseProfileDS(
 
         return CommentEntity(
             status = 200,
-            message = "Comentario registrado correctamente",
+            message = AppText.get(UiTextR.string.ui_comment_submitted_successfully_6761d),
             commentId = commentRef.id,
             data = snapshot.toCommentDataEntity()
         )
@@ -145,7 +170,7 @@ class FirebaseProfileDS(
     }
 
     suspend fun hasCommentedToday(): Boolean {
-        val userId = requireNotNull(auth.currentUser?.uid) { "Inicia sesión para participar." }
+        val userId = requireNotNull(auth.currentUser?.uid) { AppText.get(UiTextR.string.ui_sign_in_to_participate_36ec9) }
         return firestore.collection(Constant.COMMENTS_COLLECTION)
             .document(DailyCommentPolicy.documentId(userId, Instant.now()))
             .get(Source.SERVER).await().exists()
@@ -169,7 +194,7 @@ class FirebaseProfileDS(
         val collection = type.toCollectionName()
         val idField = collection.toIdField()
         val document = findTargetDocument(collection, idField, commentId)
-            ?: throw NoSuchElementException("No se encontró el registro a actualizar")
+            ?: throw NoSuchElementException(AppText.get(UiTextR.string.ui_the_record_to_update_could_not_be_789a9))
 
         firestore.runTransaction { transaction ->
             val snapshot = transaction.get(document)
@@ -197,7 +222,7 @@ class FirebaseProfileDS(
 
         return GenericEntity(
             status = 200,
-            message = "Like actualizado correctamente"
+            message = AppText.get(UiTextR.string.ui_like_updated_successfully_7fa74)
         )
     }
 

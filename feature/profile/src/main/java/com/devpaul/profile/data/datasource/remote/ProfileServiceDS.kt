@@ -13,6 +13,8 @@ import org.koin.core.annotation.Factory
 class ProfileServiceDS(
     private val firebaseProfileDS: FirebaseProfileDS
 ) {
+    suspend fun updateAccount(name: String, email: String): Boolean = firebaseProfileDS.updateAccount(name, email)
+
     suspend fun signOut() = firebaseProfileDS.signOut()
 
     suspend fun hasCommentedToday(): Boolean = firebaseProfileDS.hasCommentedToday()

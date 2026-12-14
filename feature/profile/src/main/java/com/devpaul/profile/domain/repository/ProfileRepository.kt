@@ -9,6 +9,7 @@ import com.devpaul.profile.domain.entity.PostEntity
 import com.devpaul.profile.domain.entity.ProfileEntity
 
 interface ProfileRepository {
+    suspend fun updateAccount(name: String, email: String): Boolean
     suspend fun signOut()
     suspend fun hasCommentedToday(): Boolean
     suspend fun profileById(uid: String): ProfileEntity
