@@ -33,7 +33,7 @@ import com.devpaul.core_platform.theme.SuccessButtonText
 @Composable
 fun SuccessNotification(
     visible: Boolean,
-    titleHeader: String = "Success dialog",
+    titleHeader: String = AppText.get(UiTextR.string.ui_done_91acd),
     title: String,
     message: String,
     primaryButtonText: String,

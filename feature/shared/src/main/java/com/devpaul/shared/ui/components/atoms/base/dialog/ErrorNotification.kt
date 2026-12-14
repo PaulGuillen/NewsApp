@@ -33,7 +33,7 @@ import com.devpaul.core_platform.theme.InfoXPeruTheme
 @Composable
 fun ErrorNotification(
     visible: Boolean,
-    titleHeader: String = "Error dialog",
+    titleHeader: String = AppText.get(UiTextR.string.ui_attention_87556),
     title: String,
     message: String,
     primaryButtonText: String,

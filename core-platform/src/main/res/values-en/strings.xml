@@ -397,18 +397,18 @@
     <string name="share_app_body">"Discover InfoPerú!\n\nStay informed with news from Peru, dollar exchange rates, UIT values and emergency numbers.\n\nDownload it for free on Google Play:\nhttps://play.google.com/store/apps/details?id=com.devpaul.infographic"</string>
     <string name="season_starts">"Starts"</string>
     <string name="season_on_date">" on %1$s"</string>
-<string name="cache_updated_at">"Updated: %1$s (Peru time)"</string>
-<string name="cache_retry_at">"You can refresh again: %1$s"</string>
-<string name="cache_refresh">"Refresh news"</string>
-<string name="cache_updated_compact">"Updated: %1$s"</string>
-<string name="cache_quota_message">"You reached 5 requests for this country and source in one hour. %1$s."</string>
-<string name="cache_not_updated">"Not updated yet"</string>
-<string name="cache_refresh_in">"You can refresh in %1$s"</string>
-<string name="cache_one_minute">"1 minute"</string>
-<string name="cache_minutes">"%1$s minutes"</string>
-<string name="cache_one_hour">"1 hour"</string>
-<string name="cache_hours">"%1$s hours"</string>
-<string name="cache_hours_and_minutes">"%1$s and %2$s"</string>
-<string name="cache_ready_to_refresh">"You can refresh now"</string>
+    <string name="cache_updated_at">"Updated: %1$s (Peru time)"</string>
+    <string name="cache_retry_at">"You can refresh again: %1$s"</string>
+    <string name="cache_refresh">"Refresh news"</string>
+    <string name="cache_updated_compact">"Updated: %1$s"</string>
+    <string name="cache_quota_message">"You reached 5 requests for this country and source in one hour. %1$s."</string>
+    <string name="cache_not_updated">"Not updated yet"</string>
+    <string name="cache_refresh_in">"You can refresh in %1$s"</string>
+    <string name="cache_one_minute">"1 minute"</string>
+    <string name="cache_minutes">"%1$s minutes"</string>
+    <string name="cache_one_hour">"1 hour"</string>
+    <string name="cache_hours">"%1$s hours"</string>
+    <string name="cache_hours_and_minutes">"%1$s and %2$s"</string>
+    <string name="cache_ready_to_refresh">"You can refresh now"</string>
     <string name="news_show_guide">Show News guide</string>
 </resources>
