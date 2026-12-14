@@ -295,7 +295,7 @@ private fun rememberForceUpdateColors(isDark: Boolean): ForceUpdateColors {
         )
     } else {
         ForceUpdateColors(
-            background = Taupe,
+            background = MaterialTheme.colorScheme.background,
             card = White,
             header = BrickRed,
             accent = BrickRed,

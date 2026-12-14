@@ -122,7 +122,7 @@ fun RegisterForm(
     )
 
     BaseContentLayout(
-        containerColor = if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4),
+        containerColor = MaterialTheme.colorScheme.background,
         isBodyScrollable = true,
         body = {
             RegisterBody(
@@ -242,7 +242,7 @@ fun RegisterFooter(navHostController: NavHostController) {
     val dark = isSystemInDarkTheme()
     Box(
         modifier = Modifier.fillMaxWidth()
-            .background(if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4)),
+            .background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center,
     ) {
         Box(modifier = Modifier.align(Alignment.BottomEnd).size(144.dp).offset(x = 40.dp, y = (-40).dp)

@@ -33,7 +33,7 @@ fun RegisterScreen(navHostController: NavHostController) {
     val viewModel: RegisterViewModel = koinViewModel()
 
     BaseScreenWithState(
-        containerColor = if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4),
+        containerColor = MaterialTheme.colorScheme.background,
         viewModel = viewModel,
         navController = navHostController,
         onDefaultError = { error, showSnackBar ->

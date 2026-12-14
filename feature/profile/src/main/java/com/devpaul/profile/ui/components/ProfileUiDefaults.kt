@@ -35,7 +35,7 @@ fun rememberProfileUiColors(): ProfileUiColors {
 
     return remember(isDark, colorScheme) {
         ProfileUiColors(
-            background = if (isDark) Black else colorScheme.background,
+            background = colorScheme.background,
             surface = if (isDark) ProfileDarkCard else colorScheme.surface,
             primaryText = if (isDark) ProfileDarkText else colorScheme.tertiaryContainer,
             secondaryText = if (isDark) ProfileDarkMuted else colorScheme.onSurfaceVariant,

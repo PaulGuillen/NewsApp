@@ -64,7 +64,7 @@ fun ForgotPasswordScreen(navHostController: NavHostController) {
     BaseScreenWithState(
         viewModel = viewModel,
         navController = navHostController,
-        containerColor = if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4),
+        containerColor = MaterialTheme.colorScheme.background,
     ) { _, state, onIntent, _, _ ->
         ForgotPasswordContent(
             state = state,
@@ -92,7 +92,7 @@ fun ForgotPasswordContent(
     val title = if (dark) ProfileDarkText else Color(0xFF1F1F1F)
     val muted = if (dark) Color(0xFFB9C6D8) else Color(0xFF4B5056)
     val border = if (dark) Color(0xFF3C4B5F) else Color(0xFFE2E4E8)
-    val background = if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4)
+    val background = MaterialTheme.colorScheme.background
     BaseContentLayout(
         containerColor = background,
         header = {

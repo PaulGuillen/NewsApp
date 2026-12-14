@@ -24,6 +24,7 @@ import androidx.navigation.compose.rememberNavController
 import com.devpaul.core_platform.R as UiTextR
 import com.devpaul.core_platform.localization.AppLocalization
 import com.devpaul.core_platform.localization.AppText
+import com.devpaul.core_platform.theme.AppearancePreference
 import com.devpaul.core_platform.theme.InfoXPeruTheme
 import com.devpaul.infographic.ui.ForceUpdateScreen
 import com.devpaul.infographic.ui.openPlayStore
@@ -86,7 +87,13 @@ class MainActivity : AppCompatActivity() {
         }
 
         setContent {
-            val isDarkTheme = isSystemInDarkTheme()
+            val appearance = AppearancePreference.observe()
+            val systemDark = isSystemInDarkTheme()
+            val isDarkTheme = when (appearance) {
+                "light" -> false
+                "dark" -> true
+                else -> systemDark
+            }
             val configuration = Configuration(LocalConfiguration.current).apply {
                 uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
                     if (isDarkTheme) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO

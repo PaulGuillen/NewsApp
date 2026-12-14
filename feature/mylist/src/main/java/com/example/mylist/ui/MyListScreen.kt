@@ -75,7 +75,7 @@ fun MyListHeader() {
 @Composable
 fun MyListContent() {
     val isDark = isSystemInDarkTheme()
-    val background = if (isDark) Color(0xFF000000) else Color(0xFFFCFCFC)
+    val background = MaterialTheme.colorScheme.background
     val divider = if (isDark) Color(0xFF1E293B) else Color(0xFFE5E7EB)
 
     var selectedTab by remember { mutableIntStateOf(0) }

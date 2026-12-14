@@ -122,7 +122,7 @@ fun LoginForm(
     }
 
     BaseContentLayout(
-        containerColor = if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4),
+        containerColor = MaterialTheme.colorScheme.background,
         isBodyScrollable = true,
         body = {
             LoginBody(
@@ -205,7 +205,7 @@ fun LoginBody(
 ) {
     val dark = isSystemInDarkTheme()
     val coral = if (dark) BrandAccent else Color(0xFFD8432E)
-    val background = if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4)
+    val background = MaterialTheme.colorScheme.background
     val surface = if (dark) ProfileDarkBackground else Color.White
     val title = if (dark) ProfileDarkText else Color(0xFF1E1E1E)
     val muted = if (dark) Color(0xFFB9C6D8) else Color(0xFF6B7280)
@@ -407,7 +407,7 @@ fun LoginFooter(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4))
+            .background(MaterialTheme.colorScheme.background)
             .padding(bottom = 8.dp),
         contentAlignment = Alignment.BottomCenter
     ) {
@@ -454,7 +454,7 @@ fun LoginFooter(
 fun BaseContentLayoutPreview() {
     InfoXPeruTheme(darkTheme = androidx.compose.foundation.isSystemInDarkTheme(), dynamicColor = false) {
         BaseContentLayout(
-        containerColor = if (isSystemInDarkTheme()) Color.Black else Color(0xFFFDF6F4),
+        containerColor = MaterialTheme.colorScheme.background,
             header = {},
             body = {
                 LoginBody(

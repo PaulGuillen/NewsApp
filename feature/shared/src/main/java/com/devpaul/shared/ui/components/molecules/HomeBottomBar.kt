@@ -45,7 +45,7 @@ fun HomeBottomBar(navController: NavHostController) {
     val containerColor = if (isDark)
         Color(0xFF0B0F19)
     else
-        MaterialTheme.colorScheme.surface
+        MaterialTheme.colorScheme.background
 
     val selectedColor = if (isDark)
         Color(0xFF3B82F6)
